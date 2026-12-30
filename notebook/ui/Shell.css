@@ -48,20 +48,6 @@ html, body, #root { margin: 0; width: 100%; height: 100%; overflow: hidden; }
 .shell[data-sidebar=true] { --nf-side-open: 1; }
 .shell[data-chat=true] { --nf-chat-open: 1; }
 
-/* Draw inside the frameless window. The line stays above every pane without
-   taking space from the layout or intercepting resize and caption hits. */
-.shell:has(.shell-windows[data-maximized=false])::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1000;
-  pointer-events: none;
-  border: 1px solid rgb(255 255 255 / 19%);
-}
-@media (min-resolution: 2dppx) {
-  .shell:has(.shell-windows[data-maximized=false])::after { border-width: .5px; }
-}
-
 /* The outside margin moves the panel and releases the same amount of flex
    space in one layout pass. The two inside edges never slide over content. */
 .shell-sidebar, .shell-chat {
