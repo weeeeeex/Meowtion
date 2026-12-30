@@ -1,0 +1,123 @@
+name: Build Windows installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Optional higher version (for example 1.0.1). Blank uses the project version.'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 90
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      PYTHONUTF8: '1'
+      MEOWTION_RELEASES_URL: https://github.com/weeeeeex/Meowtion/releases
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Prepare the selected version and archive the tracked sources
+        env:
+          REQUESTED: ${{ inputs.version }}
+        shell: python
+        run: |
+          import json, os, re, subprocess, tomllib, zipfile
+          from pathlib import Path
+
+          root = Path('notebook')
+          old = json.loads((root / 'package.json').read_text('utf8'))['version']
+          version = os.environ['REQUESTED'].strip() or old
+          def parts(text):
+              if not re.fullmatch(r'(?:0|[1-9][0-9]{0,4})(?:[.](?:0|[1-9][0-9]{0,4})){2}', text):
+                  raise ValueError('Enter a stable version like 1.0.1 without a v prefix')
+              values = tuple(map(int, text.split('.')))
+              if max(values) > 65535:
+                  raise ValueError('Version component too large for Windows')
+              return values
+          if parts(version) < parts(old):
+              raise ValueError('Cannot build a downgrade')
+          for file in ['package.json', 'tauri.conf.json', 'Cargo.toml', 'Cargo.lock']:
+              path = root / file
+              text = path.read_text('utf8')
+              if file.endswith('.json'):
+                  assert json.loads(text)['version'] == old
+                  prefix = r'("version"\s*:\s*")'
+              else:
+                  prefix = r'(?m)(^version = ")' if file == 'Cargo.toml' else r'(name = "meowtion-desktop"\nversion = ")'
+              changed, count = re.subn(prefix + re.escape(old) + '"', lambda m: m[1] + version + '"', text, count=1)
+              if count != 1:
+                  raise ValueError(f'Version mismatch in {path}')
+              if version != old:
+                  path.write_text(changed, encoding='utf8', newline='\n')
+          assert tomllib.loads((root / 'Cargo.toml').read_text('utf8'))['package']['version'] == version
+          files = subprocess.check_output(['git', 'ls-files', '-z']).decode('utf8').split('\0')[:-1]
+          out = Path('artifacts')
+          out.mkdir()
+          stem = f'Meowtion-{version}-source'
+          with zipfile.ZipFile(out / (stem + '.zip'), 'x', zipfile.ZIP_DEFLATED) as archive:
+              for file in files:
+                  archive.write(file, stem + '/' + file)
+          with open(os.environ['GITHUB_ENV'], 'a', encoding='utf8') as env:
+              print('VERSION=' + version, file=env)
+      - name: Install pnpm on this runner
+        run: |
+          npm install --prefix "$env:RUNNER_TEMP\pnpm" --no-fund --no-audit --ignore-scripts pnpm@10.33.0
+          if ($LASTEXITCODE) { throw 'pnpm installation failed' }
+          "$env:RUNNER_TEMP\pnpm\node_modules\.bin" >> $env:GITHUB_PATH
+          rustup default stable-x86_64-pc-windows-msvc
+      - name: Check the packaging tools
+        run: python -B -m unittest discover -s scripts -p test_release.py -v
+      - name: Test and compile the Windows application, Setup and uninstaller
+        run: ./scripts/build.ps1
+      - name: Verify the upstream Windows engine and assemble Setup
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'engine.zip'
+          $folder = Join-Path $env:RUNNER_TEMP 'engine'
+          Invoke-WebRequest 'https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-windows-x64.zip' -OutFile $archive -MaximumRetryCount 2
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne 'f0714eb89b2dc8390b75f1a739f7ac6bd1a873b046db6673672dd9d8d939f1c2') { throw 'Unexpected OpenCode v2.6.7 archive' }
+          Expand-Archive -LiteralPath $archive -DestinationPath $folder
+          $engines = @(Get-ChildItem -Path $folder -Filter opencode.exe -File -Recurse)
+          if ($engines.Count -ne 1) { throw 'Expected one engine executable' }
+          $engine = $engines[0].FullName
+          $sha = (Get-FileHash $engine -Algorithm SHA256).Hash
+          $stage = 'artifacts/stage'
+          $bin = 'notebook/target/release'
+          $exe = "artifacts/Meowtion-$env:VERSION-x64.exe"
+          python -B scripts/package.py --engine $engine --engine-sha256 $sha --executable "$bin/meowtion-desktop.exe" --uninstaller "$bin/meowtion-uninstall.exe" --output $stage --no-zip
+          if ($LASTEXITCODE) { throw 'Staging failed' }
+          python -B installer/build_exe.py --setup "$bin/meowtion-setup.exe" --stage $stage --output $exe --report "artifacts/installer-check.json"
+          if ($LASTEXITCODE) { throw 'Installer verification failed' }
+          python -B scripts/audit-release.py $stage
+          if ($LASTEXITCODE) { throw 'Payload audit failed' }
+          python -B scripts/audit-release.py "artifacts/Meowtion-$env:VERSION-source.zip"
+          if ($LASTEXITCODE) { throw 'Source audit failed' }
+          $files = Get-ChildItem artifacts -File
+          $files | ForEach-Object { (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant() + '  ' + $_.Name } | Set-Content "artifacts/SHA256SUMS-$env:VERSION.txt" -Encoding ascii
+      - name: Save installer, source, verification and checksums
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Meowtion-Windows-x64
+          path: |
+            artifacts/Meowtion-*-x64.exe
+            artifacts/Meowtion-*-source.zip
+            artifacts/installer-check.json
+            artifacts/SHA256SUMS-*.txt
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
