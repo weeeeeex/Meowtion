@@ -20,7 +20,6 @@
   container: find / inline-size;
   user-select: none;
 }
-.nf-find:focus-within { border-color: #6d98bd; }
 .nf-find > svg { flex: none; margin-right: 6px; }
 .nf-find input {
   flex: 1;
