@@ -1,0 +1,127 @@
+/* Use the same swatches in the menu and on the content row. */
+.editor-page :is([data-tone=gray], [data-background-color$=gray], [data-background-color$=grey]) {
+  --block-fill: #38393b; --block-line: #808285;
+}
+.editor-page :is([data-tone=brown], [data-background-color$=brown]) {
+  --block-fill: #44342e; --block-line: #a4795e;
+}
+.editor-page :is([data-tone=red], [data-background-color$=red]) {
+  --block-fill: #502d2b; --block-line: #c4615a;
+}
+.editor-page :is([data-tone=orange], [data-background-color$=orange]) {
+  --block-fill: #503521; --block-line: #ce8347;
+}
+.editor-page :is([data-tone=yellow], [data-background-color$=yellow]) {
+  --block-fill: #49401f; --block-line: #bfa34b;
+}
+.editor-page :is([data-tone=green], [data-background-color$=green]) {
+  --block-fill: #243f33; --block-line: #569f7a;
+}
+.editor-page :is([data-tone=blue], [data-background-color$=blue]) {
+  --block-fill: #233950; --block-line: #568fc9;
+}
+.editor-page :is([data-tone=purple], [data-background-color$=purple]) {
+  --block-fill: #3e3050; --block-line: #9974c7;
+}
+.editor-page :is([data-tone=pink], [data-background-color$=pink]) {
+  --block-fill: #4b2d40; --block-line: #c06f9c;
+}
+
+/* BlockNote also paints the parent, which includes any nested list children. */
+.editor-page .bn-editor .bn-block:has(> .bn-block-content[data-background-color]:is(
+  [data-content-type=paragraph], [data-content-type=heading], [data-content-type=bulletListItem],
+  [data-content-type=numberedListItem], [data-content-type=checkListItem]
+)) { background-color: transparent; }
+.editor-page .bn-editor .bn-block-content[data-background-color]:is(
+  [data-content-type=paragraph], [data-content-type=heading], [data-content-type=bulletListItem],
+  [data-content-type=numberedListItem], [data-content-type=checkListItem]
+) {
+  padding-inline: 6px;
+  border-radius: 4px;
+  background-color: var(--block-fill, transparent);
+  &[data-background-color^="outline-"] {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px var(--block-line);
+  }
+}
+
+.editor-page .bn-container .bn-menu-dropdown:has(.editor-color-palette) {
+  /* Mantine sets width: max-content inline. The swatch container uses size
+     containment, so give it a definite width and keep Mantine's max-width. */
+  width: min(272px, 100vw - 20px) !important;
+  max-height: calc(100dvh - 20px);
+  padding: 0;
+  border: 1px solid #414141;
+  border-radius: 10px;
+  background: #252525;
+  box-shadow: 0 5px 20px #0005;
+  scrollbar-width: thin;
+}
+.editor-color-palette {
+  padding: 5px 9px 10px;
+  font: 13px/18px var(--notebook-font);
+  color: #f0efed;
+  user-select: none;
+  container-type: inline-size;
+}
+.editor-color-header, .editor-color-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 500;
+}
+.editor-color-header {
+  margin: 0 -9px 6px;
+  padding: 0 6px 5px 12px;
+  border-bottom: 1px solid #ffffff17;
+}
+.editor-page .bn-container .editor-color-header .mantine-Menu-item {
+  width: auto;
+  height: 27px;
+  border-radius: 5px;
+  padding: 0 6px;
+  font: inherit;
+}
+.editor-color-header .editor-color-back { margin-left: -8px; }
+.editor-color-header .mantine-Menu-itemSection { margin-inline-end: 4px; }
+.editor-color-label {
+  padding: 0 3px 3px;
+  font-size: 12px;
+  color: #b3b1ae;
+}
+.editor-color-label span { font-weight: 400; }
+.editor-color-row + .editor-color-row { margin-top: 7px; }
+.editor-color-swatches {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+@container (max-width: 224px) {
+  .editor-color-swatches { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+.editor-page .bn-container .editor-color-option.mantine-Menu-item {
+  min-width: 0;
+  padding: 0;
+  height: 28px;
+  border-radius: 5px;
+}
+.editor-color-sample {
+  display: grid;
+  place-items: center;
+  margin: auto;
+  width: 21px;
+  height: 21px;
+  border-radius: 4px;
+  color: #fff;
+  background: var(--block-fill);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--block-line) 56%, transparent);
+}
+.editor-color-sample[data-outline=true] {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--block-line);
+}
+.editor-page .bn-container .editor-color-palette button[aria-current=true] { background: #ffffff16; }
+.editor-page .bn-container .editor-color-palette button:hover { background: #ffffff20; }
+.editor-page .bn-container :is(.editor-color-palette button, .editor-color-trigger):focus-visible {
+  outline: 2px solid #75b9e8;
+  outline-offset: -2px;
+}

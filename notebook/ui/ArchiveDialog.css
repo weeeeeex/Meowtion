@@ -1,0 +1,30 @@
+.nf-archive { width:min(530px,100vw - 28px); max-height:calc(100dvh - 28px); padding:0; margin:auto; border:1px solid #3b3b3b; border-radius:14px; color:#efefed; background:#202020; box-shadow:0 18px 60px #0007; }
+.nf-archive::backdrop { background:#0006; }
+.na-content { padding:16px; }
+.na-content :is(header,button,label,.na-row,.na-empty) { display:flex; align-items:center; gap:8px; }
+.na-content header { margin:0 0 12px 5px; }
+.na-content h2 { margin:0 auto 0 0; font-size:18px; font-weight:600; }
+.na-content button { border-radius:6px; padding:6px 8px; font-size:13px; color:#d5d5d3; }
+.na-content button:hover { background:#ffffff10; color:white; }
+.na-content label { border-radius:7px; padding:7px 10px; background:#191919; border:1px solid #393939; color:#aaa9a6; }
+.na-content label:focus-within { border-color:#529fe9; }
+.na-content input { min-width:0; flex:1; color:#f0efed; font-size:14px; }
+.na-content input:focus-visible { outline:none; }
+.na-list { max-height:min(52dvh,420px); overflow:auto; scrollbar-width:thin; margin-top:10px; }
+.na-content .na-row { gap:2px; padding:0 6px 0 3px; border-radius:8px; font-size:14px; }
+.na-row:is(:hover,:focus-within,[data-target]) { background:#ffffff09; }
+.na-content .na-open { flex:1; min-width:0; align-self:stretch; gap:11px; padding:9px 7px; text-align:left; font-size:14px; color:#efefed; }
+.na-content .na-open:hover { background:transparent; }
+.na-open>span:last-child { flex:1; min-width:0; }
+.na-open>svg,.na-open>img { flex:none; }
+.na-content .na-expand { padding:6px 4px; color:#aaa9a6; }
+.na-expand[aria-expanded=true] svg { transform:rotate(90deg); }
+.na-content .na-child { margin-left:26px; }
+.na-box { transform:scaleX(.8); }
+.na-row :is(strong,small) { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.na-row strong,.na-empty strong { font-weight:500; }
+.na-row small,.na-content footer,.na-hint { font-size:12px; line-height:18px; color:#aaa9a6; }
+.na-row .na-restore { border:1px solid #484848; background:#2b2b2b; }
+.na-content footer { padding:12px 5px 0; border-top:1px solid #383838; margin-top:9px; }
+.na-empty { flex-direction:column; text-align:center; color:#aaa9a6; padding:30px 12px; max-width:340px; margin:auto; font-size:13px; }
+.na-empty strong { font-size:15px; color:#e8e8e6; }

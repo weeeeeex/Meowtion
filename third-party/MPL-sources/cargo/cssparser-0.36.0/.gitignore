@@ -1,0 +1,3 @@
+target
+# Keep the upstream Cargo.lock in Meowtion's source distribution.
+/.cargo/config

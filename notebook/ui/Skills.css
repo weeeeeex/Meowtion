@@ -1,0 +1,109 @@
+.nf-skills {
+  --skills-muted: #b4b1ac;
+  --skills-line: #393938;
+  margin: auto;
+  padding: 0;
+  width: min(496px, 100vw - 28px);
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  border: 1px solid #3b3b3b;
+  border-radius: 14px;
+  background: #202020;
+  color: #f0efed;
+  color-scheme: dark;
+  font: inherit;
+  user-select: none;
+  box-shadow: 0 18px 60px #0007, 0 4px 14px #0004;
+}
+.nf-skills::backdrop { background: rgb(0 0 0 / 44%); }
+.nf-skills-panel { padding: 22px clamp(16px, 5vw, 26px) 24px; max-height: calc(100dvh - 30px); }
+.nf-skills :is(.nf-skills-panel, ul, textarea) {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #494949 transparent;
+}
+.nf-skills :where(header, h2, button, li, footer, .nf-skills-toolbar) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nf-skills h2 { gap: 9px; margin: 0 auto 0 0; font-size: 19px; line-height: 26px; font-weight: 600; letter-spacing: -.02em; }
+.nf-skills svg { flex: none; }
+.nf-skills header button { margin-right: -6px; }
+.nf-skills p { margin: 8px 0 20px; color: var(--skills-muted); font-size: 13px; }
+.nf-skills kbd {
+  padding: 0 6px;
+  border: 1px solid #444;
+  border-radius: 5px;
+  background: #292929;
+  color: #f0efed;
+  font: inherit;
+}
+.nf-skills button {
+  flex: none;
+  justify-content: center;
+  min-height: 32px;
+  padding: 5px 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.nf-skills button:hover { background: #ffffff0e; color: #f0efed; }
+.nf-skills .nf-skills-icon { width: 30px; min-height: 30px; padding: 0; color: var(--skills-muted); }
+.nf-skills .nf-skills-primary, .nf-skills .nf-skills-danger {
+  min-width: 70px;
+  background: #2079cf;
+  color: white;
+  box-shadow: inset 0 1px #ffffff20;
+  font-weight: 600;
+}
+.nf-skills .nf-skills-primary:hover { background: #2787e2; }
+.nf-skills .nf-skills-danger { background: #ab3e36; }
+.nf-skills .nf-skills-danger:hover { background: #c3483f; }
+.nf-skills .nf-skills-remove:hover { background: #d965651c; color: #ff998b; }
+.nf-skills small { font-size: 12px; line-height: 17px; font-weight: 400; color: var(--skills-muted); }
+.nf-skills small, .nf-skills li > span { margin-right: auto; }
+
+.nf-skills ul {
+  margin: 12px 0 0;
+  padding: 0;
+  max-height: min(360px, 54dvh);
+  background: #272727;
+  border: 1px solid var(--skills-line);
+  border-radius: 11px;
+}
+.nf-skills li { padding: 6px 8px; min-height: 62px; gap: 2px; }
+.nf-skills li + li { border-top: 1px solid var(--skills-line); }
+.nf-skills li > span { padding: 0 7px; overflow-wrap: anywhere; }
+.nf-skills strong { font-size: 14px; font-weight: 600; }
+.nf-skills .nf-skills-edit { flex: 1; min-width: 0; gap: 12px; padding: 5px 7px; text-align: left; }
+.nf-skills-edit span { min-width: 0; flex: 1; }
+.nf-skills-edit :is(strong, small) { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nf-skills-edit svg { color: var(--skills-muted); }
+.nf-skills-edit:hover svg { color: inherit; }
+
+.nf-skills label { display: block; margin: 16px 0 6px; font-size: 13px; font-weight: 600; }
+.nf-skills :is(input, textarea) {
+  display: block;
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #404040;
+  border-radius: 8px;
+  background: #191919;
+  user-select: text;
+}
+.nf-skills :is(input, textarea)::placeholder { color: #95928e; }
+.nf-skills :is(input, textarea):focus-visible { border-radius: 8px; outline: 2px solid #529fe9; outline-offset: -1px; }
+.nf-skills-name { position: relative; }
+.nf-skills-name span { position: absolute; left: 12px; top: 8px; color: var(--skills-muted); pointer-events: none; }
+.nf-skills-name input { padding: 7px 12px 7px 20px; }
+.nf-skills textarea { height: clamp(100px, 22dvh, 158px); min-height: 80px; max-height: 50dvh; resize: vertical; line-height: 1.5; }
+.nf-skills [aria-invalid=true] { border-color: #d6786c; }
+.nf-skills [role=alert] { color: #ff998b; font-size: 13px; margin-top: 6px; overflow-wrap: anywhere; }
+.nf-skills footer { margin-top: 20px; }
+@media (max-width: 380px) {
+  .nf-skills :is(footer, .nf-skills-toolbar, li) { flex-wrap: wrap; justify-content: flex-end; }
+  .nf-skills footer small, .nf-skills li > span { flex-basis: 100%; }
+}

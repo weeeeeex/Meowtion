@@ -1,0 +1,45 @@
+.nf-tooltip[popover] {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: max-content;
+  max-width: min(320px, 100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  overflow: hidden;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 9px;
+  background: #2d2d2c;
+  border: 1px solid #484846;
+  border-radius: 7px;
+  box-shadow: 0 4px 14px #0005, 0 1px 3px #0003;
+  color: #f5f4f2;
+  font: 500 13px/18px var(--notebook-font);
+  text-align: start;
+  pointer-events: none;
+  user-select: none;
+}
+.nf-tooltip:popover-open { display: flex; }
+.nf-tooltip > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.nf-tooltip[popover] > kbd {
+  flex: none;
+  margin: 0;
+  padding: 0 5px;
+  border: 1px solid #ffffff12;
+  border-radius: 4px;
+  background: #3b3b39;
+  color: #cac8c4;
+  font: 500 11.5px/16px var(--notebook-font);
+  white-space: nowrap;
+}
+.nf-tooltip > kbd:empty { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion=off]) .nf-tooltip:popover-open { animation: nf-fade 90ms ease-out; }
+}

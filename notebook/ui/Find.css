@@ -1,0 +1,94 @@
+/* Both pane headers are 44px tall. Keep the bar anchored to the pane even
+   when a split is dragged, a drawer opens or the chat becomes a window. */
+.nf-find {
+  position: absolute;
+  top: 60px;
+  right: 16px;
+  z-index: 3;
+  width: min(346px, 100% - 32px);
+  height: 40px;
+  padding: 5px 5px 5px 11px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid #444441;
+  border-radius: 10px;
+  background: #252525;
+  color: var(--shell-muted);
+  box-shadow: 0 6px 20px #0004, 0 1px 4px #0003;
+  font-size: 14px;
+  container: find / inline-size;
+  user-select: none;
+}
+.nf-find:focus-within { border-color: #6d98bd; }
+.nf-find > svg { flex: none; margin-right: 6px; }
+.nf-find input {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  outline: none;
+  color: #f0efed;
+  caret-color: #f0efed;
+}
+.nf-find input::placeholder { color: #aaa9a6; }
+.nf-find [role=status] {
+  flex: none;
+  margin-right: 4px;
+  padding: 0 9px 0 5px;
+  border-right: 1px solid #ffffff1a;
+  line-height: 18px;
+  white-space: nowrap;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.nf-find [data-empty=true] { color: #f1a69e; }
+.nf-find button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 6px;
+  color: #d5d3d1;
+}
+.nf-find button:enabled:hover { color: #f0efed; background: #ffffff10; }
+.nf-find button:enabled:active { background: #ffffff1a; }
+.nf-find button:disabled { opacity: .36; }
+@container find (width < 255px) {
+  .nf-find > svg { display: none; }
+  .nf-find [role=status] { margin-right: 0; padding-inline: 3px 6px; }
+}
+@container find (width < 210px) {
+  .nf-find button { width: 24px; }
+}
+
+/* The conversation begins directly below the instruction control, with no
+   page-like top gutter. Leave the first message reachable even at scroll 0. */
+.shell-chat:has(.nc-instructions) > .nf-find { top: 96px; }
+.shell-chat:has(> .nf-find) .nc-scroll { margin-top: 60px; }
+.shell-chat:has(.nc-popup) > .nf-find { visibility: hidden; }
+.shell-main:has(> .nf-find) .editor-source textarea:only-child { padding-top: 64px; }
+
+::highlight(nf-find-match) { background-color: #674e27; color: #fff4da; }
+::highlight(nf-find-current) { background-color: #f0bf68; color: #211d16; }
+.nf-find-layer {
+  position: absolute;
+  inset: 44px 0 0;
+  z-index: 1;
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+}
+.nf-find-layer > div {
+  position: absolute;
+  overflow: hidden;
+  color: transparent;
+}
+/* A textarea keeps a final empty line after a trailing newline. */
+.nf-find-layer > div::after { content: '\200b'; }
+.nf-find-layer > div::highlight(nf-find-match) { background-color: #efa73155; color: transparent; }
+.nf-find-layer > div::highlight(nf-find-current) {
+  background-color: #ffb73780;
+  color: transparent;
+  text-decoration: underline #ffcf7d;
+}

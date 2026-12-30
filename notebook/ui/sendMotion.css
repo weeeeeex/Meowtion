@@ -1,0 +1,58 @@
+/* Keep the log's real line boxes, semantics and scroll extents through handoff. */
+.nc-user[data-sending] { opacity: 0; pointer-events: none; }
+.nc-activity:only-child { opacity: var(--nc-send-status, 1); }
+
+.nc-send-flight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  contain: strict;
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+  background: color-mix(in srgb, var(--nc-send-paper), var(--nc-hover) var(--nc-send-fill));
+}
+
+.nc-send-ink {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.nc-chat .nc-composer { transition: none; }
+.nc-composer[data-releasing] textarea:placeholder-shown { caret-color: transparent; }
+.nc-composer[data-releasing] textarea::placeholder { opacity: var(--nc-send-hint); }
+
+/* Collapse the extra draft lines above the toolbar. Keep one continuous
+   charcoal border, even at fractional DPI, with no moving controls. */
+.nc-composer[data-releasing='fold'] { isolation: isolate; }
+.nc-composer[data-releasing='fold']::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1px - var(--nc-send-fold)) -1px auto;
+  height: calc(21px + var(--nc-send-fold));
+  background: inherit;
+  border: inherit;
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+  pointer-events: none;
+}
+.nc-composer[data-releasing='fold'] .ncc-field { translate: 0 calc(-1 * var(--nc-send-fold)); }
+
+.nc-tools .nc-send { position: relative; overflow: clip; }
+.nc-leaving-arrow { display: none; }
+.nc-composer[data-releasing] .nc-leaving-arrow {
+  display: block;
+  position: absolute;
+  opacity: calc(1 - var(--nc-send-icon));
+  translate: 0 calc(-7px * var(--nc-send-icon));
+}
+.nc-composer[data-releasing] .nc-leaving-arrow + svg {
+  opacity: var(--nc-send-icon);
+  translate: 0 calc(9px * (1 - var(--nc-send-icon)));
+}

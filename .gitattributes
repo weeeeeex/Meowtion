@@ -1,0 +1,18 @@
+* text=auto
+*.rs text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.mjs text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+notebook/resources/AGENTS.md -text
+*.bmp binary
+*.ps1 text eol=crlf
+*.ttf binary
+*.png binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+third-party/** -text
+licenses/** -text

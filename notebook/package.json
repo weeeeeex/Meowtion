@@ -1,0 +1,13 @@
+{
+  "name":"meowtion-desktop","version":"1.0.0","private":true,"type":"module",
+  "license":"PolyForm-Noncommercial-1.0.0","author":"weex (https://github.com/weeeeeex)",
+  "packageManager":"pnpm@10.33.0",
+  "scripts":{"build":"vite build","check":"tsc --noEmit"},
+  "dependencies":{
+    "@blocknote/core":"0.46.2", "@blocknote/react":"0.46.2", "@blocknote/mantine":"0.46.2",
+    "@codemirror/lang-markdown":"6.5.0", "@mantine/core":"8.3.14", "@mantine/hooks":"8.3.14", "@phosphor-icons/react":"2.1.10",
+    "@tauri-apps/api":"2.11.1", "react":"19.2.4", "react-dom":"19.2.4",
+    "react-markdown":"10.1.0", "remark-gfm":"4.0.1", "remark-parse":"11.0.0", "unified":"11.0.5"
+  },
+  "devDependencies":{"@types/react":"^19", "@types/react-dom":"^19", "vite":"7.3.7", "@vitejs/plugin-react":"5.1.4", "typescript":"5.9.3", "@playwright/test":"1.58.2"}
+}

@@ -1,0 +1,5594 @@
+[
+  {
+    "ecosystem": "npm",
+    "name": "@babel/code-frame",
+    "version": "7.29.7",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_babel_code-frame-7.29.7/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/compat-data",
+    "version": "7.29.7",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_babel_compat-data-7.29.7/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/core",
+    "version": "7.29.6",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_babel_core-7.29.6/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/generator",
+    "version": "7.29.8",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_babel_generator-7.29.8/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/helper-compilation-targets",
+    "version": "7.29.7",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_babel_helper-compilation-targets-7.29.7/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/helper-globals",
+    "version": "7.29.7",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_babel_helper-globals-7.29.7/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/helper-module-imports",
+    "version": "7.29.7",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_babel_helper-module-imports-7.29.7/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/helper-module-transforms",
+    "version": "7.29.7",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_babel_helper-module-transforms-7.29.7/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/helper-plugin-utils",
+    "version": "7.28.6",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_babel_helper-plugin-utils-7.28.6/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/helper-string-parser",
+    "version": "7.29.7",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_babel_helper-string-parser-7.29.7/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/helper-validator-identifier",
+    "version": "7.29.7",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_babel_helper-validator-identifier-7.29.7/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/helper-validator-option",
+    "version": "7.29.7",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_babel_helper-validator-option-7.29.7/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/helpers",
+    "version": "7.29.7",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_babel_helpers-7.29.7/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/parser",
+    "version": "7.29.8",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_babel_parser-7.29.8/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/plugin-transform-react-jsx-self",
+    "version": "7.27.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_babel_plugin-transform-react-jsx-self-7.27.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/plugin-transform-react-jsx-source",
+    "version": "7.27.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_babel_plugin-transform-react-jsx-source-7.27.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/runtime",
+    "version": "7.28.6",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_babel_runtime-7.28.6/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/template",
+    "version": "7.29.7",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_babel_template-7.29.7/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/traverse",
+    "version": "7.29.8",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_babel_traverse-7.29.8/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/types",
+    "version": "7.29.8",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_babel_types-7.29.8/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@blocknote/core",
+    "version": "0.46.2",
+    "license": "MPL-2.0",
+    "notices": [
+      "licenses/dependencies/npm/_blocknote_core-0.46.2/LICENSE"
+    ],
+    "source": "third-party/MPL-sources/npm/_blocknote_core-0.46.2"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@blocknote/mantine",
+    "version": "0.46.2",
+    "license": "MPL-2.0",
+    "notices": [
+      "licenses/dependencies/npm/_blocknote_mantine-0.46.2/LICENSE"
+    ],
+    "source": "third-party/MPL-sources/npm/_blocknote_mantine-0.46.2"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@blocknote/react",
+    "version": "0.46.2",
+    "license": "MPL-2.0",
+    "notices": [
+      "licenses/dependencies/npm/_blocknote_react-0.46.2/LICENSE"
+    ],
+    "source": "third-party/MPL-sources/npm/_blocknote_react-0.46.2"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@codemirror/autocomplete",
+    "version": "6.20.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_codemirror_autocomplete-6.20.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@codemirror/lang-css",
+    "version": "6.3.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_codemirror_lang-css-6.3.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@codemirror/lang-html",
+    "version": "6.4.11",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_codemirror_lang-html-6.4.11/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@codemirror/lang-javascript",
+    "version": "6.2.5",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_codemirror_lang-javascript-6.2.5/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@codemirror/lang-markdown",
+    "version": "6.5.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_codemirror_lang-markdown-6.5.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@codemirror/language",
+    "version": "6.12.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_codemirror_language-6.12.2/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@codemirror/lint",
+    "version": "6.9.5",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_codemirror_lint-6.9.5/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@codemirror/state",
+    "version": "6.5.4",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_codemirror_state-6.5.4/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@codemirror/view",
+    "version": "6.39.16",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_codemirror_view-6.39.16/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@emoji-mart/data",
+    "version": "1.2.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_emoji-mart_data-1.2.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@esbuild/win32-x64",
+    "version": "0.28.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_esbuild_win32-x64-0.28.1/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@floating-ui/core",
+    "version": "1.8.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_floating-ui_core-1.8.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@floating-ui/dom",
+    "version": "1.8.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_floating-ui_dom-1.8.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@floating-ui/react-dom",
+    "version": "2.1.7",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_floating-ui_react-dom-2.1.7/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@floating-ui/react",
+    "version": "0.27.17",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_floating-ui_react-0.27.17/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@floating-ui/utils",
+    "version": "0.2.10",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_floating-ui_utils-0.2.10/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@floating-ui/utils",
+    "version": "0.2.12",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_floating-ui_utils-0.2.12/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@handlewithcare/prosemirror-inputrules",
+    "version": "0.1.4",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_handlewithcare_prosemirror-inputrules-0.1.4/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@jridgewell/gen-mapping",
+    "version": "0.3.13",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_jridgewell_gen-mapping-0.3.13/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@jridgewell/remapping",
+    "version": "2.3.5",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_jridgewell_remapping-2.3.5/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@jridgewell/resolve-uri",
+    "version": "3.1.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_jridgewell_resolve-uri-3.1.2/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@jridgewell/source-map",
+    "version": "0.3.11",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_jridgewell_source-map-0.3.11/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@jridgewell/sourcemap-codec",
+    "version": "1.5.5",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_jridgewell_sourcemap-codec-1.5.5/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@jridgewell/trace-mapping",
+    "version": "0.3.31",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_jridgewell_trace-mapping-0.3.31/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@lezer/common",
+    "version": "1.5.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_lezer_common-1.5.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@lezer/css",
+    "version": "1.3.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_lezer_css-1.3.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@lezer/highlight",
+    "version": "1.2.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_lezer_highlight-1.2.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@lezer/html",
+    "version": "1.3.13",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_lezer_html-1.3.13/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@lezer/javascript",
+    "version": "1.5.4",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_lezer_javascript-1.5.4/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@lezer/lr",
+    "version": "1.4.8",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_lezer_lr-1.4.8/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@lezer/markdown",
+    "version": "1.6.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_lezer_markdown-1.6.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@mantine/core",
+    "version": "8.3.14",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_mantine_core-8.3.14/Mantine-MIT.txt"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@mantine/hooks",
+    "version": "8.3.14",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_mantine_hooks-8.3.14/Mantine-MIT.txt"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@mantine/utils",
+    "version": "6.0.22",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_mantine_utils-6.0.22/Mantine-MIT.txt"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@marijn/find-cluster-break",
+    "version": "1.0.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_marijn_find-cluster-break-1.0.2/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@phosphor-icons/react",
+    "version": "2.1.10",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_phosphor-icons_react-2.1.10/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@playwright/test",
+    "version": "1.58.2",
+    "license": "Apache-2.0",
+    "notices": [
+      "licenses/dependencies/npm/_playwright_test-1.58.2/LICENSE",
+      "licenses/dependencies/npm/_playwright_test-1.58.2/NOTICE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@rolldown/pluginutils",
+    "version": "1.0.0-rc.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_rolldown_pluginutils-1.0.0-rc.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@rollup/rollup-win32-x64-gnu",
+    "version": "4.59.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_rollup_rollup-win32-x64-gnu-4.59.0/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@rollup/rollup-win32-x64-msvc",
+    "version": "4.59.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_rollup_rollup-win32-x64-msvc-4.59.0/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@shikijs/types",
+    "version": "3.22.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_shikijs_types-3.22.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@shikijs/vscode-textmate",
+    "version": "10.0.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_shikijs_vscode-textmate-10.0.2/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@tanstack/react-store",
+    "version": "0.7.7",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_tanstack_react-store-0.7.7/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@tanstack/store",
+    "version": "0.7.7",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_tanstack_store-0.7.7/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@tauri-apps/api",
+    "version": "2.11.1",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/npm/_tauri-apps_api-2.11.1/LICENSE_APACHE-2.0",
+      "licenses/dependencies/npm/_tauri-apps_api-2.11.1/LICENSE_MIT"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@tiptap/core",
+    "version": "3.30.5",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_tiptap_core-3.30.5/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@tiptap/extension-bold",
+    "version": "3.30.5",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_tiptap_extension-bold-3.30.5/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@tiptap/extension-bubble-menu",
+    "version": "3.30.5",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_tiptap_extension-bubble-menu-3.30.5/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@tiptap/extension-code",
+    "version": "3.19.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_tiptap_extension-code-3.19.0/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@tiptap/extension-floating-menu",
+    "version": "3.30.5",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_tiptap_extension-floating-menu-3.30.5/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@tiptap/extension-horizontal-rule",
+    "version": "3.30.5",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_tiptap_extension-horizontal-rule-3.30.5/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@tiptap/extension-italic",
+    "version": "3.30.5",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_tiptap_extension-italic-3.30.5/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@tiptap/extension-link",
+    "version": "3.19.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_tiptap_extension-link-3.19.0/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@tiptap/extension-paragraph",
+    "version": "3.30.5",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_tiptap_extension-paragraph-3.30.5/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@tiptap/extension-strike",
+    "version": "3.30.5",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_tiptap_extension-strike-3.30.5/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@tiptap/extension-text",
+    "version": "3.30.5",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_tiptap_extension-text-3.30.5/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@tiptap/extension-underline",
+    "version": "3.30.5",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_tiptap_extension-underline-3.30.5/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@tiptap/extensions",
+    "version": "3.30.5",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_tiptap_extensions-3.30.5/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@tiptap/pm",
+    "version": "3.30.5",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_tiptap_pm-3.30.5/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@tiptap/react",
+    "version": "3.30.5",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_tiptap_react-3.30.5/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@types/babel__core",
+    "version": "7.20.5",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_types_babel__core-7.20.5/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@types/babel__generator",
+    "version": "7.27.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_types_babel__generator-7.27.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@types/babel__template",
+    "version": "7.4.4",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_types_babel__template-7.4.4/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@types/babel__traverse",
+    "version": "7.28.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_types_babel__traverse-7.28.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@types/debug",
+    "version": "4.1.12",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_types_debug-4.1.12/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@types/estree-jsx",
+    "version": "1.0.5",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_types_estree-jsx-1.0.5/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@types/estree",
+    "version": "1.0.8",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_types_estree-1.0.8/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@types/hast",
+    "version": "3.0.4",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_types_hast-3.0.4/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@types/mdast",
+    "version": "4.0.4",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_types_mdast-4.0.4/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@types/ms",
+    "version": "2.1.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_types_ms-2.1.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@types/node",
+    "version": "24.10.13",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_types_node-24.10.13/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@types/react-dom",
+    "version": "19.2.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_types_react-dom-19.2.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@types/react",
+    "version": "19.2.14",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_types_react-19.2.14/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@types/unist",
+    "version": "2.0.11",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_types_unist-2.0.11/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@types/unist",
+    "version": "3.0.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_types_unist-3.0.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@types/use-sync-external-store",
+    "version": "0.0.6",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_types_use-sync-external-store-0.0.6/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@types/use-sync-external-store",
+    "version": "1.5.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_types_use-sync-external-store-1.5.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@ungap/structured-clone",
+    "version": "1.3.0",
+    "license": "ISC",
+    "notices": [
+      "licenses/dependencies/npm/_ungap_structured-clone-1.3.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@vitejs/plugin-react",
+    "version": "5.1.4",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/_vitejs_plugin-react-5.1.4/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "acorn",
+    "version": "8.15.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/acorn-8.15.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "bail",
+    "version": "2.0.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/bail-2.0.2/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "baseline-browser-mapping",
+    "version": "2.11.0",
+    "license": "Apache-2.0",
+    "notices": [
+      "licenses/dependencies/npm/baseline-browser-mapping-2.11.0/LICENSE.txt"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "browserslist",
+    "version": "4.28.7",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/browserslist-4.28.7/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "buffer-from",
+    "version": "1.1.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/buffer-from-1.1.2/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "caniuse-lite",
+    "version": "1.0.30001807",
+    "license": "CC-BY-4.0",
+    "notices": [
+      "licenses/dependencies/npm/caniuse-lite-1.0.30001807/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "ccount",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/ccount-2.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "character-entities-html4",
+    "version": "2.1.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/character-entities-html4-2.1.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "character-entities-legacy",
+    "version": "3.0.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/character-entities-legacy-3.0.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "character-entities",
+    "version": "2.0.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/character-entities-2.0.2/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "character-reference-invalid",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/character-reference-invalid-2.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "clsx",
+    "version": "2.1.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/clsx-2.1.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "comma-separated-tokens",
+    "version": "2.0.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/comma-separated-tokens-2.0.3/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "commander",
+    "version": "2.20.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/commander-2.20.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "convert-source-map",
+    "version": "2.0.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/convert-source-map-2.0.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "crelt",
+    "version": "1.0.6",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/crelt-1.0.6/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "csstype",
+    "version": "3.2.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/csstype-3.2.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "debug",
+    "version": "4.4.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/debug-4.4.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "decode-named-character-reference",
+    "version": "1.3.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/decode-named-character-reference-1.3.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "dequal",
+    "version": "2.0.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/dequal-2.0.3/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "detect-libc",
+    "version": "2.1.2",
+    "license": "Apache-2.0",
+    "notices": [
+      "licenses/dependencies/npm/detect-libc-2.1.2/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "detect-node-es",
+    "version": "1.1.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/detect-node-es-1.1.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "devlop",
+    "version": "1.1.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/devlop-1.1.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "electron-to-chromium",
+    "version": "1.5.402",
+    "license": "ISC",
+    "notices": [
+      "licenses/dependencies/npm/electron-to-chromium-1.5.402/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "emoji-mart",
+    "version": "5.6.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/emoji-mart-5.6.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "entities",
+    "version": "6.0.1",
+    "license": "BSD-2-Clause",
+    "notices": [
+      "licenses/dependencies/npm/entities-6.0.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "esbuild",
+    "version": "0.28.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/esbuild-0.28.1/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "escalade",
+    "version": "3.2.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/escalade-3.2.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "escape-string-regexp",
+    "version": "5.0.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/escape-string-regexp-5.0.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "estree-util-is-identifier-name",
+    "version": "3.0.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/estree-util-is-identifier-name-3.0.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "extend",
+    "version": "3.0.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/extend-3.0.2/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "fast-deep-equal",
+    "version": "3.1.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/fast-deep-equal-3.1.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "fast-equals",
+    "version": "5.4.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/fast-equals-5.4.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "fdir",
+    "version": "6.5.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/fdir-6.5.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "gensync",
+    "version": "1.0.0-beta.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/gensync-1.0.0-beta.2/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "get-nonce",
+    "version": "1.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/get-nonce-1.0.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "hast-util-embedded",
+    "version": "3.0.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/hast-util-embedded-3.0.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "hast-util-format",
+    "version": "1.1.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/hast-util-format-1.1.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "hast-util-from-dom",
+    "version": "5.0.1",
+    "license": "ISC",
+    "notices": [
+      "licenses/dependencies/npm/hast-util-from-dom-5.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "hast-util-from-html",
+    "version": "2.0.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/hast-util-from-html-2.0.3/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "hast-util-from-parse5",
+    "version": "8.0.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/hast-util-from-parse5-8.0.3/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "hast-util-has-property",
+    "version": "3.0.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/hast-util-has-property-3.0.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "hast-util-is-body-ok-link",
+    "version": "3.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/hast-util-is-body-ok-link-3.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "hast-util-is-element",
+    "version": "3.0.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/hast-util-is-element-3.0.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "hast-util-minify-whitespace",
+    "version": "1.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/hast-util-minify-whitespace-1.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "hast-util-parse-selector",
+    "version": "4.0.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/hast-util-parse-selector-4.0.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "hast-util-phrasing",
+    "version": "3.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/hast-util-phrasing-3.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "hast-util-to-html",
+    "version": "9.0.5",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/hast-util-to-html-9.0.5/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "hast-util-to-jsx-runtime",
+    "version": "2.3.6",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/hast-util-to-jsx-runtime-2.3.6/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "hast-util-to-mdast",
+    "version": "10.1.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/hast-util-to-mdast-10.1.2/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "hast-util-to-text",
+    "version": "4.0.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/hast-util-to-text-4.0.2/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "hast-util-whitespace",
+    "version": "3.0.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/hast-util-whitespace-3.0.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "hastscript",
+    "version": "9.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/hastscript-9.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "highlight.js",
+    "version": "11.11.1",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "licenses/dependencies/npm/highlight.js-11.11.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "html-url-attributes",
+    "version": "3.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/html-url-attributes-3.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "html-void-elements",
+    "version": "3.0.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/html-void-elements-3.0.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "html-whitespace-sensitive-tag-names",
+    "version": "3.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/html-whitespace-sensitive-tag-names-3.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "inline-style-parser",
+    "version": "0.2.7",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/inline-style-parser-0.2.7/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "is-alphabetical",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/is-alphabetical-2.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "is-alphanumerical",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/is-alphanumerical-2.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "is-decimal",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/is-decimal-2.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "is-hexadecimal",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/is-hexadecimal-2.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "is-plain-obj",
+    "version": "4.1.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/is-plain-obj-4.1.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "isomorphic.js",
+    "version": "0.2.5",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/isomorphic.js-0.2.5/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "jiti",
+    "version": "2.6.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/jiti-2.6.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "js-tokens",
+    "version": "4.0.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/js-tokens-4.0.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "jsesc",
+    "version": "3.1.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/jsesc-3.1.0/LICENSE-MIT.txt"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "json5",
+    "version": "2.2.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/json5-2.2.3/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "lib0",
+    "version": "0.2.117",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/lib0-0.2.117/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "lightningcss-win32-x64-msvc",
+    "version": "1.33.0",
+    "license": "MPL-2.0",
+    "notices": [
+      "licenses/dependencies/npm/lightningcss-win32-x64-msvc-1.33.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "lightningcss",
+    "version": "1.33.0",
+    "license": "MPL-2.0",
+    "notices": [
+      "licenses/dependencies/npm/lightningcss-1.33.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "linkifyjs",
+    "version": "4.3.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/linkifyjs-4.3.2/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "lodash.merge",
+    "version": "4.6.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/lodash.merge-4.6.2/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "longest-streak",
+    "version": "3.1.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/longest-streak-3.1.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "lowlight",
+    "version": "3.3.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/lowlight-3.3.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "lru-cache",
+    "version": "5.1.1",
+    "license": "ISC",
+    "notices": [
+      "licenses/dependencies/npm/lru-cache-5.1.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "markdown-table",
+    "version": "3.0.4",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/markdown-table-3.0.4/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "mdast-util-find-and-replace",
+    "version": "3.0.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/mdast-util-find-and-replace-3.0.2/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "mdast-util-from-markdown",
+    "version": "2.0.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/mdast-util-from-markdown-2.0.2/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "mdast-util-gfm-autolink-literal",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/mdast-util-gfm-autolink-literal-2.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "mdast-util-gfm-footnote",
+    "version": "2.1.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/mdast-util-gfm-footnote-2.1.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "mdast-util-gfm-strikethrough",
+    "version": "2.0.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/mdast-util-gfm-strikethrough-2.0.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "mdast-util-gfm-table",
+    "version": "2.0.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/mdast-util-gfm-table-2.0.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "mdast-util-gfm-task-list-item",
+    "version": "2.0.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/mdast-util-gfm-task-list-item-2.0.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "mdast-util-gfm",
+    "version": "3.1.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/mdast-util-gfm-3.1.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "mdast-util-mdx-expression",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/mdast-util-mdx-expression-2.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "mdast-util-mdx-jsx",
+    "version": "3.2.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/mdast-util-mdx-jsx-3.2.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "mdast-util-mdxjs-esm",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/mdast-util-mdxjs-esm-2.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "mdast-util-phrasing",
+    "version": "4.1.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/mdast-util-phrasing-4.1.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "mdast-util-to-hast",
+    "version": "13.2.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/mdast-util-to-hast-13.2.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "mdast-util-to-markdown",
+    "version": "2.1.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/mdast-util-to-markdown-2.1.2/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "mdast-util-to-string",
+    "version": "4.0.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/mdast-util-to-string-4.0.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-core-commonmark",
+    "version": "2.0.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-core-commonmark-2.0.3/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-extension-gfm-autolink-literal",
+    "version": "2.1.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-extension-gfm-autolink-literal-2.1.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-extension-gfm-footnote",
+    "version": "2.1.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-extension-gfm-footnote-2.1.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-extension-gfm-strikethrough",
+    "version": "2.1.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-extension-gfm-strikethrough-2.1.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-extension-gfm-table",
+    "version": "2.1.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-extension-gfm-table-2.1.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-extension-gfm-tagfilter",
+    "version": "2.0.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-extension-gfm-tagfilter-2.0.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-extension-gfm-task-list-item",
+    "version": "2.1.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-extension-gfm-task-list-item-2.1.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-extension-gfm",
+    "version": "3.0.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-extension-gfm-3.0.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-factory-destination",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-factory-destination-2.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-factory-label",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-factory-label-2.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-factory-space",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-factory-space-2.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-factory-title",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-factory-title-2.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-factory-whitespace",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-factory-whitespace-2.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-util-character",
+    "version": "2.1.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-util-character-2.1.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-util-chunked",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-util-chunked-2.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-util-classify-character",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-util-classify-character-2.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-util-combine-extensions",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-util-combine-extensions-2.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-util-decode-numeric-character-reference",
+    "version": "2.0.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-util-decode-numeric-character-reference-2.0.2/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-util-decode-string",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-util-decode-string-2.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-util-encode",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-util-encode-2.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-util-html-tag-name",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-util-html-tag-name-2.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-util-normalize-identifier",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-util-normalize-identifier-2.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-util-resolve-all",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-util-resolve-all-2.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-util-sanitize-uri",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-util-sanitize-uri-2.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-util-subtokenize",
+    "version": "2.1.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-util-subtokenize-2.1.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-util-symbol",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-util-symbol-2.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark-util-types",
+    "version": "2.0.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-util-types-2.0.2/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "micromark",
+    "version": "4.0.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/micromark-4.0.2/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "ms",
+    "version": "2.1.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/ms-2.1.3/license.md"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "nanoid",
+    "version": "3.3.18",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/nanoid-3.3.18/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "node-releases",
+    "version": "2.0.53",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/node-releases-2.0.53/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "orderedmap",
+    "version": "2.1.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/orderedmap-2.1.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "parse-entities",
+    "version": "4.0.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/parse-entities-4.0.2/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "parse5",
+    "version": "7.3.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/parse5-7.3.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "picocolors",
+    "version": "1.1.1",
+    "license": "ISC",
+    "notices": [
+      "licenses/dependencies/npm/picocolors-1.1.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "picomatch",
+    "version": "4.0.4",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/picomatch-4.0.4/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "playwright-core",
+    "version": "1.58.2",
+    "license": "Apache-2.0",
+    "notices": [
+      "licenses/dependencies/npm/playwright-core-1.58.2/LICENSE",
+      "licenses/dependencies/npm/playwright-core-1.58.2/NOTICE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "playwright",
+    "version": "1.58.2",
+    "license": "Apache-2.0",
+    "notices": [
+      "licenses/dependencies/npm/playwright-1.58.2/LICENSE",
+      "licenses/dependencies/npm/playwright-1.58.2/NOTICE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "postcss",
+    "version": "8.5.25",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/postcss-8.5.25/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "property-information",
+    "version": "7.1.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/property-information-7.1.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "prosemirror-changeset",
+    "version": "2.4.4",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/prosemirror-changeset-2.4.4/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "prosemirror-commands",
+    "version": "1.7.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/prosemirror-commands-1.7.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "prosemirror-dropcursor",
+    "version": "1.8.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/prosemirror-dropcursor-1.8.2/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "prosemirror-gapcursor",
+    "version": "1.4.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/prosemirror-gapcursor-1.4.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "prosemirror-highlight",
+    "version": "0.13.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/prosemirror-highlight-0.13.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "prosemirror-history",
+    "version": "1.5.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/prosemirror-history-1.5.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "prosemirror-inputrules",
+    "version": "1.5.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/prosemirror-inputrules-1.5.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "prosemirror-keymap",
+    "version": "1.2.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/prosemirror-keymap-1.2.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "prosemirror-model",
+    "version": "1.25.12",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/prosemirror-model-1.25.12/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "prosemirror-schema-list",
+    "version": "1.5.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/prosemirror-schema-list-1.5.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "prosemirror-state",
+    "version": "1.4.4",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/prosemirror-state-1.4.4/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "prosemirror-tables",
+    "version": "1.8.5",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/prosemirror-tables-1.8.5/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "prosemirror-transform",
+    "version": "1.12.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/prosemirror-transform-1.12.2/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "prosemirror-view",
+    "version": "1.42.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/prosemirror-view-1.42.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "react-dom",
+    "version": "19.2.4",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/react-dom-19.2.4/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "react-icons",
+    "version": "5.5.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/react-icons-5.5.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "react-markdown",
+    "version": "10.1.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/react-markdown-10.1.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "react-number-format",
+    "version": "5.4.4",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/react-number-format-5.4.4/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "react-refresh",
+    "version": "0.18.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/react-refresh-0.18.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "react-remove-scroll-bar",
+    "version": "2.3.8",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/react-remove-scroll-bar-2.3.8/react-remove-scroll-bar-MIT.txt"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "react-remove-scroll",
+    "version": "2.7.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/react-remove-scroll-2.7.2/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "react-style-singleton",
+    "version": "2.2.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/react-style-singleton-2.2.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "react-textarea-autosize",
+    "version": "8.5.9",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/react-textarea-autosize-8.5.9/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "react",
+    "version": "19.2.4",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/react-19.2.4/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "rehype-format",
+    "version": "5.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/rehype-format-5.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "rehype-minify-whitespace",
+    "version": "6.0.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/rehype-minify-whitespace-6.0.2/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "rehype-parse",
+    "version": "9.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/rehype-parse-9.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "rehype-remark",
+    "version": "10.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/rehype-remark-10.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "rehype-stringify",
+    "version": "10.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/rehype-stringify-10.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "remark-gfm",
+    "version": "4.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/remark-gfm-4.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "remark-parse",
+    "version": "11.0.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/remark-parse-11.0.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "remark-rehype",
+    "version": "11.1.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/remark-rehype-11.1.2/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "remark-stringify",
+    "version": "11.0.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/remark-stringify-11.0.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "rollup",
+    "version": "4.59.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/rollup-4.59.0/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "rope-sequence",
+    "version": "1.3.4",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/rope-sequence-1.3.4/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "scheduler",
+    "version": "0.27.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/scheduler-0.27.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "semver",
+    "version": "6.3.1",
+    "license": "ISC",
+    "notices": [
+      "licenses/dependencies/npm/semver-6.3.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "source-map-js",
+    "version": "1.2.2",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "licenses/dependencies/npm/source-map-js-1.2.2/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "source-map-support",
+    "version": "0.5.21",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/source-map-support-0.5.21/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "source-map",
+    "version": "0.6.1",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "licenses/dependencies/npm/source-map-0.6.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "space-separated-tokens",
+    "version": "2.0.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/space-separated-tokens-2.0.2/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "stringify-entities",
+    "version": "4.0.4",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/stringify-entities-4.0.4/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "style-mod",
+    "version": "4.1.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/style-mod-4.1.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "style-to-js",
+    "version": "1.1.21",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/style-to-js-1.1.21/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "style-to-object",
+    "version": "1.0.14",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/style-to-object-1.0.14/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "tabbable",
+    "version": "6.4.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/tabbable-6.4.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "terser",
+    "version": "5.49.2",
+    "license": "BSD-2-Clause",
+    "notices": [
+      "licenses/dependencies/npm/terser-5.49.2/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "tinyglobby",
+    "version": "0.2.17",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/tinyglobby-0.2.17/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "trim-lines",
+    "version": "3.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/trim-lines-3.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "trim-trailing-lines",
+    "version": "2.1.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/trim-trailing-lines-2.1.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "trough",
+    "version": "2.2.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/trough-2.2.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "tslib",
+    "version": "2.8.1",
+    "license": "0BSD",
+    "notices": [
+      "licenses/dependencies/npm/tslib-2.8.1/CopyrightNotice.txt",
+      "licenses/dependencies/npm/tslib-2.8.1/LICENSE.txt"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "type-fest",
+    "version": "4.41.0",
+    "license": "(MIT OR CC0-1.0)",
+    "notices": [
+      "licenses/dependencies/npm/type-fest-4.41.0/license-cc0",
+      "licenses/dependencies/npm/type-fest-4.41.0/license-mit"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "typescript",
+    "version": "5.9.3",
+    "license": "Apache-2.0",
+    "notices": [
+      "licenses/dependencies/npm/typescript-5.9.3/LICENSE.txt"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "undici-types",
+    "version": "7.16.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/undici-types-7.16.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "unified",
+    "version": "11.0.5",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/unified-11.0.5/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "unist-util-find-after",
+    "version": "5.0.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/unist-util-find-after-5.0.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "unist-util-is",
+    "version": "6.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/unist-util-is-6.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "unist-util-position",
+    "version": "5.0.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/unist-util-position-5.0.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "unist-util-stringify-position",
+    "version": "4.0.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/unist-util-stringify-position-4.0.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "unist-util-visit-parents",
+    "version": "6.0.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/unist-util-visit-parents-6.0.2/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "unist-util-visit",
+    "version": "5.1.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/unist-util-visit-5.1.0/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "update-browserslist-db",
+    "version": "1.2.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/update-browserslist-db-1.2.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "use-callback-ref",
+    "version": "1.3.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/use-callback-ref-1.3.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "use-composed-ref",
+    "version": "1.4.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/use-composed-ref-1.4.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "use-isomorphic-layout-effect",
+    "version": "1.2.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/use-isomorphic-layout-effect-1.2.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "use-latest",
+    "version": "1.3.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/use-latest-1.3.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "use-sidecar",
+    "version": "1.1.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/use-sidecar-1.1.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "use-sync-external-store",
+    "version": "1.6.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/use-sync-external-store-1.6.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "uuid",
+    "version": "11.1.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/uuid-11.1.1/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "vfile-location",
+    "version": "5.0.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/vfile-location-5.0.3/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "vfile-message",
+    "version": "4.0.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/vfile-message-4.0.3/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "vfile",
+    "version": "6.0.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/vfile-6.0.3/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "vite",
+    "version": "7.3.7",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/vite-7.3.7/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "w3c-keyname",
+    "version": "2.2.8",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/w3c-keyname-2.2.8/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "web-namespaces",
+    "version": "2.0.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/web-namespaces-2.0.1/license"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "y-prosemirror",
+    "version": "1.3.7",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/y-prosemirror-1.3.7/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "y-protocols",
+    "version": "1.0.7",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/y-protocols-1.0.7/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "yallist",
+    "version": "3.1.1",
+    "license": "ISC",
+    "notices": [
+      "licenses/dependencies/npm/yallist-3.1.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "yaml",
+    "version": "2.8.3",
+    "license": "ISC",
+    "notices": [
+      "licenses/dependencies/npm/yaml-2.8.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "yjs",
+    "version": "13.6.29",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/yjs-13.6.29/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "npm",
+    "name": "zwitch",
+    "version": "2.0.4",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/npm/zwitch-2.0.4/license"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "adler2",
+    "version": "2.0.1",
+    "license": "0BSD OR MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/adler2-2.0.1/LICENSE-0BSD",
+      "licenses/dependencies/cargo/adler2-2.0.1/LICENSE-APACHE",
+      "licenses/dependencies/cargo/adler2-2.0.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "aho-corasick",
+    "version": "1.1.4",
+    "license": "Unlicense OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/aho-corasick-1.1.4/COPYING",
+      "licenses/dependencies/cargo/aho-corasick-1.1.4/LICENSE-MIT",
+      "licenses/dependencies/cargo/aho-corasick-1.1.4/UNLICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "alloc-no-stdlib",
+    "version": "2.0.4",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "licenses/dependencies/cargo/alloc-no-stdlib-2.0.4/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "alloc-stdlib",
+    "version": "0.2.4",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "licenses/dependencies/cargo/alloc-stdlib-0.2.4/alloc-stdlib-BSD-3-Clause.txt"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "anyhow",
+    "version": "1.0.104",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/anyhow-1.0.104/LICENSE-APACHE",
+      "licenses/dependencies/cargo/anyhow-1.0.104/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "atomic-waker",
+    "version": "1.1.2",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/atomic-waker-1.1.2/LICENSE-APACHE",
+      "licenses/dependencies/cargo/atomic-waker-1.1.2/LICENSE-MIT",
+      "licenses/dependencies/cargo/atomic-waker-1.1.2/LICENSE-THIRD-PARTY"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "autocfg",
+    "version": "1.5.1",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/autocfg-1.5.1/LICENSE-APACHE",
+      "licenses/dependencies/cargo/autocfg-1.5.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "base64",
+    "version": "0.22.1",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/base64-0.22.1/LICENSE-APACHE",
+      "licenses/dependencies/cargo/base64-0.22.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "bit-set",
+    "version": "0.8.0",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/bit-set-0.8.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/bit-set-0.8.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "bit-vec",
+    "version": "0.8.0",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/bit-vec-0.8.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/bit-vec-0.8.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "bitflags",
+    "version": "1.3.2",
+    "license": "MIT/Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/bitflags-1.3.2/LICENSE-APACHE",
+      "licenses/dependencies/cargo/bitflags-1.3.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "bitflags",
+    "version": "2.13.1",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/bitflags-2.13.1/LICENSE-APACHE",
+      "licenses/dependencies/cargo/bitflags-2.13.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "block-buffer",
+    "version": "0.10.4",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/block-buffer-0.10.4/LICENSE-APACHE",
+      "licenses/dependencies/cargo/block-buffer-0.10.4/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "brotli",
+    "version": "8.0.4",
+    "license": "BSD-3-Clause AND MIT",
+    "notices": [
+      "licenses/dependencies/cargo/brotli-8.0.4/LICENSE.BSD-3-Clause",
+      "licenses/dependencies/cargo/brotli-8.0.4/LICENSE.MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "brotli-decompressor",
+    "version": "5.0.3",
+    "license": "BSD-3-Clause/MIT",
+    "notices": [
+      "licenses/dependencies/cargo/brotli-decompressor-5.0.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "bs58",
+    "version": "0.5.1",
+    "license": "MIT/Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/bs58-0.5.1/LICENSE-APACHE",
+      "licenses/dependencies/cargo/bs58-0.5.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "byteorder",
+    "version": "1.5.0",
+    "license": "Unlicense OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/byteorder-1.5.0/COPYING",
+      "licenses/dependencies/cargo/byteorder-1.5.0/LICENSE-MIT",
+      "licenses/dependencies/cargo/byteorder-1.5.0/UNLICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "bytes",
+    "version": "1.12.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/bytes-1.12.2/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "camino",
+    "version": "1.2.4",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/camino-1.2.4/LICENSE-APACHE",
+      "licenses/dependencies/cargo/camino-1.2.4/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "cargo-platform",
+    "version": "0.1.9",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/cargo-platform-0.1.9/LICENSE-APACHE",
+      "licenses/dependencies/cargo/cargo-platform-0.1.9/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "cargo_metadata",
+    "version": "0.19.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/cargo_metadata-0.19.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "cargo_toml",
+    "version": "0.22.3",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/cargo_toml-0.22.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "cc",
+    "version": "1.3.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/cc-1.3.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/cc-1.3.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "cfb",
+    "version": "0.7.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/cfb-0.7.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "cfg-if",
+    "version": "1.0.4",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/cfg-if-1.0.4/LICENSE-APACHE",
+      "licenses/dependencies/cargo/cfg-if-1.0.4/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "chrono",
+    "version": "0.4.45",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/chrono-0.4.45/LICENSE.txt"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "cookie",
+    "version": "0.18.1",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/cookie-0.18.1/LICENSE-APACHE",
+      "licenses/dependencies/cargo/cookie-0.18.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "cpufeatures",
+    "version": "0.2.17",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/cpufeatures-0.2.17/LICENSE-APACHE",
+      "licenses/dependencies/cargo/cpufeatures-0.2.17/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "crc32fast",
+    "version": "1.5.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/crc32fast-1.5.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/crc32fast-1.5.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "crossbeam-channel",
+    "version": "0.5.16",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/crossbeam-channel-0.5.16/LICENSE-APACHE",
+      "licenses/dependencies/cargo/crossbeam-channel-0.5.16/LICENSE-MIT",
+      "licenses/dependencies/cargo/crossbeam-channel-0.5.16/LICENSE-THIRD-PARTY"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "crossbeam-utils",
+    "version": "0.8.22",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/crossbeam-utils-0.8.22/LICENSE-APACHE",
+      "licenses/dependencies/cargo/crossbeam-utils-0.8.22/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "crypto-common",
+    "version": "0.1.7",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/crypto-common-0.1.7/LICENSE-APACHE",
+      "licenses/dependencies/cargo/crypto-common-0.1.7/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "cssparser",
+    "version": "0.36.0",
+    "license": "MPL-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/cssparser-0.36.0/LICENSE"
+    ],
+    "source": "third-party/MPL-sources/cargo/cssparser-0.36.0"
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "cssparser-macros",
+    "version": "0.6.1",
+    "license": "MPL-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/cssparser-macros-0.6.1/LICENSE"
+    ],
+    "source": "third-party/MPL-sources/cargo/cssparser-macros-0.6.1"
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "ctor",
+    "version": "0.8.0",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/ctor-0.8.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/ctor-0.8.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "ctor-proc-macro",
+    "version": "0.0.7",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/ctor-proc-macro-0.0.7/LICENSE-APACHE",
+      "licenses/dependencies/cargo/ctor-proc-macro-0.0.7/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "darling",
+    "version": "0.23.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/darling-0.23.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "darling_core",
+    "version": "0.23.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/darling_core-0.23.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "darling_macro",
+    "version": "0.23.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/darling_macro-0.23.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "deranged",
+    "version": "0.5.8",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/deranged-0.5.8/LICENSE-Apache",
+      "licenses/dependencies/cargo/deranged-0.5.8/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "derive_more",
+    "version": "2.1.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/derive_more-2.1.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "derive_more-impl",
+    "version": "2.1.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/derive_more-impl-2.1.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "digest",
+    "version": "0.10.7",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/digest-0.10.7/LICENSE-APACHE",
+      "licenses/dependencies/cargo/digest-0.10.7/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "dirs",
+    "version": "6.0.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/dirs-6.0.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/dirs-6.0.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "dirs-sys",
+    "version": "0.5.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/dirs-sys-0.5.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/dirs-sys-0.5.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "displaydoc",
+    "version": "0.2.6",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/displaydoc-0.2.6/LICENSE-APACHE",
+      "licenses/dependencies/cargo/displaydoc-0.2.6/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "dom_query",
+    "version": "0.27.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/dom_query-0.27.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "dpi",
+    "version": "0.1.2",
+    "license": "Apache-2.0 AND MIT",
+    "notices": [
+      "licenses/dependencies/cargo/dpi-0.1.2/LICENSE",
+      "licenses/dependencies/cargo/dpi-0.1.2/LICENSE-LIBM-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "dtoa",
+    "version": "1.0.11",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/dtoa-1.0.11/LICENSE-APACHE",
+      "licenses/dependencies/cargo/dtoa-1.0.11/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "dtoa-short",
+    "version": "0.3.5",
+    "license": "MPL-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/dtoa-short-0.3.5/LICENSE"
+    ],
+    "source": "third-party/MPL-sources/cargo/dtoa-short-0.3.5"
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "dtor",
+    "version": "0.3.0",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/dtor-0.3.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/dtor-0.3.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "dtor-proc-macro",
+    "version": "0.0.6",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/dtor-proc-macro-0.0.6/LICENSE-APACHE",
+      "licenses/dependencies/cargo/dtor-proc-macro-0.0.6/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "dunce",
+    "version": "1.0.5",
+    "license": "CC0-1.0 OR MIT-0 OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/dunce-1.0.5/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "dyn-clone",
+    "version": "1.0.20",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/dyn-clone-1.0.20/LICENSE-APACHE",
+      "licenses/dependencies/cargo/dyn-clone-1.0.20/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "embed-resource",
+    "version": "3.0.11",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/embed-resource-3.0.11/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "equivalent",
+    "version": "1.0.2",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/equivalent-1.0.2/LICENSE-APACHE",
+      "licenses/dependencies/cargo/equivalent-1.0.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "erased-serde",
+    "version": "0.4.10",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/erased-serde-0.4.10/LICENSE-APACHE",
+      "licenses/dependencies/cargo/erased-serde-0.4.10/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "fastrand",
+    "version": "2.5.0",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/fastrand-2.5.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/fastrand-2.5.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "fdeflate",
+    "version": "0.3.7",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/fdeflate-0.3.7/LICENSE-APACHE",
+      "licenses/dependencies/cargo/fdeflate-0.3.7/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "find-msvc-tools",
+    "version": "0.1.9",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/find-msvc-tools-0.1.9/LICENSE-APACHE",
+      "licenses/dependencies/cargo/find-msvc-tools-0.1.9/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "flate2",
+    "version": "1.1.9",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/flate2-1.1.9/LICENSE-APACHE",
+      "licenses/dependencies/cargo/flate2-1.1.9/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "fnv",
+    "version": "1.0.7",
+    "license": "Apache-2.0 / MIT",
+    "notices": [
+      "licenses/dependencies/cargo/fnv-1.0.7/LICENSE-APACHE",
+      "licenses/dependencies/cargo/fnv-1.0.7/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "foldhash",
+    "version": "0.2.0",
+    "license": "Zlib",
+    "notices": [
+      "licenses/dependencies/cargo/foldhash-0.2.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "form_urlencoded",
+    "version": "1.2.2",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/form_urlencoded-1.2.2/LICENSE-APACHE",
+      "licenses/dependencies/cargo/form_urlencoded-1.2.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "futures-channel",
+    "version": "0.3.33",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/futures-channel-0.3.33/LICENSE-APACHE",
+      "licenses/dependencies/cargo/futures-channel-0.3.33/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "futures-core",
+    "version": "0.3.33",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/futures-core-0.3.33/LICENSE-APACHE",
+      "licenses/dependencies/cargo/futures-core-0.3.33/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "futures-io",
+    "version": "0.3.33",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/futures-io-0.3.33/LICENSE-APACHE",
+      "licenses/dependencies/cargo/futures-io-0.3.33/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "futures-macro",
+    "version": "0.3.33",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/futures-macro-0.3.33/LICENSE-APACHE",
+      "licenses/dependencies/cargo/futures-macro-0.3.33/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "futures-sink",
+    "version": "0.3.33",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/futures-sink-0.3.33/LICENSE-APACHE",
+      "licenses/dependencies/cargo/futures-sink-0.3.33/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "futures-task",
+    "version": "0.3.33",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/futures-task-0.3.33/LICENSE-APACHE",
+      "licenses/dependencies/cargo/futures-task-0.3.33/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "futures-util",
+    "version": "0.3.33",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/futures-util-0.3.33/LICENSE-APACHE",
+      "licenses/dependencies/cargo/futures-util-0.3.33/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "generic-array",
+    "version": "0.14.7",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/generic-array-0.14.7/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "getrandom",
+    "version": "0.3.4",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/getrandom-0.3.4/LICENSE-APACHE",
+      "licenses/dependencies/cargo/getrandom-0.3.4/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "getrandom",
+    "version": "0.4.3",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/getrandom-0.4.3/LICENSE-APACHE",
+      "licenses/dependencies/cargo/getrandom-0.4.3/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "glob",
+    "version": "0.3.3",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/glob-0.3.3/LICENSE-APACHE",
+      "licenses/dependencies/cargo/glob-0.3.3/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "hashbrown",
+    "version": "0.12.3",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/hashbrown-0.12.3/LICENSE-APACHE",
+      "licenses/dependencies/cargo/hashbrown-0.12.3/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "hashbrown",
+    "version": "0.17.1",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/hashbrown-0.17.1/LICENSE-APACHE",
+      "licenses/dependencies/cargo/hashbrown-0.17.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "heck",
+    "version": "0.5.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/heck-0.5.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/heck-0.5.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "hex",
+    "version": "0.4.3",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/hex-0.4.3/LICENSE-APACHE",
+      "licenses/dependencies/cargo/hex-0.4.3/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "html5ever",
+    "version": "0.38.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/html5ever-0.38.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/html5ever-0.38.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "http",
+    "version": "1.4.2",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/http-1.4.2/LICENSE-APACHE",
+      "licenses/dependencies/cargo/http-1.4.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "http-body",
+    "version": "1.1.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/http-body-1.1.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "http-body-util",
+    "version": "0.1.4",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/http-body-util-0.1.4/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "httparse",
+    "version": "1.10.1",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/httparse-1.10.1/LICENSE-APACHE",
+      "licenses/dependencies/cargo/httparse-1.10.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "hyper",
+    "version": "1.11.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/hyper-1.11.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "hyper-tls",
+    "version": "0.6.0",
+    "license": "MIT/Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/hyper-tls-0.6.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/hyper-tls-0.6.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "hyper-util",
+    "version": "0.1.20",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/hyper-util-0.1.20/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "ico",
+    "version": "0.5.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/ico-0.5.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "icu_collections",
+    "version": "2.2.0",
+    "license": "Unicode-3.0",
+    "notices": [
+      "licenses/dependencies/cargo/icu_collections-2.2.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "icu_locale_core",
+    "version": "2.2.0",
+    "license": "Unicode-3.0",
+    "notices": [
+      "licenses/dependencies/cargo/icu_locale_core-2.2.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "icu_normalizer",
+    "version": "2.2.0",
+    "license": "Unicode-3.0",
+    "notices": [
+      "licenses/dependencies/cargo/icu_normalizer-2.2.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "icu_normalizer_data",
+    "version": "2.2.0",
+    "license": "Unicode-3.0",
+    "notices": [
+      "licenses/dependencies/cargo/icu_normalizer_data-2.2.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "icu_properties",
+    "version": "2.2.0",
+    "license": "Unicode-3.0",
+    "notices": [
+      "licenses/dependencies/cargo/icu_properties-2.2.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "icu_properties_data",
+    "version": "2.2.0",
+    "license": "Unicode-3.0",
+    "notices": [
+      "licenses/dependencies/cargo/icu_properties_data-2.2.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "icu_provider",
+    "version": "2.2.0",
+    "license": "Unicode-3.0",
+    "notices": [
+      "licenses/dependencies/cargo/icu_provider-2.2.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "ident_case",
+    "version": "1.0.1",
+    "license": "MIT/Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/ident_case-1.0.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "idna",
+    "version": "1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/idna-1.1.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/idna-1.1.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "idna_adapter",
+    "version": "1.2.2",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/idna_adapter-1.2.2/LICENSE-APACHE",
+      "licenses/dependencies/cargo/idna_adapter-1.2.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "indexmap",
+    "version": "1.9.3",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/indexmap-1.9.3/LICENSE-APACHE",
+      "licenses/dependencies/cargo/indexmap-1.9.3/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "indexmap",
+    "version": "2.14.0",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/indexmap-2.14.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/indexmap-2.14.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "infer",
+    "version": "0.19.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/infer-0.19.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "ipnet",
+    "version": "2.12.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/ipnet-2.12.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/ipnet-2.12.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "itoa",
+    "version": "1.0.19",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/itoa-1.0.19/LICENSE-APACHE",
+      "licenses/dependencies/cargo/itoa-1.0.19/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "json-patch",
+    "version": "3.0.1",
+    "license": "MIT/Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/json-patch-3.0.1/LICENSE-APACHE",
+      "licenses/dependencies/cargo/json-patch-3.0.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "jsonptr",
+    "version": "0.6.3",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/jsonptr-0.6.3/LICENSE-APACHE",
+      "licenses/dependencies/cargo/jsonptr-0.6.3/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "keyboard-types",
+    "version": "0.7.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/keyboard-types-0.7.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/keyboard-types-0.7.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "libc",
+    "version": "0.2.186",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/libc-0.2.186/LICENSE-APACHE",
+      "licenses/dependencies/cargo/libc-0.2.186/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "litemap",
+    "version": "0.8.2",
+    "license": "Unicode-3.0",
+    "notices": [
+      "licenses/dependencies/cargo/litemap-0.8.2/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "lock_api",
+    "version": "0.4.14",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/lock_api-0.4.14/LICENSE-APACHE",
+      "licenses/dependencies/cargo/lock_api-0.4.14/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "log",
+    "version": "0.4.33",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/log-0.4.33/LICENSE-APACHE",
+      "licenses/dependencies/cargo/log-0.4.33/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "markup5ever",
+    "version": "0.38.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/markup5ever-0.38.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/markup5ever-0.38.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "memchr",
+    "version": "2.8.4",
+    "license": "Unlicense OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/memchr-2.8.4/COPYING",
+      "licenses/dependencies/cargo/memchr-2.8.4/LICENSE-MIT",
+      "licenses/dependencies/cargo/memchr-2.8.4/UNLICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "mime",
+    "version": "0.3.17",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/mime-0.3.17/LICENSE-APACHE",
+      "licenses/dependencies/cargo/mime-0.3.17/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "miniz_oxide",
+    "version": "0.8.9",
+    "license": "MIT OR Zlib OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/miniz_oxide-0.8.9/LICENSE",
+      "licenses/dependencies/cargo/miniz_oxide-0.8.9/LICENSE-APACHE.md",
+      "licenses/dependencies/cargo/miniz_oxide-0.8.9/LICENSE-MIT.md",
+      "licenses/dependencies/cargo/miniz_oxide-0.8.9/LICENSE-ZLIB.md"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "mio",
+    "version": "1.2.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/mio-1.2.2/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "muda",
+    "version": "0.19.3",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/muda-0.19.3/LICENSE-APACHE",
+      "licenses/dependencies/cargo/muda-0.19.3/LICENSE-MIT",
+      "licenses/dependencies/cargo/muda-0.19.3/LICENSE.spdx"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "native-tls",
+    "version": "0.2.18",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/native-tls-0.2.18/LICENSE-APACHE",
+      "licenses/dependencies/cargo/native-tls-0.2.18/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "new_debug_unreachable",
+    "version": "1.0.6",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/new_debug_unreachable-1.0.6/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "num-conv",
+    "version": "0.2.2",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/num-conv-0.2.2/LICENSE-Apache",
+      "licenses/dependencies/cargo/num-conv-0.2.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "num-traits",
+    "version": "0.2.19",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/num-traits-0.2.19/LICENSE-APACHE",
+      "licenses/dependencies/cargo/num-traits-0.2.19/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "once_cell",
+    "version": "1.21.4",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/once_cell-1.21.4/LICENSE-APACHE",
+      "licenses/dependencies/cargo/once_cell-1.21.4/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "option-ext",
+    "version": "0.2.0",
+    "license": "MPL-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/option-ext-0.2.0/LICENSE.txt"
+    ],
+    "source": "third-party/MPL-sources/cargo/option-ext-0.2.0"
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "parking_lot",
+    "version": "0.12.5",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/parking_lot-0.12.5/LICENSE-APACHE",
+      "licenses/dependencies/cargo/parking_lot-0.12.5/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "parking_lot_core",
+    "version": "0.9.12",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/parking_lot_core-0.9.12/LICENSE-APACHE",
+      "licenses/dependencies/cargo/parking_lot_core-0.9.12/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "percent-encoding",
+    "version": "2.3.2",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/percent-encoding-2.3.2/LICENSE-APACHE",
+      "licenses/dependencies/cargo/percent-encoding-2.3.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "phf",
+    "version": "0.13.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/phf-0.13.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "phf_codegen",
+    "version": "0.13.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/phf_codegen-0.13.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "phf_generator",
+    "version": "0.13.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/phf_generator-0.13.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "phf_macros",
+    "version": "0.13.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/phf_macros-0.13.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "phf_shared",
+    "version": "0.13.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/phf_shared-0.13.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "pin-project-lite",
+    "version": "0.2.19",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/pin-project-lite-0.2.19/LICENSE-APACHE",
+      "licenses/dependencies/cargo/pin-project-lite-0.2.19/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "plist",
+    "version": "1.10.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/plist-1.10.0/LICENCE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "png",
+    "version": "0.17.16",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/png-0.17.16/LICENSE-APACHE",
+      "licenses/dependencies/cargo/png-0.17.16/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "potential_utf",
+    "version": "0.1.5",
+    "license": "Unicode-3.0",
+    "notices": [
+      "licenses/dependencies/cargo/potential_utf-0.1.5/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "powerfmt",
+    "version": "0.2.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/powerfmt-0.2.0/LICENSE-Apache",
+      "licenses/dependencies/cargo/powerfmt-0.2.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "precomputed-hash",
+    "version": "0.1.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/precomputed-hash-0.1.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "proc-macro2",
+    "version": "1.0.113",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/proc-macro2-1.0.113/LICENSE-APACHE",
+      "licenses/dependencies/cargo/proc-macro2-1.0.113/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "quick-xml",
+    "version": "0.41.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/quick-xml-0.41.0/LICENSE-MIT.md"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "quote",
+    "version": "1.0.47",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/quote-1.0.47/LICENSE-APACHE",
+      "licenses/dependencies/cargo/quote-1.0.47/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "raw-window-handle",
+    "version": "0.6.2",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "notices": [
+      "licenses/dependencies/cargo/raw-window-handle-0.6.2/LICENSE-APACHE.md",
+      "licenses/dependencies/cargo/raw-window-handle-0.6.2/LICENSE-MIT.md",
+      "licenses/dependencies/cargo/raw-window-handle-0.6.2/LICENSE-ZLIB.md"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "ref-cast",
+    "version": "1.0.26",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/ref-cast-1.0.26/LICENSE-APACHE",
+      "licenses/dependencies/cargo/ref-cast-1.0.26/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "ref-cast-impl",
+    "version": "1.0.26",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/ref-cast-impl-1.0.26/LICENSE-APACHE",
+      "licenses/dependencies/cargo/ref-cast-impl-1.0.26/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "regex",
+    "version": "1.13.1",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/regex-1.13.1/LICENSE-APACHE",
+      "licenses/dependencies/cargo/regex-1.13.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "regex-automata",
+    "version": "0.4.16",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/regex-automata-0.4.16/LICENSE-APACHE",
+      "licenses/dependencies/cargo/regex-automata-0.4.16/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "regex-syntax",
+    "version": "0.8.11",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/regex-syntax-0.8.11/LICENSE-APACHE",
+      "licenses/dependencies/cargo/regex-syntax-0.8.11/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "reqwest",
+    "version": "0.13.4",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/reqwest-0.13.4/LICENSE-APACHE",
+      "licenses/dependencies/cargo/reqwest-0.13.4/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "rustc-hash",
+    "version": "2.1.3",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/rustc-hash-2.1.3/LICENSE-APACHE",
+      "licenses/dependencies/cargo/rustc-hash-2.1.3/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "rustc_version",
+    "version": "0.4.1",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/rustc_version-0.4.1/LICENSE-APACHE",
+      "licenses/dependencies/cargo/rustc_version-0.4.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "rustls-pki-types",
+    "version": "1.15.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/rustls-pki-types-1.15.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/rustls-pki-types-1.15.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "same-file",
+    "version": "1.0.6",
+    "license": "Unlicense/MIT",
+    "notices": [
+      "licenses/dependencies/cargo/same-file-1.0.6/COPYING",
+      "licenses/dependencies/cargo/same-file-1.0.6/LICENSE-MIT",
+      "licenses/dependencies/cargo/same-file-1.0.6/UNLICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "schannel",
+    "version": "0.1.29",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/schannel-0.1.29/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "schemars",
+    "version": "0.8.22",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/schemars-0.8.22/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "schemars",
+    "version": "0.9.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/schemars-0.9.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "schemars",
+    "version": "1.2.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/schemars-1.2.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "schemars_derive",
+    "version": "0.8.22",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/schemars_derive-0.8.22/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "scopeguard",
+    "version": "1.2.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/scopeguard-1.2.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/scopeguard-1.2.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "selectors",
+    "version": "0.36.1",
+    "license": "MPL-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/selectors-0.36.1/LICENSE"
+    ],
+    "source": "third-party/MPL-sources/cargo/selectors-0.36.1"
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "semver",
+    "version": "1.0.28",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/semver-1.0.28/LICENSE-APACHE",
+      "licenses/dependencies/cargo/semver-1.0.28/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "serde",
+    "version": "1.0.230",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/serde-1.0.230/LICENSE-APACHE",
+      "licenses/dependencies/cargo/serde-1.0.230/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "serde-untagged",
+    "version": "0.1.9",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/serde-untagged-0.1.9/LICENSE-APACHE",
+      "licenses/dependencies/cargo/serde-untagged-0.1.9/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "serde_core",
+    "version": "1.0.230",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/serde_core-1.0.230/LICENSE-APACHE",
+      "licenses/dependencies/cargo/serde_core-1.0.230/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "serde_derive",
+    "version": "1.0.230",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/serde_derive-1.0.230/LICENSE-APACHE",
+      "licenses/dependencies/cargo/serde_derive-1.0.230/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "serde_derive_internals",
+    "version": "0.29.1",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/serde_derive_internals-0.29.1/LICENSE-APACHE",
+      "licenses/dependencies/cargo/serde_derive_internals-0.29.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "serde_json",
+    "version": "1.0.157",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/serde_json-1.0.157/LICENSE-APACHE",
+      "licenses/dependencies/cargo/serde_json-1.0.157/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "serde_repr",
+    "version": "0.1.21",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/serde_repr-0.1.21/LICENSE-APACHE",
+      "licenses/dependencies/cargo/serde_repr-0.1.21/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "serde_spanned",
+    "version": "1.1.1",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/serde_spanned-1.1.1/LICENSE-APACHE",
+      "licenses/dependencies/cargo/serde_spanned-1.1.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "serde_with",
+    "version": "3.21.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/serde_with-3.21.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/serde_with-3.21.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "serde_with_macros",
+    "version": "3.21.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/serde_with_macros-3.21.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/serde_with_macros-3.21.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "serialize-to-javascript",
+    "version": "0.1.2",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/serialize-to-javascript-0.1.2/LICENSE-APACHE",
+      "licenses/dependencies/cargo/serialize-to-javascript-0.1.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "serialize-to-javascript-impl",
+    "version": "0.1.2",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/serialize-to-javascript-impl-0.1.2/LICENSE-APACHE",
+      "licenses/dependencies/cargo/serialize-to-javascript-impl-0.1.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "servo_arc",
+    "version": "0.4.3",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/servo_arc-0.4.3/LICENSE-APACHE",
+      "licenses/dependencies/cargo/servo_arc-0.4.3/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "sha2",
+    "version": "0.10.9",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/sha2-0.10.9/LICENSE-APACHE",
+      "licenses/dependencies/cargo/sha2-0.10.9/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "shlex",
+    "version": "2.0.1",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/shlex-2.0.1/LICENSE-APACHE",
+      "licenses/dependencies/cargo/shlex-2.0.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "simd-adler32",
+    "version": "0.3.10",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/simd-adler32-0.3.10/LICENSE.md"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "siphasher",
+    "version": "1.0.3",
+    "license": "MIT/Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/siphasher-1.0.3/COPYING"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "slab",
+    "version": "0.4.12",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/slab-0.4.12/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "smallvec",
+    "version": "1.15.2",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/smallvec-1.15.2/LICENSE-APACHE",
+      "licenses/dependencies/cargo/smallvec-1.15.2/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "socket2",
+    "version": "0.6.5",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/socket2-0.6.5/LICENSE-APACHE",
+      "licenses/dependencies/cargo/socket2-0.6.5/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "softbuffer",
+    "version": "0.4.8",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/softbuffer-0.4.8/LICENSE-APACHE",
+      "licenses/dependencies/cargo/softbuffer-0.4.8/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "stable_deref_trait",
+    "version": "1.2.1",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/stable_deref_trait-1.2.1/LICENSE-APACHE",
+      "licenses/dependencies/cargo/stable_deref_trait-1.2.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "string_cache",
+    "version": "0.9.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/string_cache-0.9.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/string_cache-0.9.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "string_cache_codegen",
+    "version": "0.6.1",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/string_cache_codegen-0.6.1/LICENSE-APACHE",
+      "licenses/dependencies/cargo/string_cache_codegen-0.6.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "strsim",
+    "version": "0.11.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/strsim-0.11.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "syn",
+    "version": "2.0.119",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/syn-2.0.119/LICENSE-APACHE",
+      "licenses/dependencies/cargo/syn-2.0.119/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "syn",
+    "version": "3.0.12",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/syn-3.0.12/LICENSE-APACHE",
+      "licenses/dependencies/cargo/syn-3.0.12/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "sync_wrapper",
+    "version": "1.0.2",
+    "license": "Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/sync_wrapper-1.0.2/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "synstructure",
+    "version": "0.13.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/synstructure-0.13.2/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "tao",
+    "version": "0.35.3",
+    "license": "Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/tao-0.35.3/LICENSE",
+      "licenses/dependencies/cargo/tao-0.35.3/LICENSE.spdx"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "tauri",
+    "version": "2.11.5",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/tauri-2.11.5/LICENSE_APACHE-2.0",
+      "licenses/dependencies/cargo/tauri-2.11.5/LICENSE_MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "tauri-build",
+    "version": "2.6.3",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/tauri-build-2.6.3/LICENSE_APACHE-2.0",
+      "licenses/dependencies/cargo/tauri-build-2.6.3/LICENSE_MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "tauri-codegen",
+    "version": "2.6.3",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/tauri-codegen-2.6.3/LICENSE_APACHE-2.0",
+      "licenses/dependencies/cargo/tauri-codegen-2.6.3/LICENSE_MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "tauri-macros",
+    "version": "2.6.3",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/tauri-macros-2.6.3/LICENSE_APACHE-2.0",
+      "licenses/dependencies/cargo/tauri-macros-2.6.3/LICENSE_MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "tauri-runtime",
+    "version": "2.11.3",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/tauri-runtime-2.11.3/LICENSE_APACHE-2.0",
+      "licenses/dependencies/cargo/tauri-runtime-2.11.3/LICENSE_MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "tauri-runtime-wry",
+    "version": "2.11.4",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/tauri-runtime-wry-2.11.4/LICENSE_APACHE-2.0",
+      "licenses/dependencies/cargo/tauri-runtime-wry-2.11.4/LICENSE_MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "tauri-utils",
+    "version": "2.9.3",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/tauri-utils-2.9.3/LICENSE_APACHE-2.0",
+      "licenses/dependencies/cargo/tauri-utils-2.9.3/LICENSE_MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "tauri-winres",
+    "version": "0.3.6",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/tauri-winres-0.3.6/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "tendril",
+    "version": "0.5.1",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/tendril-0.5.1/LICENSE-APACHE",
+      "licenses/dependencies/cargo/tendril-0.5.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "thiserror",
+    "version": "1.0.69",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/thiserror-1.0.69/LICENSE-APACHE",
+      "licenses/dependencies/cargo/thiserror-1.0.69/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "thiserror",
+    "version": "2.0.19",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/thiserror-2.0.19/LICENSE-APACHE",
+      "licenses/dependencies/cargo/thiserror-2.0.19/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "thiserror-impl",
+    "version": "1.0.69",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/thiserror-impl-1.0.69/LICENSE-APACHE",
+      "licenses/dependencies/cargo/thiserror-impl-1.0.69/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "thiserror-impl",
+    "version": "2.0.19",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/thiserror-impl-2.0.19/LICENSE-APACHE",
+      "licenses/dependencies/cargo/thiserror-impl-2.0.19/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "time",
+    "version": "0.3.54",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/time-0.3.54/LICENSE-Apache",
+      "licenses/dependencies/cargo/time-0.3.54/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "time-core",
+    "version": "0.1.9",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/time-core-0.1.9/LICENSE-Apache",
+      "licenses/dependencies/cargo/time-core-0.1.9/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "time-macros",
+    "version": "0.2.32",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/time-macros-0.2.32/LICENSE-Apache",
+      "licenses/dependencies/cargo/time-macros-0.2.32/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "tinystr",
+    "version": "0.8.3",
+    "license": "Unicode-3.0",
+    "notices": [
+      "licenses/dependencies/cargo/tinystr-0.8.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "tinyvec",
+    "version": "1.12.0",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/tinyvec-1.12.0/LICENSE-APACHE.md",
+      "licenses/dependencies/cargo/tinyvec-1.12.0/LICENSE-MIT.md",
+      "licenses/dependencies/cargo/tinyvec-1.12.0/LICENSE-ZLIB.md"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "tinyvec_macros",
+    "version": "0.1.1",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "notices": [
+      "licenses/dependencies/cargo/tinyvec_macros-0.1.1/LICENSE-APACHE.md",
+      "licenses/dependencies/cargo/tinyvec_macros-0.1.1/LICENSE-MIT.md",
+      "licenses/dependencies/cargo/tinyvec_macros-0.1.1/LICENSE-ZLIB.md"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "tokio",
+    "version": "1.53.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/tokio-1.53.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "tokio-macros",
+    "version": "2.7.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/tokio-macros-2.7.2/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "tokio-native-tls",
+    "version": "0.3.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/tokio-native-tls-0.3.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "tokio-util",
+    "version": "0.7.18",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/tokio-util-0.7.18/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "toml",
+    "version": "0.9.12+spec-1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/toml-0.9.12_spec-1.1.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/toml-0.9.12_spec-1.1.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "toml",
+    "version": "1.1.3+spec-1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/toml-1.1.3_spec-1.1.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/toml-1.1.3_spec-1.1.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "toml_datetime",
+    "version": "0.7.5+spec-1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/toml_datetime-0.7.5_spec-1.1.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/toml_datetime-0.7.5_spec-1.1.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "toml_datetime",
+    "version": "1.1.1+spec-1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/toml_datetime-1.1.1_spec-1.1.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/toml_datetime-1.1.1_spec-1.1.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "toml_parser",
+    "version": "1.1.2+spec-1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/toml_parser-1.1.2_spec-1.1.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/toml_parser-1.1.2_spec-1.1.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "toml_writer",
+    "version": "1.1.2+spec-1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/toml_writer-1.1.2_spec-1.1.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/toml_writer-1.1.2_spec-1.1.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "tower",
+    "version": "0.5.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/tower-0.5.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "tower-http",
+    "version": "0.6.11",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/tower-http-0.6.11/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "tower-layer",
+    "version": "0.3.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/tower-layer-0.3.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "tower-service",
+    "version": "0.3.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/tower-service-0.3.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "tracing",
+    "version": "0.1.44",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/tracing-0.1.44/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "tracing-core",
+    "version": "0.1.36",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/tracing-core-0.1.36/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "tray-icon",
+    "version": "0.24.1",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/tray-icon-0.24.1/LICENSE-APACHE",
+      "licenses/dependencies/cargo/tray-icon-0.24.1/LICENSE-MIT",
+      "licenses/dependencies/cargo/tray-icon-0.24.1/LICENSE.spdx"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "try-lock",
+    "version": "0.2.5",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/try-lock-0.2.5/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "typeid",
+    "version": "1.0.3",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/typeid-1.0.3/LICENSE-APACHE",
+      "licenses/dependencies/cargo/typeid-1.0.3/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "typenum",
+    "version": "1.20.1",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/typenum-1.20.1/LICENSE",
+      "licenses/dependencies/cargo/typenum-1.20.1/LICENSE-APACHE",
+      "licenses/dependencies/cargo/typenum-1.20.1/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "unic-char-property",
+    "version": "0.9.0",
+    "license": "MIT/Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/unic-char-property-0.9.0/UNIC-MIT.txt"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "unic-char-range",
+    "version": "0.9.0",
+    "license": "MIT/Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/unic-char-range-0.9.0/UNIC-MIT.txt"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "unic-common",
+    "version": "0.9.0",
+    "license": "MIT/Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/unic-common-0.9.0/UNIC-MIT.txt"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "unic-ucd-ident",
+    "version": "0.9.0",
+    "license": "MIT/Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/unic-ucd-ident-0.9.0/UNIC-MIT.txt"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "unic-ucd-version",
+    "version": "0.9.0",
+    "license": "MIT/Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/unic-ucd-version-0.9.0/UNIC-MIT.txt"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "unicode-ident",
+    "version": "1.0.27",
+    "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+    "notices": [
+      "licenses/dependencies/cargo/unicode-ident-1.0.27/LICENSE-APACHE",
+      "licenses/dependencies/cargo/unicode-ident-1.0.27/LICENSE-MIT",
+      "licenses/dependencies/cargo/unicode-ident-1.0.27/LICENSE-UNICODE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "unicode-segmentation",
+    "version": "1.13.3",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/unicode-segmentation-1.13.3/COPYRIGHT",
+      "licenses/dependencies/cargo/unicode-segmentation-1.13.3/LICENSE-APACHE",
+      "licenses/dependencies/cargo/unicode-segmentation-1.13.3/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "url",
+    "version": "2.5.8",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/url-2.5.8/LICENSE-APACHE",
+      "licenses/dependencies/cargo/url-2.5.8/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "urlpattern",
+    "version": "0.3.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/urlpattern-0.3.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "utf8_iter",
+    "version": "1.0.4",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/utf8_iter-1.0.4/COPYRIGHT",
+      "licenses/dependencies/cargo/utf8_iter-1.0.4/LICENSE-APACHE",
+      "licenses/dependencies/cargo/utf8_iter-1.0.4/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "uuid",
+    "version": "1.24.0",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/uuid-1.24.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/uuid-1.24.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "version_check",
+    "version": "0.9.5",
+    "license": "MIT/Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/version_check-0.9.5/LICENSE-APACHE",
+      "licenses/dependencies/cargo/version_check-0.9.5/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "vswhom",
+    "version": "0.1.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/vswhom-0.1.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "vswhom-sys",
+    "version": "0.1.3",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/vswhom-sys-0.1.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "walkdir",
+    "version": "2.5.0",
+    "license": "Unlicense/MIT",
+    "notices": [
+      "licenses/dependencies/cargo/walkdir-2.5.0/COPYING",
+      "licenses/dependencies/cargo/walkdir-2.5.0/LICENSE-MIT",
+      "licenses/dependencies/cargo/walkdir-2.5.0/UNLICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "want",
+    "version": "0.3.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/want-0.3.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "web_atoms",
+    "version": "0.2.5",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/web_atoms-0.2.5/LICENSE-APACHE",
+      "licenses/dependencies/cargo/web_atoms-0.2.5/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "webview2-com",
+    "version": "0.38.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/webview2-com-0.38.2/webview2-rs-MIT.txt"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "webview2-com-macros",
+    "version": "0.8.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/webview2-com-macros-0.8.1/webview2-rs-MIT.txt"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "webview2-com-sys",
+    "version": "0.38.2",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/webview2-com-sys-0.38.2/webview2-rs-MIT.txt"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "winapi-util",
+    "version": "0.1.11",
+    "license": "Unlicense OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/winapi-util-0.1.11/COPYING",
+      "licenses/dependencies/cargo/winapi-util-0.1.11/LICENSE-MIT",
+      "licenses/dependencies/cargo/winapi-util-0.1.11/UNLICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "window-vibrancy",
+    "version": "0.6.0",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/window-vibrancy-0.6.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/window-vibrancy-0.6.0/LICENSE-MIT",
+      "licenses/dependencies/cargo/window-vibrancy-0.6.0/LICENSE.spdx"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "windows",
+    "version": "0.61.3",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/windows-0.61.3/license-apache-2.0",
+      "licenses/dependencies/cargo/windows-0.61.3/license-mit"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "windows-collections",
+    "version": "0.2.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/windows-collections-0.2.0/license-apache-2.0",
+      "licenses/dependencies/cargo/windows-collections-0.2.0/license-mit"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "windows-core",
+    "version": "0.61.2",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/windows-core-0.61.2/license-apache-2.0",
+      "licenses/dependencies/cargo/windows-core-0.61.2/license-mit"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "windows-future",
+    "version": "0.2.1",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/windows-future-0.2.1/license-apache-2.0",
+      "licenses/dependencies/cargo/windows-future-0.2.1/license-mit"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "windows-implement",
+    "version": "0.60.2",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/windows-implement-0.60.2/license-apache-2.0",
+      "licenses/dependencies/cargo/windows-implement-0.60.2/license-mit"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "windows-interface",
+    "version": "0.59.3",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/windows-interface-0.59.3/license-apache-2.0",
+      "licenses/dependencies/cargo/windows-interface-0.59.3/license-mit"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "windows-link",
+    "version": "0.1.3",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/windows-link-0.1.3/license-apache-2.0",
+      "licenses/dependencies/cargo/windows-link-0.1.3/license-mit"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "windows-link",
+    "version": "0.2.1",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/windows-link-0.2.1/license-apache-2.0",
+      "licenses/dependencies/cargo/windows-link-0.2.1/license-mit"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "windows-numerics",
+    "version": "0.2.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/windows-numerics-0.2.0/license-apache-2.0",
+      "licenses/dependencies/cargo/windows-numerics-0.2.0/license-mit"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "windows-result",
+    "version": "0.3.4",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/windows-result-0.3.4/license-apache-2.0",
+      "licenses/dependencies/cargo/windows-result-0.3.4/license-mit"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "windows-strings",
+    "version": "0.4.2",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/windows-strings-0.4.2/license-apache-2.0",
+      "licenses/dependencies/cargo/windows-strings-0.4.2/license-mit"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "windows-sys",
+    "version": "0.59.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/windows-sys-0.59.0/license-apache-2.0",
+      "licenses/dependencies/cargo/windows-sys-0.59.0/license-mit"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "windows-sys",
+    "version": "0.61.2",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/windows-sys-0.61.2/license-apache-2.0",
+      "licenses/dependencies/cargo/windows-sys-0.61.2/license-mit"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "windows-targets",
+    "version": "0.52.6",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/windows-targets-0.52.6/license-apache-2.0",
+      "licenses/dependencies/cargo/windows-targets-0.52.6/license-mit"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "windows-threading",
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/windows-threading-0.1.0/license-apache-2.0",
+      "licenses/dependencies/cargo/windows-threading-0.1.0/license-mit"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "windows-version",
+    "version": "0.1.7",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/windows-version-0.1.7/license-apache-2.0",
+      "licenses/dependencies/cargo/windows-version-0.1.7/license-mit"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "windows_x86_64_msvc",
+    "version": "0.52.6",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "licenses/dependencies/cargo/windows_x86_64_msvc-0.52.6/license-apache-2.0",
+      "licenses/dependencies/cargo/windows_x86_64_msvc-0.52.6/license-mit"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "winnow",
+    "version": "0.7.15",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/winnow-0.7.15/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "winnow",
+    "version": "1.0.4",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/winnow-1.0.4/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "winreg",
+    "version": "0.55.0",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/winreg-0.55.0/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "writeable",
+    "version": "0.6.3",
+    "license": "Unicode-3.0",
+    "notices": [
+      "licenses/dependencies/cargo/writeable-0.6.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "wry",
+    "version": "0.55.1",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/wry-0.55.1/LICENSE-APACHE",
+      "licenses/dependencies/cargo/wry-0.55.1/LICENSE-MIT",
+      "licenses/dependencies/cargo/wry-0.55.1/LICENSE.spdx"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "yoke",
+    "version": "0.8.3",
+    "license": "Unicode-3.0",
+    "notices": [
+      "licenses/dependencies/cargo/yoke-0.8.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "yoke-derive",
+    "version": "0.8.2",
+    "license": "Unicode-3.0",
+    "notices": [
+      "licenses/dependencies/cargo/yoke-derive-0.8.2/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "zerofrom",
+    "version": "0.1.8",
+    "license": "Unicode-3.0",
+    "notices": [
+      "licenses/dependencies/cargo/zerofrom-0.1.8/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "zerofrom-derive",
+    "version": "0.1.7",
+    "license": "Unicode-3.0",
+    "notices": [
+      "licenses/dependencies/cargo/zerofrom-derive-0.1.7/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "zeroize",
+    "version": "1.9.0",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "licenses/dependencies/cargo/zeroize-1.9.0/LICENSE-APACHE",
+      "licenses/dependencies/cargo/zeroize-1.9.0/LICENSE-MIT"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "zerotrie",
+    "version": "0.2.4",
+    "license": "Unicode-3.0",
+    "notices": [
+      "licenses/dependencies/cargo/zerotrie-0.2.4/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "zerovec",
+    "version": "0.11.6",
+    "license": "Unicode-3.0",
+    "notices": [
+      "licenses/dependencies/cargo/zerovec-0.11.6/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "zerovec-derive",
+    "version": "0.11.3",
+    "license": "Unicode-3.0",
+    "notices": [
+      "licenses/dependencies/cargo/zerovec-derive-0.11.3/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "zip",
+    "version": "4.6.1",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/zip-4.6.1/LICENSE"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "zmij",
+    "version": "1.0.23",
+    "license": "MIT",
+    "notices": [
+      "licenses/dependencies/cargo/zmij-1.0.23/LICENSE-MIT"
+    ]
+  }
+]

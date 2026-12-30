@@ -1,0 +1,124 @@
+.nf-providers :where(.nf-provider-bar, li, footer, button) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nf-providers button {
+  flex: none;
+  justify-content: center;
+  min-height: 28px;
+  padding: 3px 9px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.nf-providers button:disabled { opacity: .52; }
+.nf-providers .nf-settings-icon { width: 28px; padding: 0; }
+.nf-providers .nf-settings-icon[aria-busy='true'] { color: #75b9e8; opacity: 1; }
+.nf-providers .nf-provider-bar { min-height: 34px; }
+.nf-provider-bar h3 { flex: 1; }
+.nf-providers .nf-provider-add {
+  background: #2c2c2c;
+  border: 1px solid #424241;
+  line-height: 18px;
+}
+.nf-settings .nf-provider-add:enabled:hover { background: #373737; border-color: #50504f; }
+.nf-settings .nf-provider-add:enabled:active { background: #303030; }
+.nf-providers :is(small, p, [role='alert']) {
+  display: block;
+  color: var(--settings-muted);
+  font-size: 12px;
+  line-height: 17px;
+}
+.nf-providers p { margin: 6px 0 2px; }
+.nf-providers [role='alert'] { color: #ff998b; overflow-wrap: anywhere; }
+.nf-providers ul { padding: 0; margin: 3px 0 0; list-style: none; }
+.nf-providers li { gap: 2px; min-height: 48px; padding-block: 6px; }
+.nf-providers li + li { border-top: 1px solid var(--settings-rule); }
+.nf-providers strong { font-weight: 500; }
+.nf-provider-name, .nf-provider-question { min-width: 0; flex: 1; margin-right: 6px; }
+.nf-provider-name :is(strong, small) {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.nf-provider-question { overflow-wrap: anywhere; }
+.nf-providers [data-action='cancel'] { min-width: 72px; }
+.nf-providers [role='switch'] { min-height: 30px; padding-inline: 6px; margin-inline: 3px -6px; }
+.nf-settings .nf-provider-remove:enabled:hover { color: #ff998b; background: #d965651c; }
+.nf-settings .nf-provider-confirm, .nf-settings .nf-provider-save {
+  background: #ab3e36;
+  box-shadow: inset 0 1px #ffffff20;
+  color: white;
+  font-weight: 600;
+}
+.nf-settings .nf-provider-confirm:enabled:hover { background: #c3483f; }
+.nf-settings .nf-provider-confirm:enabled:active { background: #97352e; }
+
+.nf-provider-form {
+  --field-height: 32px;
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 12px;
+  padding-bottom: 4px;
+}
+.nf-provider-form > :is(.nf-provider-bar, [role='alert'], footer) { grid-column: 1 / -1; }
+.nf-provider-form .nf-provider-bar { margin-left: -6px; gap: 3px; }
+.nf-provider-form .nf-provider-bar h3 { font-size: 14px; color: inherit; }
+.nf-provider-form label { line-height: var(--field-height); }
+.nf-provider-form > div { min-width: 0; }
+.nf-provider-form :is(select, input, textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0 9px;
+  height: var(--field-height);
+  background: #191919;
+  border: 1px solid #404040;
+  border-radius: 6px;
+  color: inherit;
+  font-size: 13px;
+  line-height: 18px;
+}
+.nf-provider-form :is(input, textarea)::placeholder { color: #9b9995; }
+.nf-provider-form :is(input, textarea)[aria-invalid='true'] { border-color: #d6786c; }
+.nf-provider-preset { position: relative; }
+.nf-provider-preset select {
+  appearance: none;
+  padding-right: 28px;
+  background: #292929;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.nf-provider-preset select:enabled:hover { background: #303030; }
+.nf-provider-preset svg {
+  position: absolute;
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--settings-muted);
+  pointer-events: none;
+}
+.nf-provider-form textarea {
+  height: 68px;
+  padding-block: 6px;
+  resize: vertical;
+  min-height: 44px;
+  max-height: 36dvh;
+  scrollbar-width: thin;
+  scrollbar-color: #494949 transparent;
+}
+.nf-provider-form small { margin-top: 4px; }
+.nf-provider-form footer { justify-content: flex-end; }
+.nf-provider-form footer button { min-width: 68px; min-height: var(--field-height); }
+.nf-settings .nf-provider-save { background: #2079cf; }
+.nf-settings .nf-provider-save:enabled:hover { background: #2787e2; }
+.nf-settings .nf-provider-save:enabled:active { background: #1c6ab5; }
+
+@media (max-width: 610px), (max-height: 490px) {
+  .nf-providers .nf-provider-bar { min-height: 28px; }
+  .nf-providers li { min-height: 44px; padding-block: 4px; }
+  .nf-provider-form { --field-height: 28px; grid-template-columns: 65px minmax(0, 1fr); gap: 6px 8px; padding-bottom: 0; }
+  .nf-provider-form small { margin-top: 2px; line-height: 16px; }
+  .nf-provider-form textarea { height: 44px; padding-block: 3px; }
+}

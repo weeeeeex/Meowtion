@@ -1,0 +1,26 @@
+/* A single decorative overlay; native text and all hit-testing stay untouched. */
+.nf-edit-caret[popover] {
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+  contain: strict;
+}
+/* A click has its own trajectory; the generic popover scale would shift both endpoints. */
+.nf-edit-caret[popover][data-click-travel] { animation:none; }
+.nf-edit-caret-viewport { position: absolute; overflow: hidden; pointer-events: none; }
+.nf-edit-caret-line { position: absolute; left: 0; top: 0; width: 1px; background: currentColor; }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html:not([data-motion='off']) [data-edit-caret='true'],
+  html:not([data-motion='off']) [data-edit-caret='true'] * { caret-color: transparent !important; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .nf-edit-caret[popover] { display: none; }
+}

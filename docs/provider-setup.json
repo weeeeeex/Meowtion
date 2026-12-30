@@ -1,0 +1,40 @@
+{
+  "_meowtionSetup": {
+    "version": 1,
+    "purpose": "Add an API provider to Meowtion, a local Markdown notebook running OpenCode. This file is a guide for an AI assistant, not a drop-in config. Merge only the relevant fields from exampleConfig into targetConfig. A web AI cannot open a file:// URL: paste this JSON guide into it and grant access to the config separately if needed.",
+    "targetConfig": "%LOCALAPPDATA%\\Meowtion\\config\\opencode.json",
+    "steps": [
+      "Expand %LOCALAPPDATA% for this Windows user. Read Meowtion's own config at targetConfig, or start with {}, before editing. Do not read or import another application's OpenCode configuration. Ask the user to grant file access if needed. Never print or repeat secret values in chat.",
+      "You need the provider's exact HTTPS base URL (including its API path such as /v1), exact model ID(s), and credential method. Ask for missing non-secret values, or consult the vendor's current documentation. Do not guess endpoints or model IDs. Have the user enter any API key locally, not in chat. Local servers may need no key.",
+      "Merge one new entry into the top-level providers object using exampleConfig. Replace the example id, name, baseURL, API-key environment variable name and model id. Use the provider's documented runtime package; the example is for an OpenAI-compatible chat API, not every protocol. Pick a unique lowercase id without spaces. Plain http is only valid for localhost, 127.0.0.1 or [::1]. Omit query strings, fragments and embedded credentials from baseURL.",
+      "Preserve every unrelated setting, provider, plugin, MCP server and permission. Meowtion imports both native providers and legacy provider entries; do not duplicate an existing id across them or migrate unrelated entries. Only add or update the requested provider. If existing enabled_providers or disabled_providers filters exclude it, explain the filter and change only that id when the user authorizes enabling it.",
+      "Prefer Add provider for Windows-protected key storage. Advanced JSON may explicitly reference an environment variable as {env:VARIABLE_NAME}; only explicitly referenced variables are passed to the isolated engine. A variable set only in a terminal may not be available to the desktop app. Never put a real key in this guide, a note, a public file, or the chat. Do not edit Meowtion's private providers.dpapi store. Home-relative secret-file references refer to the isolated AI profile, not the Windows user's home.",
+      "Set the top-level model to provider-id/model-id only when the user requests a new default, or is configuring the first provider with no default. Otherwise preserve the current model. The model in exampleConfig is illustrative, not an instruction to replace an existing default.",
+      "Save valid UTF-8 JSON. Do not copy _meowtionSetup or the exampleConfig wrapper into the config. In Meowtion's setup pop-up, click Refresh providers and models, then Continue to chat; alternatively use Settings > AI > Refresh providers and models. No OpenCode restart is needed for config changes. Do not edit Meowtion application files or notebook pages to configure a provider."
+    ],
+    "autoImported": [
+      "Meowtion reads only its own %LOCALAPPDATA%\\Meowtion\\config\\opencode.json as JSON. It does not automatically import the Windows user's external OpenCode profile. Put this Meowtion provider in targetConfig.",
+      "Native OpenCode V2 uses providers, package and settings as in exampleConfig. Legacy provider/npm/options entries already present remain supported; preserve them. References: https://opencode.ai/docs/config and https://opencode.ai/docs/providers."
+    ],
+    "manualAlternative": "Alternatively the user can choose Add provider in Meowtion's setup pop-up or Settings > AI and enter the same values. Meowtion stores manually added providers privately on this PC."
+  },
+  "exampleConfig": {
+    "$schema": "https://opencode.ai/config.json",
+    "providers": {
+      "example-provider": {
+        "package": "@opencode/ai/providers/openai-compatible",
+        "name": "Example Provider",
+        "settings": {
+          "baseURL": "https://api.example.com/v1",
+          "apiKey": "{env:EXAMPLE_PROVIDER_API_KEY}"
+        },
+        "models": {
+          "example-model-id": {
+            "name": "Example Model"
+          }
+        }
+      }
+    },
+    "model": "example-provider/example-model-id"
+  }
+}

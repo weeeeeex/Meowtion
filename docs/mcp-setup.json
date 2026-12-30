@@ -1,0 +1,35 @@
+{
+  "_meowtionSetup": {
+    "version": 1,
+    "purpose": "Help the user transfer or install MCP servers for Meowtion. This is a setup guide, not a drop-in config. Merge only requested server entries from exampleConfig into targetConfig. Cloud assistants cannot open local file URLs; a local assistant such as OpenCode needs the user's file access permission.",
+    "targetConfig": "%LOCALAPPDATA%\\Meowtion\\config\\opencode.json",
+    "steps": [
+      "Ask which servers to add and whether they are remote services or installed local commands. Consult each server's official setup instructions; do not invent package names, commands or endpoints. Install packages or runtimes only with explicit user approval, preferably in a dedicated local folder rather than globally.",
+      "For a transfer, read only the source config the user explicitly authorizes. Never scan other applications, homes, browser profiles or credential stores. Copy only requested MCP definitions; do not copy provider settings, permissions, plugins or real credentials. Have the user set credentials locally through environment variables, never in chat.",
+      "Read Meowtion's targetConfig, or start with {}. Preserve unrelated settings and existing server options. Merge unique server ids under mcp.servers, using type local with a command array and environment map, or type remote with an HTTPS url and headers map. Arguments are separate array items, not a shell string. Use absolute executable/script paths; the runtime home is isolated. HTTP is allowed only for localhost. Omit URL credentials, queries and fragments. Use oauth false for public/header-authenticated remote connections; interactive OAuth setup is not supported here.",
+      "Replace every example placeholder; do not add both examples by default. Set newly added entries disabled true and codemode false. Use {env:VARIABLE_NAME} for credentials. Preserve the state of existing entries unless the user asks to change it. Never edit mcp.dpapi or providers.dpapi. Do not write _meowtionSetup or exampleConfig wrappers into the config.",
+      "Save valid UTF-8 JSON. Open Meowtion Settings > MCP (or /mcp in chat), then Refresh. Let the user explicitly Check connection and enable the requested servers. Checks initialize and list tools without invoking tools. Config changes take effect after idle workers restart; no application reinstall is needed. Read only blocks calls, Ask first requests approval, and Only Safe/Auto approve allow calls automatically. External tools are not sandboxed by notebook file permissions."
+    ]
+  },
+  "exampleConfig": {
+    "mcp": {
+      "servers": {
+        "example-remote": {
+          "type": "remote",
+          "url": "https://mcp.example.com/mcp",
+          "headers": { "Authorization": "Bearer {env:EXAMPLE_MCP_API_KEY}" },
+          "oauth": false,
+          "codemode": false,
+          "disabled": true
+        },
+        "example-local": {
+          "type": "local",
+          "command": ["C:\\Tools\\node.exe", "C:\\Tools\\example-mcp\\server.mjs"],
+          "environment": { "API_KEY": "{env:EXAMPLE_MCP_API_KEY}" },
+          "codemode": false,
+          "disabled": true
+        }
+      }
+    }
+  }
+}

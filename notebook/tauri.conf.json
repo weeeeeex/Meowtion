@@ -1,0 +1,6 @@
+{
+  "productName":"Meowtion", "version":"1.0.0", "identifier":"io.github.weeeeeex.meowtion",
+  "build":{"frontendDist":"dist"},
+  "app":{"windows":[],"security":{"dangerousDisableAssetCspModification":["style-src"],"csp":"default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' blob: data:; media-src 'self' blob: data:; object-src 'none'; frame-src 'none'; base-uri 'none'"}},
+  "bundle":{"publisher":"weex","copyright":"Copyright: weex | https://github.com/weeeeeex","active":false,"icon":["icons/icon.ico"]}
+}

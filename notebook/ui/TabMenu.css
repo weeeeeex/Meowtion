@@ -1,0 +1,42 @@
+.shell-tab[data-pinned=true] .shell-page-icon { position: relative; }
+.shell-tab-pin { color: #bdbab5; }
+/* Keep custom page glyphs visible without taking space from the title. */
+.shell-page-icon > * + .shell-tab-pin {
+  position: absolute;
+  bottom: -3px;
+  right: -4px;
+  color: #e0dedb;
+  background: #262626;
+  border-radius: 3px;
+}
+
+.shell-tab-menu {
+  position: fixed;
+  z-index: 1000;
+  width: min(252px, 100vw - 12px);
+  max-height: calc(100dvh - 12px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  color-scheme: dark;
+  padding: 4px;
+  border: 1px solid #383838;
+  border-radius: 10px;
+  background: #252525;
+  box-shadow: 0 6px 24px #0005, 0 2px 6px #0003;
+  color: #f0efed;
+  font: 14px/20px var(--notebook-font);
+}
+
+.shell-tab-menu button {
+  display: block;
+  width: 100%;
+  min-height: 29px;
+  padding: 0 7px;
+  border-radius: 5px;
+  text-align: left;
+}
+.shell-tab-menu button:enabled:is(:hover, :focus-visible) { background: #353535; }
+.shell-tab-menu button:enabled:active { background: #404040; }
+.shell-tab-menu button:disabled { color: #888; }
+.shell-tab-menu hr { border: 0; height: 1px; margin: 4px -4px; background: #383838; }

@@ -1,0 +1,123 @@
+/* Motion shared by the workspace, body-mounted menus and native dialogs. */
+:root {
+  --nf-settle: cubic-bezier(.22, .8, .26, 1);
+  --nf-focus: #8c969f;
+  --nf-field-focus: #242628;
+  --nf-field-border: #414447;
+  --nf-field-line: inset 0 -1px #727b83;
+}
+
+/* Animate only the open fractions. A resize or splitter drag can change the
+   panel dimensions on any frame without starting a second transition. */
+@property --nf-side-open { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --nf-chat-open { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --nf-expand { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --side-reveal { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --chat-reveal { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+:is(.shell, .nb-side-menu, dialog, [role=menu], [popover])
+  :is(button, a, [role=treeitem], [role=menuitem], [role=option], [role=button], select):focus-visible {
+  outline: 2px solid var(--nf-focus);
+  outline-offset: -2px;
+}
+/* Focus belongs to the complete control, including its icon and padding. */
+:is(.nc-filter, .nb-chat-filter, .np-search, .editor-emoji-filter, .page-menu-search,
+    .nf-search-field, .na-content label, .nf-chats label, .nf-import form, .nf-find):has(> input:focus) {
+  background-color: var(--nf-field-focus);
+  border-color: var(--nf-field-border);
+  box-shadow: var(--nf-field-line);
+}
+:is(.nc-filter, .nb-chat-filter, .np-search, .editor-emoji-filter, .page-menu-search,
+    .nf-search-field, .na-content label, .nf-chats label, .nf-import form, .nf-find) > input:focus {
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+}
+:is(.nf-prompt, .nf-storage-destination, .nf-provider-form, .nf-mcp-form, .nf-skills,
+    .nf-chats form, .nf-personalize .np-content) :is(input:not([type=radio],[type=checkbox]), textarea, .np-reference):focus-visible {
+  outline: none;
+  background-color: var(--nf-field-focus);
+  border-color: var(--nf-field-border);
+  box-shadow: var(--nf-field-line);
+}
+@media (forced-colors: active) {
+  :is(dialog, .shell, [popover]) :is(input, textarea, .np-reference):focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 1px;
+  }
+}
+.shell :is(.shell-strip, .shell-toolbar, .nc-top, .nc-tools), [role=menu] { user-select: none; }
+:is(.shell, dialog, [role=menu]) :is(input, textarea) { user-select: text; }
+
+@keyframes nf-pop {
+  from { opacity: 0; translate: 0 var(--nf-pop-y, -3px); scale: var(--nf-pop-scale, .99); }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes nf-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nf-label { from { opacity: .68; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .shell[data-ready] {
+    --nf-panel-motion: 220ms var(--nf-settle);
+    transition: --nf-side-open var(--nf-panel-motion), --nf-chat-open var(--nf-panel-motion);
+  }
+  .shell[data-ready] .shell-sidebar { transition: visibility var(--nf-panel-motion); }
+  .shell[data-ready] .shell-chat {
+    transition: visibility var(--nf-panel-motion), --nf-expand var(--nf-panel-motion);
+  }
+  .shell[data-ready] .shell-shade { transition: opacity 150ms ease, visibility 150ms; }
+  .shell[data-ready] .shell-floating {
+    clip-path: inset(-96px round 16px);
+    transition: clip-path 160ms var(--nf-settle), visibility 160ms var(--nf-settle);
+  }
+  .shell[data-ready] .shell-floating[inert] { clip-path: inset(100% 0 0 round 16px); }
+  @media (width < 730px) {
+    .shell[data-ready] .shell-chat { transition: visibility var(--nf-panel-motion); }
+  }
+  .nf-settings [role=tabpanel] { animation: nf-label 120ms ease-out; }
+  :is(.nc-hero, .nc-agent > button, .np-avatar, .shell-chat-tool) .nf-mascot { transition: transform 165ms var(--nf-settle); }
+  :is(.nc-hero, .nc-agent > button, .np-avatar, .shell-chat-tool):hover .nf-mascot { transform: scale(1.06); }
+  .np-avatar .nf-mascot { animation: nf-label 135ms var(--nf-settle); }
+
+  :is(.shell-strip, .shell-toolbar, .shell-empty, .nb-side, .nb-side-menu, .nc-chat, dialog, [role=menu], [popover]) button,
+  :is(.nb-side-row, .nf-search-row, .shell-tab, .nc-composer, .editor-icon) {
+    transition: background-color 105ms ease, color 100ms ease, border-color 120ms ease,
+      opacity 120ms ease, box-shadow 150ms ease;
+  }
+  .shell-mascot { transition: background-color 105ms ease, box-shadow 150ms ease; }
+
+  :where(.shell-menu, .nb-side-menu, .nc-popup, .np-popup, .editor-icons, .editor-references, [role=menu], [popover]:popover-open) {
+    --nf-pop-y: -3px;
+    transform-origin: top left;
+    animation: nf-pop 120ms var(--nf-settle);
+  }
+  .shell-menu, .nc-actions .nc-popup, .np-popup { transform-origin: top right; }
+  /* Sidebar menus measure their own bounding box before paint. */
+  .nb-side-menu { --nf-pop-scale: 1; }
+  .nc-tools .nc-popup, .ncc-popup, .nb-side-menu[data-above],
+  [data-placement^='top'] .editor-references {
+    --nf-pop-y: 3px;
+    transform-origin: bottom left;
+  }
+  .nc-tools :is(.nc-model, .nc-effort, .nc-usage) .nc-popup { transform-origin: bottom right; }
+  /* These two portals set the opposite inset to auto when they flip. */
+  .np-popup[style*='top: auto'] { --nf-pop-y: 3px; transform-origin: bottom right; }
+  .ncc-popup[style*='bottom: auto'] { --nf-pop-y: -3px; transform-origin: top left; }
+  dialog[open], [role=dialog]:not(dialog), dialog[open]::backdrop, .nf-toast { animation: nf-fade 120ms ease-out; }
+}
+
+html[data-motion='off'] *, html[data-motion='off'] *::before, html[data-motion='off'] *::after,
+html[data-motion='off'] dialog::backdrop {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+html[data-motion='off'] :is(.shell-mascot, svg.nf-mascot) { transform: none !important; }
+html[data-motion='off'] button:active { translate: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, dialog::backdrop {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

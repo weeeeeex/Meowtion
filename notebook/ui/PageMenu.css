@@ -1,0 +1,71 @@
+.shell-menu:has(> .page-menu) {
+  width: min(264px, 100vw - 64px);
+  padding: 0;
+  overflow: hidden;
+  border-color: #ffffff1a;
+  box-shadow: 0 5px 18px #0006, 0 1px 4px #0003;
+  --shell-hover: #ffffff10;
+}
+
+.page-menu {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 94px);
+  color: #efefed;
+}
+
+.page-menu-search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  margin: 10px 10px 5px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid #ffffff20;
+  border-radius: 6px;
+  color: var(--shell-muted);
+  background: #ffffff08;
+  cursor: text;
+}
+.page-menu-search:focus-within { border-color: #529fe9; box-shadow: 0 0 0 2px #2783de38; }
+.page-menu-search input { min-width: 0; flex: 1; outline: none; color: #efefed; }
+.page-menu-search input::placeholder { color: #a09f9c; }
+.page-menu-results {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #494949 transparent;
+}
+.page-menu-group { padding: 4px; }
+.page-menu-group + .page-menu-group { border-top: 1px solid #ffffff14; }
+.page-menu .page-menu-group button { height: 31px; gap: 10px; padding-inline: 10px; text-align: left; }
+.page-menu-group button svg { flex: none; color: #c4c3c0; }
+.page-menu-group button .page-menu-starred { color: #f0bf57; }
+.page-menu-group button:focus-visible { background: var(--shell-hover); }
+.page-menu-group .shell-trash svg { color: inherit; }
+.page-menu-group button.shell-trash:enabled:is(:hover, :focus-visible) { background: #ff887f13; color: #ff887f; }
+.page-menu-empty { padding: 10px 14px 15px; color: var(--shell-muted); font-size: 13px; }
+
+.page-menu-switch {
+  flex: 0 0 28px;
+  margin-left: auto;
+  padding: 2px;
+  border-radius: 9px;
+  background: #595959;
+}
+.page-menu-switch::before {
+  content: '';
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 2px #0004;
+}
+.page-menu [aria-checked='true'] .page-menu-switch { background: #2783de; }
+.page-menu [aria-checked='true'] .page-menu-switch::before { transform: translateX(12px); }
+@media (prefers-reduced-motion: no-preference) {
+  .page-menu-switch { transition: background-color 110ms; }
+  .page-menu-switch::before { transition: transform 130ms var(--nf-settle); }
+}

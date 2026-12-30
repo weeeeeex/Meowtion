@@ -1,0 +1,21 @@
+.nf-chats {width:min(560px,100vw - 28px);padding:0;margin:auto;border-radius:14px;border:1px solid #3b3b3b;color:#f0efed;background:#202020;box-shadow:0 18px 60px #0006;}
+.nf-chats::backdrop {background:#0006;}
+.nf-chats-content {padding:16px;}
+.nf-chats :is(header,button,label,form,.nf-chat-row){display:flex;align-items:center;gap:8px;}
+.nf-chats header {font-size:18px;font-weight:600;justify-content:space-between;padding:0 0 10px 6px;}
+.nf-chats button {padding:6px 7px;border-radius:6px;min-width:0;}
+.nf-chats button:enabled:hover {background:#ffffff10;color:#f0efed;}
+.nf-chats button:disabled {opacity:.4;}
+.nf-chats :is(label,form input) {background:#191919;border:1px solid #393939;padding:7px 9px;border-radius:7px;}
+.nf-chats label:focus-within {border-color:#529fe9;}
+.nf-chats label input:focus-visible {outline:0;}
+.nf-chats input,.nf-chat-row form {min-width:0;flex:1;}
+.nf-chats-list {margin-top:12px;overflow:auto;max-height:min(51dvh,402px);scrollbar-width:thin;}
+.nf-chat-row {min-height:42px;border-radius:8px;padding:2px 4px;gap:2px;color:#ada9a3;font-size:13px;}
+.nf-chat-row[data-selected=true] {background:#ffffff0c;}
+.nf-chat-row .nf-chat-open {color:#f0efed;flex:1;font-size:14px;}
+.nf-chat-open span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.nf-chat-open time {margin-left:auto;font-size:12px;color:#ada9a3;white-space:nowrap;}
+.nf-chat-open :is(svg,time) {flex:none;}
+.nf-chats .nf-chat-remove {color:#ef8579;}
+.nf-chats-list p {color:#aaa9a6;text-align:center;}

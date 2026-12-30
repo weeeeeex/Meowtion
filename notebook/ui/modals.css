@@ -1,0 +1,82 @@
+.nf-prompt {
+  margin: auto;
+  border: 1px solid #414141;
+  border-radius: 12px;
+  box-shadow: 0 10px 42px #0007;
+  background: #252525;
+  color: #f0efed;
+  font: 14px/1.5 var(--notebook-font);
+  max-width: min(420px, 90vw);
+  width: 100%;
+  padding: 0;
+}
+.nf-prompt::backdrop {
+  background: #0007;
+}
+.nf-prompt form {
+  padding: 20px;
+  max-height: 70vh;
+  overflow: auto;
+}
+.nf-prompt strong {
+  font-size: 16px;
+  display: block;
+  margin-bottom: 16px;
+}
+.nf-prompt p {
+  color: #bcbab6;
+  overflow-wrap: anywhere;
+}
+.nf-prompt input {
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: 6px;
+  background: #191919;
+  color: inherit;
+  border: 1px solid #474747;
+  outline-color: #2783de;
+}
+.nf-prompt footer,
+.nf-prompt form > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+.nf-prompt form > div span {
+  margin-right: auto;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.nf-prompt button {
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: inherit;
+  cursor: pointer;
+  background: #333;
+}
+.nf-prompt button:hover {
+  filter: brightness(1.23);
+}
+.nf-prompt .nf-primary {
+  background: #2476c5;
+}
+.nf-prompt .nf-danger {
+  background: #a63630;
+}
+.nf-toast {
+  position: fixed;
+  z-index: 9999;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #303030;
+  border: 1px solid #444;
+  font-size: 14px;
+  box-shadow: 0 4px 12px #0004;
+  overflow-wrap: anywhere;
+}
