@@ -1,7 +1,7 @@
 // Real Settings/Editor components, headless Edge, disposable IPC fixtures only.
 import assert from 'node:assert/strict'
 import {fileURLToPath} from 'node:url'
-import {mkdirSync} from 'node:fs'
+import {mkdirSync,readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {createServer} from 'vite'
 import {chromium,expect} from '@playwright/test'
@@ -120,7 +120,7 @@ try{
     await expect(settings.locator('.nf-updates h2 img')).toHaveCSS('border-radius','50%')
     const last=settings.locator('footer small'),version=settings.locator('footer span')
     await expect(last).toHaveText('Last checked: Never')
-    await expect(version).toContainText('Version 1.0.0')
+    await expect(version).toContainText('Version '+JSON.parse(readFileSync(new URL('../package.json', import.meta.url),'utf8')).version)
     const capture=process.env.MEOWTION_QA_OUTPUT
     if(capture){mkdirSync(capture,{recursive:true});await settings.screenshot({path:join(capture,`update-idle-${width}.png`),animations:'disabled'})}
     assert.deepEqual(await page.evaluate(()=>{
