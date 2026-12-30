@@ -230,7 +230,9 @@ mod tests {
     fn version_and_cache_boundaries() {
         assert!(target_version("0.2.9").unwrap());
         assert!(!target_version(VERSION).unwrap());
-        assert!(target_version("1.0.1").is_err());
+        let mut next = semver::Version::parse(VERSION).unwrap();
+        next.patch += 1;
+        assert!(target_version(&next.to_string()).is_err());
         let root = Path::new(r"D:\test");
         assert!(!handoff(Path::new(r"D:\Downloads\setup.exe"), root));
         assert!(handoff(
