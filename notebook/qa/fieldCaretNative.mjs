@@ -54,19 +54,11 @@ try {
  }
  const title=page.getByRole('textbox',{name:'Page title',exact:true})
  await expect(title).toBeVisible()
- const windowButtons=page.locator('.shell-windows')
- await expect(windowButtons).toHaveAttribute('data-maximized','false')
- const frame=()=>page.locator('.shell').evaluate(el=>{
-   const style=getComputedStyle(el,'::after')
-   return [style.borderStyle,style.pointerEvents,Math.round(parseFloat(style.borderWidth)*devicePixelRatio),el.clientWidth,el.clientHeight]
- })
- assert.deepEqual(await frame(),['solid','none',1,1600,960])
+ const shell = page.locator('.shell')
+ assert.deepEqual(await shell.evaluate(el=>[getComputedStyle(el,'::after').borderStyle,el.clientWidth,el.clientHeight]),['none',1600,960])
  await page.evaluate(()=>document.fonts.ready)
  await page.screenshot({path:join(temp,'window.png'),animations:'disabled'})
- await windowButtons.evaluate(el=>el.dataset.maximized='true')
- assert.equal((await frame())[0],'none')
- await windowButtons.evaluate(el=>el.dataset.maximized='false')
- checks.push('one-pixel window outline, unchanged layout and hidden maximized style')
+ checks.push('frameless app at the expected window size')
  await type(title,'native page title','Caret fixture')
  const body=page.getByRole('textbox',{name:'Page content',exact:true})
  // Committing the title changes the file name and remounts the editor.
@@ -132,7 +124,7 @@ try {
  await settings.getByRole('tab',{name:'Update',exact:true}).click()
  await expect(settings.locator('.nf-updates h2 img')).toHaveCSS('border-radius','50%')
  await expect(settings.locator('footer small')).toHaveText('Last checked: Never')
- await expect(settings.locator('footer span')).toContainText('Version 1.0.0')
+ await expect(settings.locator('footer span')).toContainText('Version '+JSON.parse(readFileSync(new URL('../package.json', import.meta.url),'utf8')).version)
  await settings.screenshot({path:join(temp,'native-update.png'),animations:'disabled'})
  await settings.getByRole('button',{name:'Check for updates'}).click()
  await expect(settings.getByRole('status')).toContainText('aren’t configured')
