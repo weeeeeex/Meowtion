@@ -1,12 +1,42 @@
-# Meowtion 1.0.0
+<p align="center"><img src="notebook/icons/icon.png" width="108" height="108" alt="Meowtion cat"></p>
+<h1 align="center">Meowtion</h1>
+<p align="center">A Markdown notebook for Windows. Keep your notes on your PC and bring your own AI.</p>
+<p align="center"><strong><a href="https://github.com/weeeeeex/Meowtion/releases">Download for Windows x64</a></strong></p>
 
-A Windows Markdown notebook with optional AI assistance. Notes stay as local files. Bring your own AI provider; no account, API key, author notebook or chat history is included.
+![In Meowtion, a note about Riga becomes a three-stop walking route. The AI exchange is scripted for this demo.](docs/media/showcase.webp)
 
-Copyright: weex | https://github.com/weeeeeex
+## Why Meowtion?
 
-**Source-available under [PolyForm Noncommercial 1.0.0](LICENSE), not OSI-approved open source.** Third-party components keep their own licenses. Commercial use of original Meowtion code requires separate permission from the copyright holder.
+- No Meowtion subscription or account required
+- A familiar interface with a sidebar, tabs and a page editor
+- Built with Rust, Tauri and React
+- Fast navigation and fluid animations
+- Designed for low RAM, CPU and GPU usage
 
-## Run
+![A Riga travel plan with formatted text and an illustration, alongside the page list and AI chat.](docs/media/notebook.webp)
+
+## What can you do?
+
+- **Pages** | Give a trip, a class or a project its own page.
+- **Rich formatting** | Mix headings, lists, links, tables and images on the same page.
+- **Notion import** | Bring your notes and attachments into Meowtion.
+- **Optional AI chat** | Connect your preferred provider with your own API key or use a local model. Provider charges may apply.
+- **MCP tools** | Connect your browser, GitHub or filesystem when you need them.
+
+![Switching notes from the sidebar, closing a tab and typing Hello as a heading.](docs/media/pages.webp)
+
+## Moving from Notion and other notebook apps
+
+<img align="right" src="docs/media/import.webp" width="320" alt="Choosing a Notion ZIP, reviewing four pages and completing the import">
+
+Export your Notion pages as **Markdown & CSV** with files and images included. In Meowtion, open **Settings → Import**, click **Choose files** and select your ZIP archive. Review the pages and attachments, then click **Import pages**. Your existing pages stay unchanged.
+
+<br clear="right">
+
+## Getting started
+
+<details>
+<summary>Install Meowtion and set up optional AI tools</summary>
 
 1. Download `Meowtion-1.0.0-x64.exe` from the project's GitHub Releases page. The companion `Meowtion-1.0.0-source.zip` contains the code for developers.
 2. If you have an older MSI, read the transition instructions below first. Open the EXE, follow Setup and open **Meowtion** from Start.
@@ -16,9 +46,12 @@ Copyright: weex | https://github.com/weeeeeex
 
 Requires Windows x64 and the **Microsoft Edge WebView2 Evergreen Runtime**. WebView2 is not bundled: using the installed shared runtime keeps the download much smaller. The app executable embeds its frontend, but is not the complete AI-enabled distribution on its own. The separate OpenCode v2.6.7 engine is bundled in binary releases; no Node.js, Rust or pnpm installation is needed to run the app.
 
-This is an unsigned release candidate. Windows may show a reputation warning. See [release validation](docs/release-validation.md), [EXE build instructions](installer/README.md), and [publication checklist](docs/PUBLISHING.md) for remaining checks before a public release.
+The 1.0.0 candidate is unsigned. Windows may show a reputation warning. See [release validation](docs/release-validation.md), [EXE build instructions](installer/README.md), and the [publication checklist](docs/PUBLISHING.md).
 
-## Updates
+</details>
+
+<details>
+<summary>Updates and migration from an older installer</summary>
 
 **What's new in 1.0.0:** A thin gray outline marks the window edge when Meowtion is restored. **Settings → Appearance** contains the quick tour, window background and animation switch. See **Update** for the version and **Legal** for copyright and license information.
 
@@ -30,7 +63,10 @@ This is an unsigned release candidate. Windows may show a reputation warning. Se
 
 This build uses `https://example.com` for the **GitHub Releases** button. Online checks and downloads remain inactive until a publisher configures the release repository at build time. See [Publishing](docs/PUBLISHING.md).
 
-## Your data
+</details>
+
+<details>
+<summary>Your data, storage and uninstallation</summary>
 
 Click the small cat beside **Meowtion** in the sidebar to choose a workspace emoji. **Remove** restores the cat. The Meowtion logo is also available in the emoji menu. Page icons are independent.
 
@@ -50,7 +86,10 @@ The public edition does **not** automatically import another application's OpenC
 
 Open **`Uninstall Meowtion.exe`** in the app folder, **Uninstall Meowtion** in Start, or **Windows Settings → Apps → Meowtion → Uninstall**. Choose **app only** (keep data), **app and data**, or **data only** (keep the installed app). Quit Meowtion first. Permanent data deletion has a separate confirmation listing exact recognized folders; back up first. Local key deletion does not revoke provider keys. Manual backups and cloud Notion are not touched. See [PRIVACY.md](PRIVACY.md).
 
-## Build from source
+</details>
+
+<details>
+<summary>Build from source and run tests</summary>
 
 `notebook/ui/` contains the React interface, `notebook/src/` the Rust application and Windows setup code, and `notebook/qa/` the local tests. New notebooks start with [the default assistant rules](notebook/resources/AGENTS.md) and a [Welcome page](notebook/resources/Welcome.md). The [engine instructions](tools/opencode/README.md) explain how to supply the optional AI engine for packaging. Keep your working notebook in a separate directory.
 
@@ -94,7 +133,16 @@ This test creates generic disposable data; it does not automate the desktop or u
 
 The animation suite checks typing and deletion, caret motion between clicks, tab timing, send/reply/scroll/panel/menu/dialog/access effects, and reduced-motion fallbacks. The app's **Settings → Appearance → Interface animations** switch and Windows accessibility settings can disable animation.
 
-## Licensing and fonts
+</details>
+
+## License
+
+Copyright: weex / https://github.com/weeeeeex
+
+Meowtion is source-available under [PolyForm Noncommercial 1.0.0](LICENSE). You may use, modify and redistribute the original code for permitted noncommercial purposes under the license terms. Retain the [required attribution](NOTICE). Commercial use of the original code requires separate permission from the copyright holder. Third-party components keep their own licenses.
+
+<details>
+<summary>Fonts, emoji and third-party notices</summary>
 
 The interface uses **Huawei HarmonyOS Sans**, with original font files retained unmodified. Copyright 2021–2025 Huawei Device Co., Ltd. The [font agreement](licenses/HarmonyOS-Sans.txt) permits bundling unmodified fonts with software and prohibits standalone font redistribution and modification. See **Settings → Legal** for attribution and the full font terms.
 
@@ -102,4 +150,4 @@ Page icons use locally bundled **Google Noto 3D** artwork, extracted from the of
 
 See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), the [component inventory](licenses/DEPENDENCIES.md), and `licenses/`. The companion source archive contains cached, unmodified source for the MPL-covered runtime libraries under `third-party/MPL-sources/`; distribute that source archive alongside the binary candidate. The independent engine's upstream notices/provenance must also be checked before final public release.
 
-No repository, GitHub release, account or publication is created by these scripts. Publish only the clean source tree or source archive—not a working installation, dependency cache, test evidence, `.env`, notebook or profile directory.
+</details>
