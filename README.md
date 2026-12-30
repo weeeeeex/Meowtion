@@ -59,9 +59,9 @@ The 1.0.0 candidate is unsigned. Windows may show a reputation warning. See [rel
 
 **Updating an EXE installation:** Quit Meowtion from the tray and open the newer x64 EXE. Review the version and choose **Update** or **Cancel**. Setup reuses both folders and stages the new files beside the existing app, so leave space for a full copy. Keep the installer and personal files outside the application folder. If a swap is interrupted, reopen Setup to recover before starting Meowtion. Check the installed version under **Settings → Update**.
 
-**Settings → Update** shows the installed version and the last successful check. Choose **Every start**, **Daily**, **Every 2 days** (default), **Weekly** or **Never**. Checks run only while Meowtion is open. When a release channel is configured, **Update** downloads a newer installer with progress. **Install and close** saves your work and starts Meowtion Setup. You can reopen Meowtion from Start afterward.
+**Settings → Update** shows the installed version and the last successful check. Choose **Every start**, **Daily**, **Every 2 days** (default), **Weekly** or **Never**. Checks run only while Meowtion is open. When a newer release is available, **Update** downloads a newer installer with progress. **Install and close** saves your work and starts Meowtion Setup. You can reopen Meowtion from Start afterward.
 
-This build uses `https://example.com` for the **GitHub Releases** button. Online checks and downloads remain inactive until a publisher configures the release repository at build time. See [Publishing](docs/PUBLISHING.md).
+The app checks [Meowtion Releases](https://github.com/weeeeeex/Meowtion/releases) without signing in. Checks need a public, stable release. If the repository is private, download the installer from **Actions** while signed in. Older builds with online checks disabled need a manual upgrade to a higher version. See [Publishing](docs/PUBLISHING.md).
 
 </details>
 
@@ -90,6 +90,8 @@ Open **`Uninstall Meowtion.exe`** in the app folder, **Uninstall Meowtion** in S
 
 <details>
 <summary>Build from source and run tests</summary>
+
+**Build in your browser:** Open [github.dev](https://github.dev/weeeeeex/Meowtion) to edit and commit changes, then open [Actions → Build Windows installer](https://github.com/weeeeeex/Meowtion/actions/workflows/windows.yml) and select **Run workflow**. For an upgrade, enter a version higher than the one installed (for example `1.0.1`). Leave the field blank to use the project version. When the job succeeds, download **Meowtion-Windows-x64** under **Artifacts** and extract the ZIP. It contains Setup, matching source, a verification report and checksums. Keep a copy: artifacts expire after seven days. This manual build uses Windows runner minutes and does not publish a Release.
 
 `notebook/ui/` contains the React interface, `notebook/src/` the Rust application and Windows setup code, and `notebook/qa/` the local tests. New notebooks start with [the default assistant rules](notebook/resources/AGENTS.md) and a [Welcome page](notebook/resources/Welcome.md). The [engine instructions](tools/opencode/README.md) explain how to supply the optional AI engine for packaging. Keep your working notebook in a separate directory.
 
