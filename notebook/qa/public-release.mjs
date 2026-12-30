@@ -76,7 +76,8 @@ async function shutdown() {
 }
 try {
   await launch()
-  assert.ok(existsSync(join(vault,'pages/Welcome.md')))
+  assert.equal(readFileSync(join(vault,'pages/Welcome.md'),'utf8'),
+    readFileSync(new URL('../resources/Welcome.md',import.meta.url),'utf8'))
   assert.ok(existsSync(join(vault,'AGENTS.md')))
   const seed=readFileSync(new URL('../resources/AGENTS.md',import.meta.url),'utf8')
   const instructions=await rpc('instructions')
