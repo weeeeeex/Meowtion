@@ -20,9 +20,16 @@
   outline: 2px solid var(--nf-focus);
   outline-offset: -2px;
 }
-/* Focus belongs to the complete control, including its icon and padding. */
-:is(.nc-filter, .nb-chat-filter, .np-search, .editor-emoji-filter, .page-menu-search,
-    .nf-search-field, .na-content label, .nf-chats label, .nf-import form, .nf-find):has(> input:focus) {
+/* Model and page filters keep their inset surface while typing. */
+:is(.shell, dialog, [role=menu], [popover], .nb-side-menu, .nc-chat, .np-pages, .editor-icons)
+  :is(.nc-filter, .np-search, .nb-chat-filter, .page-menu-search, .editor-emoji-filter, .na-content label, .nf-chats label) {
+  background: #1c1c1c;
+  border-radius: 6px;
+  border-color: transparent;
+  box-shadow: none;
+}
+.nc-chat .nc-filter:focus-within > svg { color: inherit; }
+.nf-import form:has(> input:focus) {
   background-color: var(--nf-field-focus);
   border-color: var(--nf-field-border);
   box-shadow: var(--nf-field-line);
