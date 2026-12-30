@@ -80,7 +80,7 @@ export default function UpdateSettings({w}:{w:Workspace}) {
     unconfigured:'Online updates aren’t configured yet. Quit Meowtion from the tray, open a newer Meowtion Setup EXE and choose Update.',
     available:`Meowtion ${offer?.version} is available.`,downloading:`${(bytes/1048576).toFixed(1)} of ${((offer?.size??0)/1048576).toFixed(1)} MB`,
     ready:w.busyId!=null?'Wait for the AI reply to finish before installing.':`Version ${offer?.version} is ready. Meowtion will save your work and close.`,
-    installing:'Saving your work and starting Windows Installer…'}[status]
+    installing:'Saving your work and starting Meowtion Setup…'}[status]
   return <div className="nf-updates">
     <h2><img src={appLogo} alt="" width={44} height={44} draggable={false}/>Meowtion</h2>
     <div className="nf-update-actions">
