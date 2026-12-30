@@ -97,8 +97,9 @@ async function exercise(page, size) {
   await icon.click()
   await expect(recentPages).toHaveCount(0)
   await expect(filter).toBeFocused()
-  assert.ok(await filter.evaluate(el => getComputedStyle(el).outlineStyle === 'none' && getComputedStyle(el.parentElement).boxShadow !== 'none'),
-    'only the outer search field should have a focus ring')
+  assert.ok(await filter.evaluate(el => getComputedStyle(el).outlineStyle === 'none' && getComputedStyle(el.parentElement).boxShadow === 'none'),
+    'The icon filter should keep the same surface as focus moves')
+  await expect(filter.locator('..')).toHaveCSS('background-color', 'rgb(28, 28, 28)')
   await expect(button('Meowtion logo')).toHaveAttribute('aria-pressed', 'true')
   await page.evaluate(async () => {
     await document.fonts.ready
