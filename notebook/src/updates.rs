@@ -11,11 +11,11 @@ use std::{
     time::Duration,
 };
 
-// Set to the publisher's https://github.com/OWNER/REPO/releases at build time.
-// The placeholder is a browser link only. It is never an update feed.
+// Only the publisher can override the channel at compile time.
+const DEFAULT_RELEASES: &str = "https://github.com/weeeeeex/Meowtion/releases";
 const RELEASES: &str = match option_env!("MEOWTION_RELEASES_URL") {
     Some(url) => url,
-    None => "https://example.com",
+    None => DEFAULT_RELEASES,
 };
 const LIMIT: u64 = 512 * 1024 * 1024;
 const CHECK: &str = "Could not check GitHub Releases. Try again later.";
@@ -43,7 +43,7 @@ pub fn open_releases() -> Result<(), String> {
     if crate::profile::test_profile().is_some() {
         return Err("External links disabled in tests".into());
     }
-    if RELEASES != "https://example.com" && repository(RELEASES).is_none() {
+    if repository(RELEASES).is_none() {
         return Err(CHECK.into());
     }
     use windows_sys::Win32::UI::Shell::ShellExecuteW;
@@ -154,6 +154,10 @@ impl Updates {
             .send()
             .await
             .map_err(|_| CHECK)?;
+        // GitHub masks private repositories and missing stable releases with the same status.
+        if response.status() == reqwest::StatusCode::NOT_FOUND {
+            return Err("No public release found. The repository may be private or have no stable releases yet.".into());
+        }
         if !response.status().is_success() {
             return Err(CHECK.into());
         }
@@ -298,14 +302,24 @@ mod tests {
     }
     #[test]
     fn trusted_repository_and_stable_newer_installer_only() {
+        assert_eq!(repository(DEFAULT_RELEASES), Some("weeeeeex/Meowtion"));
         assert!(repository("https://example.com").is_none());
         assert!(repository("https://github.com/owner/../releases").is_none());
         assert_eq!(
             repository("https://github.com/acme/app/releases"),
             Some("acme/app")
         );
-        let mut data = json!({"draft":false,"prerelease":false,"tag_name":"v1.0.1","assets":[{"name":"Meowtion-1.0.1-x64.exe","size":12,"digest":format!("sha256:{}","a".repeat(64)),"browser_download_url":"https://github.com/acme/app/releases/download/v1.0.1/Meowtion-1.0.1-x64.exe"}]});
-        assert_eq!(parse("acme/app", &data).unwrap().unwrap().version, "1.0.1");
+        let mut next = Version::parse(VERSION).unwrap();
+        next.patch += 1;
+        let name = format!("Meowtion-{next}-x64.exe");
+        let mut data = json!({
+            "draft": false, "prerelease": false, "tag_name": format!("v{next}"),
+            "assets": [{
+                "name": name, "size": 12, "digest": format!("sha256:{}", "a".repeat(64)),
+                "browser_download_url": format!("https://github.com/acme/app/releases/download/v{next}/{name}")
+            }]
+        });
+        assert_eq!(parse("acme/app", &data).unwrap().unwrap().version, next.to_string());
         assert!(parse("other/repo", &data).is_err());
         data["assets"][0]["digest"] = Value::Null;
         assert!(parse("acme/app", &data).is_err());
