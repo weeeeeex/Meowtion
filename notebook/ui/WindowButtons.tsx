@@ -70,7 +70,7 @@ export default function WindowButtons({ action }: { action: Workspace['windowAct
     }
   }, [])
   const middle = maximized ? 'Restore down' : 'Maximize'
-  return <div className="shell-windows" data-active={active} data-maximized={maximized}>
+  return <div className="shell-windows" data-active={active}>
     <button aria-label="Minimize" title="Minimize" onClick={() => action('minimize')}><CaptionIcon kind="minimize" dpi={dpi} /></button>
     <button aria-label={middle} title={middle} onClick={() => action('maximize')}><CaptionIcon kind={maximized ? 'restore' : 'maximize'} dpi={dpi} /></button>
     <button aria-label="Close window" title="Close window" onClick={() => action('close')}><CaptionIcon kind="close" dpi={dpi} /></button>
