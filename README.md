@@ -53,7 +53,7 @@ The 1.0.0 candidate is unsigned. Windows may show a reputation warning. See [rel
 <details>
 <summary>Updates and migration from an older installer</summary>
 
-**What's new in 1.0.0:** A thin gray outline marks the window edge when Meowtion is restored. **Settings → Appearance** contains the quick tour, window background and animation switch. See **Update** for the version and **Legal** for copyright and license information.
+**What's new in 1.0.0:** The frameless window has no extra outline, search filters keep their dark fill while typing, and the Welcome page is shorter. **Settings → Appearance** contains the quick tour, window background and animation switch. See **Update** for the version and **Legal** for copyright and license information.
 
 **Switching from an MSI (through 0.2.8):** Back up your notebook and quit Meowtion from the system tray. Open the new EXE under the same Windows account. Keep its transition screen open while you go to **Windows Settings → Apps → Installed apps → Meowtion → Uninstall**. Select **Uninstall app only**. When removal is complete, close the old uninstaller, return to Setup and choose **Continue**. Check the prefilled folders and choose **Install**. Setup remembers the MSI folder choices while open and keeps your registered notebook location. Cancelling Setup does not undo a separate uninstall. Windows Installer can still show its rollback warning during the old product's removal. If removal fails, stop and check Windows Apps before retrying. Leave Windows folder permissions alone.
 
