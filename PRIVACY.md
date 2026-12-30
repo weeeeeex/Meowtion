@@ -14,7 +14,7 @@ MCP definitions, headers, environment variables and enable switches added in **S
 
 Google Noto 3D page-emoji artwork is bundled locally as lossless WebP images. Browsing emoji does not contact an emoji CDN.
 
-**Settings → Update** stores the check frequency and last successful check locally. The default build has no online feed. The GitHub Releases button opens the placeholder `https://example.com` only on request. In publisher-configured builds, checks contact GitHub with the app version and normal HTTPS connection metadata. Neither notes nor credentials are included. Select **Never** to turn off automatic checks. Downloading a new installer requires an explicit click and uses `%LOCALAPPDATA%\Meowtion-Location\Updates`. Installation requires a second click.
+**Settings → Update** stores the check frequency and last successful check locally. The default channel is [Meowtion Releases](https://github.com/weeeeeex/Meowtion/releases). Meowtion requests the latest stable release from the GitHub API without signing in. GitHub receives your IP address, app version and normal HTTPS metadata. Notes, API keys and account credentials are excluded. Select **Never** to disable scheduled checks. Downloads require a click and use `%LOCALAPPDATA%\Meowtion-Location\Updates`. Installation requires a second click. The Releases button opens your browser, which may already be signed in.
 
 AI is optional. When you invoke it, your selected provider receives your messages, selected instructions, current-page context and any note/tool content used to answer. The provider's own privacy terms and charges apply. The app does not include an author-hosted proxy or shared author credentials.
 
