@@ -46,10 +46,32 @@ fn directory_delete_guard(path: &Path) -> Result<fs::File,String> {
         .custom_flags(BACKUP_SEMANTICS).open(path)
         .map_err(|_|"A data folder is still in use or cannot be removed. Close other tools and retry; no data was deleted.".into())
 }
-fn normalized(path: &Path) -> String { crate::data_location::display_path(path).trim_end_matches(['\\','/']).to_lowercase() }
+fn comparison_key(path: &Path) -> PathBuf {
+    PathBuf::from(crate::data_location::display_path(path).to_lowercase())
+}
+
+// Keep the original location guarded too. Windows can expand short names when
+// resolving a data root, and the application or protected leaf may be absent.
+fn guard_paths(path: &Path) -> Result<[PathBuf; 2], String> {
+    const ERROR: &str = "Cannot safely resolve an application or protected folder.";
+    if !path.is_absolute() || path.components().any(|c| c == std::path::Component::ParentDir) {
+        return Err(ERROR.into());
+    }
+    for parent in path.ancestors() {
+        match parent.canonicalize() {
+            Ok(base) => {
+                let tail = path.strip_prefix(parent).map_err(|_| ERROR)?;
+                return Ok([comparison_key(path), comparison_key(&base.join(tail))]);
+            }
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => continue,
+            Err(_) => return Err(ERROR.into()),
+        }
+    }
+    Err(ERROR.into())
+}
+
 fn overlaps(a: &Path, b: &Path) -> bool {
-    let a=normalized(a);let b=normalized(b);
-    a==b || a.starts_with(&(b.clone()+"\\")) || b.starts_with(&(a.clone()+"\\"))
+    a.starts_with(b) || b.starts_with(a)
 }
 
 #[derive(Debug)]
@@ -60,6 +82,8 @@ pub struct DataPlan { pub roots: Vec<PathBuf>, files: Vec<Entry>, directories: V
 impl DataPlan {
     pub fn file_count(&self) -> usize { self.files.len() }
     pub fn prepare(candidates: &[PathBuf], application: &Path, protected: &[PathBuf]) -> Result<Self,String> {
+        let application = guard_paths(application)?;
+        let protected = protected.iter().map(|p| guard_paths(p)).collect::<Result<Vec<_>, _>>()?;
         let mut plan=Self { roots:Vec::new(), files:Vec::new(), directories:Vec::new(), bytes:0 };
         for root in candidates {
             if !root.is_absolute() || root.components().any(|part| matches!(part,std::path::Component::ParentDir|std::path::Component::CurDir)) {
@@ -72,12 +96,14 @@ impl DataPlan {
                 Err(_)=>return Err("The data folder is unavailable. Reconnect its drive before deleting data.".into()),
             };
             let root=root.canonicalize().map_err(|_|"Cannot resolve the data folder")?;
-            if !metadata.is_dir() || root.parent().is_none() || overlaps(&root,application)
-                || protected.iter().any(|p| normalized(&root)==normalized(p) || normalized(p).starts_with(&(normalized(&root)+"\\"))) {
+            let key = comparison_key(&root);
+            if !metadata.is_dir() || root.parent().is_none()
+                || application.iter().any(|app| overlaps(&key, app))
+                || protected.iter().flatten().any(|path| path.starts_with(&key)) {
                 return Err("Refusing to delete a system, application, profile or shared parent folder.".into());
             }
-            if plan.roots.iter().any(|p| normalized(p)==normalized(&root)) { continue; }
-            if plan.roots.iter().any(|p|overlaps(p,&root)) { return Err("Overlapping data folders need manual review.".into()); }
+            if plan.roots.iter().any(|p| comparison_key(p) == key) { continue; }
+            if plan.roots.iter().any(|p| overlaps(&comparison_key(p), &key)) { return Err("Overlapping data folders need manual review.".into()); }
             // Bootstrap can retain an empty original folder before the first
             // notebook initialization. An empty folder contains no user data;
             // leave it alone rather than treating it as an owned notebook.
@@ -183,6 +209,21 @@ mod tests {
         fs::remove_file(data.join("unrelated.txt")).unwrap();
         let plan=DataPlan::prepare(&[data.clone()],&app,&[]).unwrap();assert_eq!(plan.file_count(),2);
         plan.delete().unwrap();assert!(!data.exists());assert!(app.is_dir());assert!(root.join("keep.txt").exists());
+    }
+    #[test]
+    #[cfg(windows)]
+    fn equivalent_paths_guard_missing_children_and_allow_siblings() {
+        let root = fixture("aliases");
+        let data = root.join("data");
+        let alias = root.join("data.");
+        assert_eq!(alias.canonicalize().unwrap(), data.canonicalize().unwrap());
+        let candidates = std::slice::from_ref(&data);
+        let sibling = root.join("data-backup");
+        let child = alias.join("missing").join("child");
+        assert!(DataPlan::prepare(candidates, &child, &[]).is_err());
+        assert!(DataPlan::prepare(candidates, &sibling, &[child]).is_err());
+        assert!(DataPlan::prepare(candidates, &sibling, &[root.clone()]).is_ok());
+        assert!(data.join("notebook/pages/Note.md").is_file());
     }
     #[test]
     fn changed_tree_app_overlap_and_protected_parents_are_never_deleted() {
