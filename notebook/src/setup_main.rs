@@ -200,7 +200,7 @@ fn main() {
                     "FILES.json",
                     PROGRAMS[0],
                     PROGRAMS[1],
-                    "tools/opencode/opencode.exe",
+                    "meowtion-mcp.exe",
                 ]
                 .iter()
                 .all(|name| archive.by_name(name).is_ok())

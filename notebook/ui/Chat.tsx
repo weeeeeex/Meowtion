@@ -176,6 +176,21 @@ function messageContent({ role, text, stopped, activity, error }: Msg, active: b
   return { text: legacy ? '' : text, stopped: legacy || (role === 'assistant' && stopped === true) }
 }
 
+function Elapsed({ startedAt, elapsedMs, active }: { startedAt?: number; elapsedMs?: number; active: boolean }) {
+  const fallback = useRef(Date.now())
+  const [now, setNow] = useState(Date.now)
+  useEffect(() => {
+    if (!active) return
+    setNow(Date.now())
+    const timer = window.setInterval(() => setNow(Date.now()), 1000)
+    return () => window.clearInterval(timer)
+  }, [active, startedAt])
+  const seconds = Math.max(0, Math.floor((active ? now - (startedAt ?? fallback.current) : elapsedMs ?? 0) / 1000))
+  const minutes = Math.floor(seconds / 60)
+  const label = `${minutes}:${String(seconds % 60).padStart(2, '0')}`
+  return <time className="nc-elapsed" dateTime={`PT${seconds}S`} aria-live="off" aria-label={`Elapsed time ${label}`}>{label}</time>
+}
+
 // The agent mutates an answer in place. Snapshot its fields as memo props so
 // even a status-only update reaches the row without reparsing the Markdown.
 const Message = memo(function Message(props: Msg & {
@@ -192,11 +207,13 @@ const Message = memo(function Message(props: Msg & {
     {changes && w.settings.showChanges && <Review w={w} changes={changes}/>}
     {status && <div role="status" className={stopped ? 'nc-stopped' : 'nc-activity'}>
       <span key={status} title={stopped ? undefined : activity}>{status}</span>
+      {(active || props.elapsedMs !== undefined) && <Elapsed startedAt={props.startedAt} elapsedMs={props.elapsedMs} active={active}/>}
     </div>}
     {!status && error && <div role="alert" className="nc-error">{error}</div>}
     {!status && text && <div className="nc-message-tools">
       <button title="Copy message" aria-label="Copy message" onClick={()=>copy(plainMentions(text,w.pages))}><CopyIcon size={15}/></button>
       <button title="Quote in reply" aria-label="Quote in reply" onClick={()=>append(text.replace(/^/gm,'> ')+'\n\n')}><QuotesIcon size={15}/></button>
+      {role === 'assistant' && props.elapsedMs !== undefined && <Elapsed elapsedMs={props.elapsedMs} active={false}/>}
     </div>}
   </article>
 })
@@ -339,18 +356,18 @@ export default function Chat({ w }: { w: Workspace }) {
             {key:'command',label:'Use a skill',icon:<MagicWandIcon size={17}/>,action:()=>show('command')},
             {key:'skill',label:'Manage skills',icon:<PlusIcon size={17}/>,action:w.editSkills},
           ]}><PlusIcon className="nc-context-plus" size={17}/></Picker>
-          <Picker label="Notebook access" tooltip={modes[w.access]} position="approval" disabled={w.busyId!==null} choices={()=>(Object.keys(modes) as Access[]).map(key=>({
+          <Picker label="Notebook access" tooltip={`${modes[w.access]}${busyId !== null ? ' · Applies to the next message' : ''}`} position="approval" choices={()=>(Object.keys(modes) as Access[]).map(key=>({
             key,label:modes[key],hint:accessHints[key],icon:<AccessIcon access={key}/>,selected:w.access===key,action:()=>w.setAccess(key)
           }))}><AccessTriggerIcon access={w.access} motion={w.settings.motion}/>{!w.settings.compactApproval&&<span className="nc-access-label"><span className="nc-control-label">{modes[w.access]}</span></span>}</Picker>
-          <Picker label="Choose AI model" position="model" disabled={w.busyId!==null||w.modelLoading} choices={() => [ ...w.models.map(([id, name]) => ({
+          <Picker label="Choose AI model" tooltip={busyId !== null ? 'Choose AI model · Applies to the next message' : undefined} position="model" disabled={w.modelLoading} choices={() => [ ...w.models.map(([id, name]) => ({
             key: id, label: (name || id).split(' / ').at(-1)!, detail:id.split('/')[0], selected: (chat.model || '') === id, action: () => w.setModel(id),
           })),{key:'refresh',label:w.modelLoading?'Loading…':'Refresh models',icon:<ArrowsClockwiseIcon size={18}/>,action:w.loadModels},
           {key:'settings',label:'Settings',icon:<GearSixIcon size={18}/>,action:w.openSettings} ]}>
              <span className="nc-control-label" key={model} title={model}>{label}</span><CaretDownIcon className="nc-control-chevron" size={11} />
           </Picker>
           {w.loadingLevels && <span className="nc-level-loading" role="status" aria-label="Loading thinking levels" title="Loading thinking levels…"><ThoughtIcon/></span>}
-          {!!w.levels.length && <Picker label="Thinking level" tooltip={levelName!==null?`Thinking level · ${levelName}`:'Thinking level'} position="effort" warning={w.levelWarning}
-            disabled={w.busyId!==null} choices={()=>w.levels.map(([key,name])=>({key,label:name,selected:w.level===key,action:()=>w.setLevel(key)}))}>
+          {!!w.levels.length && <Picker label="Thinking level" tooltip={`${levelName!==null?`Thinking level · ${levelName}`:'Thinking level'}${busyId !== null ? ' · Applies to the next message' : ''}`} position="effort" warning={w.levelWarning}
+            choices={()=>w.levels.map(([key,name])=>({key,label:name,selected:w.level===key,action:()=>w.setLevel(key)}))}>
             <ThoughtIcon/><span className="nc-control-label" key={w.level} title={levelName??undefined}>{levelName??'Thinking'}</span>
           </Picker>}
           {w.settings.contextMeter && <Picker label="Context window" position="usage" choices={()=>[]} content={<div className="nc-meter">

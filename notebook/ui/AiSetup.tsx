@@ -3,6 +3,7 @@ import { FileCode, Sparkle, X } from '@phosphor-icons/react'
 import { rpc } from './bridge'
 import type { Workspace } from './types'
 import Providers from './Providers'
+import EngineSettings from './EngineSettings'
 import './AiSetup.css'
 
 type ProviderGuide = { configUrl: string; json: string }
@@ -67,7 +68,7 @@ export default function AiSetup({ w, close }: { w: Workspace; close: () => void 
         <button type="button" className="nf-settings-icon" title="Close provider setup (Esc)" aria-label="Close provider setup"
           onClick={close}><X size={16} aria-hidden="true" /></button>
       </header>
-      <div className="nf-ai-setup-providers"><Providers w={w} /></div>
+      <div className="nf-ai-setup-providers"><EngineSettings w={w}/><Providers w={w} /></div>
       <section className="nf-ai-guide" aria-label="JSON setup guide">
         <div className="nf-ai-guide-heading"><FileCode size={16} aria-hidden="true" /><h3>Set up with JSON</h3></div>
         <p>Copy the JSON guide to set up providers with another AI.</p>

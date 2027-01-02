@@ -31,7 +31,7 @@ const file = 'pages/A.md'
 const first = {file, body: 'initial', revision: 'r1', icon: null}
 function fixture(extra = {}, initial = {}) {
   const storage = {onboarding: 'done', ...initial}
-  const writes = [], calls = [], clipboard = [], timers = new Map()
+  const writes = [], calls = [], clipboard = [], opened = [], timers = new Map()
   let timer = 0
   const bridge = {
     readSetting: (key, fallback) => storage[key] ?? fallback,
@@ -53,13 +53,13 @@ function fixture(extra = {}, initial = {}) {
     clearTimeout: id => timers.delete(id), requestAnimationFrame: () => {},
     navigator: {clipboard: {writeText: async text => {clipboard.push(text)}}},
   }
-  const agent = load('agent', {'./bridge': bridge, './Mentions': {plainMentions: text => text}}, globals)
+  const agent = load('agent', {'./bridge': bridge, './Mentions': {plainMentions: text => text},'@tauri-apps/api/core':{invoke:async()=>{}}}, globals)
   const {Notebook} = load('controller', {
     './agent': agent, './bridge': bridge, './tableWidths': {moveTableWidths() {}},
     './appLinks': load('appLinks'),
-    '@tauri-apps/api/core': {invoke: async () => false},
+    '@tauri-apps/api/core': {invoke: async (op,args) => {if(op==='open_target'){opened.push(structuredClone(args));return}return false}},
   }, globals)
-  return {book: new Notebook(), storage, calls, writes, timers, bridge, clipboard}
+  return {book: new Notebook(), storage, calls, writes, timers, bridge, clipboard, opened}
 }
 
 test('failed startup retains the retry action and a successful retry clears the error', async () => {
@@ -174,13 +174,14 @@ test('Welcome import routing is exact; near matches and other page links keep th
   assert.deepEqual(resolved, links)
 })
 
-test('an external URL containing the import fragment keeps the existing copy-only behavior', async () => {
-  const {book, clipboard, calls} = fixture()
+test('an external URL containing the import fragment opens in the browser without triggering Import', async () => {
+  const {book, clipboard, calls, opened} = fixture()
   await book.start()
   const before = calls.length
   const href = 'https://example.invalid/#meowtion-settings-import'
   await book.workspace().follow(href)
-  assert.deepEqual(clipboard, [href])
+  assert.deepEqual(clipboard, [])
+  assert.deepEqual(opened,[{target:href}])
   assert.equal(book.overlay, null)
   assert.equal(calls.length, before)
 })
@@ -335,12 +336,13 @@ test('switching chats during a save cannot send a message into the new chat', as
 
 test('moving toward root allows opening a linked attachment from its old depth', async () => {
   const urls = []
-  const {book} = fixture({revealAsset: args => urls.push(args.url), asset: args => urls.push(args.url)},
+  const {book,opened} = fixture({asset: args => urls.push(args.url)},
     {view:{current:file, tabs:[file], redirects:{'pages/Box/A.md':file}}})
   await book.start()
   await book.workspace().follow('../../assets/doc.pdf')
   await book.workspace().assetUrl('../../assets/test.png')
-  assert.deepEqual(urls, ['assets/doc.pdf','assets/test.png'])
+  assert.deepEqual(opened,[{page:file,target:'assets/doc.pdf'}])
+  assert.deepEqual(urls, ['assets/test.png'])
 })
 
 test('the page title parser keeps prose between horizontal rules visible', () => {

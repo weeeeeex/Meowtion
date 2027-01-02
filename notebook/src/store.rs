@@ -16,6 +16,15 @@ pub mod imports;
 // Keep the revision check and commit together across concurrent host requests.
 static STORE: Mutex<()> = Mutex::new(());
 static SEQUENCE: AtomicU64 = AtomicU64::new(0);
+// The desktop and standalone MCP may run together. Keep revision checks and
+// writes serialized across processes, as well as across threads.
+fn cross_lock(vault:&Vault)->Result<fs::File,String>{
+    check(&vault.root,true)?;check(&vault.meta_dir,true)?;
+    let path=vault.meta_dir.join("store.lock");
+    if path.try_exists().map_err(|_|"Cannot inspect notebook lock")?{check(&path,false)?;}
+    let file=fs::OpenOptions::new().read(true).write(true).create(true).truncate(false).open(path).map_err(|_|"Cannot open notebook lock")?;
+    file.lock().map_err(|_|"Cannot lock notebook")?;Ok(file)
+}
 const CONFLICT: &str = "Conflict: this page changed on disk. Reload it before saving.";
 
 fn arg<'a>(args: &'a Value, key: &str) -> Result<&'a str, String> {
@@ -316,6 +325,13 @@ fn title(input: &str) -> Result<String, String> {
     // Match the vault's title limit even for a prefixed recovery copy.
     let shortened: String = name.chars().take(80).collect();
     Ok(shortened.trim_end_matches(['.', ' ']).to_owned())
+}
+
+pub(crate) fn validate_document(args:&Value)->Result<(),String>{
+    title(arg(args,"title")?)?;
+    if args.get("body").is_some(){arg(args,"body")?;}
+    if args.get("icon").is_some(){with_icon("",nullable(args,"icon")?)?;}
+    Ok(())
 }
 
 fn occupied(path: &Path) -> Result<bool, String> {
@@ -658,6 +674,7 @@ fn asset(vault: &Vault, file: &str, url: &str) -> Result<String, String> {
 
 pub fn agent_write(vault: &Vault, file: &str, body: &str) -> Result<Option<String>, String> {
     let _guard = STORE.lock().map_err(|_| "Store lock failed")?;
+    let _process=cross_lock(vault)?;
     if !file.starts_with("pages/") || !file.ends_with(".md") || !file.split('/').all(component) {
         return Err("Expected a Markdown page".into());
     }
@@ -732,6 +749,7 @@ fn instruction_text(rules: &str, personal: &str) -> Result<String, String> {
 
 pub fn handle(vault: &Vault, op: &str, args: &Value) -> Result<Value, String> {
     let _guard = STORE.lock().map_err(|_| "Store lock failed")?;
+    let _process=cross_lock(vault)?;
     check(&vault.root, true)?;
     let file = || arg(args, "file");
     let result = match op {
@@ -761,12 +779,12 @@ pub fn handle(vault: &Vault, op: &str, args: &Value) -> Result<Value, String> {
             Value::Null
         }
         "tree" => Value::Array(page_metadata(vault,tree(vault, "pages", true)?)),
-        "read" | "write" | "icon" => {
+        "read" | "write" | "icon" | "updateDocument" => {
             let file = file()?;
             page(vault, file)?;
             let raw = vault.export_page_text(file)?;
             let out = match op {
-                "write" => {
+                "write" | "updateDocument" => {
                     if arg(args, "revision")? != revision(&raw) {
                         return Err(CONFLICT.into());
                     }
@@ -786,7 +804,8 @@ pub fn handle(vault: &Vault, op: &str, args: &Value) -> Result<Value, String> {
                     } else {
                         ""
                     };
-                    format!("{prefix}{separator}{body}")
+                    let next=format!("{prefix}{separator}{body}");
+                    if op=="updateDocument" && args.get("icon").is_some(){with_icon(&next,nullable(args,"icon")?)?}else{next}
                 }
                 "icon" => {
                     if args["revision"].as_str().is_some_and(|value| value != revision(&raw)) {
@@ -804,6 +823,18 @@ pub fn handle(vault: &Vault, op: &str, args: &Value) -> Result<Value, String> {
             nullable(args, "parent")?,
             &title(arg(args, "title")?)?,
         )?),
+        "createDocument"=>{
+            validate_document(args)?;
+            let raw=if args.get("icon").is_some(){with_icon(args["body"].as_str().unwrap_or_default(),nullable(args,"icon")?)?}else{args["body"].as_str().unwrap_or_default().into()};
+            let name=title(arg(args,"title")?)?;
+            let file=with_page_dir(vault,nullable(args,"parent")?,|dir|{
+                let name=free_name(dir,&name,None)?;let path=dir.join(format!("{name}.md"));
+                let mut file=fs::File::create_new(&path).map_err(|e|e.to_string())?;
+                let result=file.write_all(raw.as_bytes()).and_then(|_|file.sync_all());drop(file);
+                if let Err(e)=result{let _=fs::remove_file(path);return Err(e.to_string())}Ok(page_id(vault,&path))
+            })?;
+            doc(&file,&raw)
+        }
         "rename" => Value::String(rename(vault, file()?, &title(arg(args, "title")?)?)?),
         "move" => moves::move_one(vault, file()?, nullable(args, "parent")?)?,
         "followMoved" => json!(moved_link(vault, file()?, arg(args, "href")?, &args["paths"])),
@@ -817,13 +848,20 @@ pub fn handle(vault: &Vault, op: &str, args: &Value) -> Result<Value, String> {
                 Value::Null
             }
         }
-        "trashList" => Value::Array(
+        "cleanupTrash"=>json!(vault.purge_expired_trash(std::time::SystemTime::now())?),
+        "purgeTrash" => {
+            vault.purge_trash(arg(args,"id")?)?;
+            Value::Null
+        }
+        "trashList" => {
+            let _=vault.purge_expired_trash(std::time::SystemTime::now());
+            Value::Array(
             vault
                 .trash_list()
                 .into_iter()
-                .map(|item| json!({"id":item.id, "title":item.title, "original_file":item.original_file}))
+                .map(|item| json!({"id":item.id, "title":item.title, "original_file":item.original_file,"deleted_at_ms":item.deleted_at_ms}))
                 .collect(),
-        ),
+        )},
         "restore" => {
             let id = arg(args, "id")?;
             if !component(id) {
@@ -834,12 +872,10 @@ pub fn handle(vault: &Vault, op: &str, args: &Value) -> Result<Value, String> {
         "upload" => Value::String(upload(vault, file()?, arg(args, "name")?, arg(args, "data")?)?),
         "asset" => Value::String(asset(vault, file()?, arg(args, "url")?)?),
         "iconAsset" => Value::String(asset(vault, "", arg(args, "url")?)?),
-        "revealAsset" => {
+        "openAsset" | "revealAsset" => {
             let path=attachment(vault,file()?,arg(args,"url")?)?;
-            // Never run an attachment. Reveal it for the user in Explorer.
             if std::env::var_os("NOTIONIFY_TEST_HIDDEN").is_none(){
-                let explorer=PathBuf::from(std::env::var_os("WINDIR").ok_or("Missing Windows directory")?).join("explorer.exe");
-                std::process::Command::new(explorer).arg("/select,").arg(&path).spawn().map_err(|_|"Cannot show this attachment in Explorer")?;
+                crate::open_target::attachment(&path)?;
             }
             Value::Null
         }

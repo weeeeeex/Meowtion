@@ -12,6 +12,8 @@ import {
 } from '@blocknote/react'
 import { Code, FileText } from '@phosphor-icons/react'
 import type { Page, Workspace } from './types'
+import { pageForHref, writePageReferences } from './pageReferences'
+import { usePageLinkDrag } from './pageLinkDrag'
 import { hasImportLink, readMarkdown, relativePageHref, splitPage } from './editorMarkdown'
 import { importSettingsHref } from './appLinks'
 import { pageFolder } from './Mentions'
@@ -211,11 +213,13 @@ function VisualPage({ w }: Props) {
   const focusTitle = useRef(model?.title ?? '')
   const host = useRef<HTMLElement>(null)
   const reading=!!w.archivePreview
+  const pageDrag = usePageLinkDrag(w.pages, w.doc!.file)
   useTableWidths(host,w.doc!.file,w.settings.fitTables,w.notify,reading)
   useEffect(() => {
     if (!model) return
     const enableActionLinks = () => {
       host.current?.querySelectorAll<HTMLAnchorElement>('.bn-editor a[href]').forEach(link => {
+        link.draggable = true
         if (link.getAttribute('href') === importSettingsHref) {
           // A real, non-editable anchor remains a keyboard action inside the
           // editable page instead of turning Enter into a paragraph insertion.
@@ -237,6 +241,37 @@ function VisualPage({ w }: Props) {
   }
 
   return <div className="editor-scroll" data-centered={w.settings.centered} data-fit-tables={w.settings.fitTables}
+    onPointerDownCapture={pageDrag.press}
+    onCopyCapture={event => {
+      const selection = window.getSelection()
+      if (!selection?.rangeCount || selection.isCollapsed) return
+      const range = selection.getRangeAt(0)
+      const fragment = range.cloneContents()
+      const links = fragment.querySelectorAll<HTMLAnchorElement>('a[href]')
+      const container = range.commonAncestorContainer instanceof Element ? range.commonAncestorContainer : range.commonAncestorContainer.parentElement
+      const anchor = links.length === 1 ? links[0] : container?.closest<HTMLAnchorElement>('a[href]')
+      if (!anchor || selection.toString().trim() !== anchor.textContent?.trim()) return
+      const page = pageForHref(anchor.getAttribute('href')!, w.pages, w.doc!.file)
+      if (!page) return
+      event.preventDefault()
+      event.stopPropagation()
+      writePageReferences(event.clipboardData, [page])
+      const copy = document.createElement('a')
+      copy.href = page.file.split('/').map(encodeURIComponent).join('/')
+      copy.textContent = page.title
+      event.clipboardData.setData('text/html', copy.outerHTML)
+    }}
+    onDragStartCapture={event => {
+      const link = (event.target as Element).closest<HTMLAnchorElement>('a[href]')
+      if (!link) return
+      const page = pageForHref(link.getAttribute('href')!, w.pages, w.doc!.file)
+      if (!page) return
+      // ProseMirror's default drag handler clears custom transfer formats.
+      // A page reference is copied to chat rather than moved as editor text.
+      event.stopPropagation()
+      writePageReferences(event.dataTransfer, [page])
+      event.dataTransfer.effectAllowed = 'copyLink'
+    }}
     onDragOverCapture={event => {
       const formats = event.dataTransfer.types
       if (!formats.includes('blocknote/html') && formats.some(t => ['Files','text/html','text/uri-list','DownloadURL'].includes(t))) event.preventDefault()
@@ -296,6 +331,7 @@ function VisualPage({ w }: Props) {
           menu.closeMenu()
         }}
         onClickCapture={event => {
+          if (pageDrag.skipClick.current) { event.preventDefault(); event.stopPropagation(); return }
           if (reading && (event.target as Element).closest('input,button,select')) {
             event.preventDefault(); event.stopPropagation(); return
           }

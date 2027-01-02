@@ -9,6 +9,7 @@ type TrashItem = { title: string; id: string; original_file: string }
 type Visit = { file: string; tab: number }
 type Dialog =
   | { kind: "create" | "rename" | "trash"; file?: string; title: string }
+  | { kind: "purge"; id:string; title:string }
   | { kind: "bin"; items: TrashItem[] }
   | { kind: "conflict" }
 type View = {
@@ -39,7 +40,7 @@ const defaultView = (): View => ({
   tabs: [],
   favorites: [],
   recent: [],
-  sidebar: innerWidth >= 900,
+  sidebar: innerWidth >= 800,
   ai: innerWidth >= 1180,
   mica: false,
   softGrey: true,
@@ -592,6 +593,7 @@ export class Notebook {
     this.update()
   }
   dismiss = () => this.popup(null)
+  purgeTrash = (item:TrashItem) => this.popup({kind:'purge',id:item.id,title:item.title})
   confirm = (value: string) => {
     const dialog = this.dialog
     if (!dialog) return
@@ -630,6 +632,12 @@ export class Notebook {
         return
       }
       await this.save()
+      if(dialog.kind==='purge'){
+        await rpc('purgeTrash',{id:dialog.id})
+        this.popup({kind:'bin',items:await rpc('trashList')})
+        this.notify('Permanently deleted')
+        return
+      }
       if (dialog.kind === "trash") {
         await rpc("trash", { file: dialog.file })
         await this.index()
@@ -813,13 +821,12 @@ export class Notebook {
     }
     return this.run(async () => {
       if (/^https?:\/\//i.test(href)) {
-        await navigator.clipboard.writeText(href)
-        this.notify("External link copied")
+        await invoke('open_target',{target:href})
         return
       }
       const source = this.preview?.file ?? this.doc?.file ?? 'pages/Untitled.md'
       if (/^(?:\.\.\/)*assets\//.test(href)) {
-        await rpc('revealAsset', {file:source,url:this.attachmentPath(source, href)})
+        await invoke('open_target', {page:source,target:this.attachmentPath(source, href)})
         return
       }
       let file = await rpc<string | null>("follow", { file: source, href })

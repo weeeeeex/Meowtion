@@ -1,6 +1,7 @@
 import { readSetting, persist, rpc } from "./bridge"
 import type { Chat, Msg, Profile, Change, Access, Permission, Page, ThinkingControls } from "./types"
 import { plainMentions } from './Mentions'
+import { invoke } from '@tauri-apps/api/core'
 
 // Generated titles are UI labels. Keep manually named chats, drafts, and messages verbatim.
 const displayTitle = (title: string) => title.replace(/\bNotionify\b/g, 'Meowtion')
@@ -46,7 +47,7 @@ export class Agent {
   get levelName(){return this.levels.find(([id])=>id===this.level)?.[1]??null}
   setLevel=(id:string)=>{
     const model=this.current.model
-    if(!model||this.busyId!==null||this.modelLoading||!this.levelsReady||!this.levels.some(([value])=>value===id))return
+    if(!model||this.modelLoading||!this.levelsReady||!this.levels.some(([value])=>value===id))return
     this.levelsByModel[model]=id
     if(this.levelSource)this.levelSources[model]=this.levelSource
     this.change()
@@ -101,6 +102,7 @@ export class Agent {
   private defaultModel = ''
   selected = readSetting<number>("selected", 0)
   busyId: number | null = null
+  private activeAccess: Access | null = null
   private cancelling = false
   private turn?: number
   private running = false
@@ -171,7 +173,6 @@ export class Agent {
     if (this.modelLoading) await this.modelsTask
   }
   setAccess = (value:Access) => {
-    if (this.busyId !== null) return
     this.access=value
     this.change()
   }
@@ -180,7 +181,7 @@ export class Agent {
     const turn=this.turn
     if(!item)return
     this.update()
-    try { await rpc('decide',{access:this.access,request:item.request,allow}) }
+    try { await rpc('decide',{access:this.activeAccess??this.access,request:item.request,allow}) }
     catch(e){ if(this.busyId!==null && this.turn===turn && !this.cancelling)this.permissions.unshift(item); this.notify(String(e)) }
   }
   setProfile = (profile:Profile, instruction:string|null, creating=false) => {
@@ -295,7 +296,6 @@ export class Agent {
     this.change(true)
   }
   setModel = (id: string) => {
-    if (this.busyId!==null)return
     this.preferred=id
     for (const chat of this.chats) chat.model = id || this.defaultModel || undefined
     void this.loadLevels()
@@ -320,8 +320,10 @@ export class Agent {
       if(requestedChat.draft!==requestedDraft)return this.notify('Draft changed. Message was not sent.')
     }
     const chat = this.current
-    const answer: Msg = { role: "assistant", text: "", activity: compact ? 'Compacting context…' : 'Thinking', ...(compact ? { compact: true } : {}) }
+    const access=this.access
+    const answer: Msg = { role: "assistant", text: "", startedAt:Date.now(), activity: compact ? 'Compacting context…' : 'Thinking', ...(compact ? { compact: true } : {}) }
     this.busyId = chat.id
+    this.activeAccess=access
     this.cancelling = false
     if (!chat.messages.length && !chat.renamed) chat.title = displayTitle(plainMentions(text.trim(),this.pages()).split("\n")[0].slice(0, 60))
     chat.draft = ""
@@ -334,7 +336,7 @@ export class Agent {
       const date = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} (${now.toLocaleDateString('en',{weekday:'long'})}, ${Intl.DateTimeFormat().resolvedOptions().timeZone})`
       this.turn = await rpc<number>("ask", { text, file, id: chat.id, model: chat.model, effort:this.level??undefined, manualEffort:this.levelSource==='manual'&&this.level!==null, session: chat.session, access:this.access, review, instruction:this.pages().some(p=>p.file===chat.instruction)?chat.instruction:null, name:this.profile.name, date })
       if (this.cancelling) this.cancelTurn(this.turn)
-      await this.collect(chat, answer, review && this.access!=='read')
+      await this.collect(chat, answer, review && access!=='read')
     } catch (e) {
       this.finish(answer, String(e))
     }
@@ -366,6 +368,8 @@ export class Agent {
     error ??= answer.error
     this.permissions=[]
     this.busyId = null
+    this.activeAccess=null
+    if(answer.startedAt)answer.elapsedMs=Date.now()-answer.startedAt
     this.turn = undefined
     answer.activity = undefined
     const stopped = reason === 'cancelled' || (this.cancelling && (!error || /cancelled|canceled|aborted/i.test(error)))
@@ -379,6 +383,7 @@ export class Agent {
     this.change()
     this.persist()
     this.refresh()
+    if(!stopped)void invoke('request_attention').catch(()=>{})
   }
   private async collect(chat: Chat, answer: Msg, review:boolean) {
     if (this.running) return
@@ -386,7 +391,7 @@ export class Agent {
     let compactId: string | undefined
     try {
       while (this.busyId === chat.id) {
-        const events = await rpc<Array<{ type: string; data: any }>>("events", {access:this.access})
+        const events = await rpc<Array<{ type: string; data: any }>>("events", {access:this.activeAccess??this.access})
         for (const { type, data } of events) {
           if (data?.chat_id && data.chat_id !== chat.id) continue
           if (!chat.session && data?.session_id && type!=='SessionCreated' && type!=='TurnDone') continue
@@ -428,9 +433,10 @@ export class Agent {
               break
             case "ToolCall":
               if (this.cancelling) break
-              answer.activity = ["edit", "delete", "move"].includes(data.kind)
-                ? "Updating pages"
-                : "Reading notes"
+              answer.activity = data.status==='completed' ? 'Thinking'
+                : (typeof data.title==='string' && data.title.trim()) ||
+                (data.path ? `${["edit","delete","move"].includes(data.kind)?'Updating':'Reading'} ${data.path}` :
+                  ({edit:'Updating pages',delete:'Deleting page',move:'Moving page',search:'Searching notes',fetch:'Fetching web page',websearch:'Searching the web',read:'Reading page',execute:'Running tool'} as Record<string,string>)[data.kind] || `Using ${data.kind || 'tool'}`)
               break
             case "TurnDone":
               if (review) answer.changes=await rpc<Change[]>('review').catch(()=>{this.notify('Could not load changes.');return []})

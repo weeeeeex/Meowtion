@@ -277,7 +277,8 @@
 .nc-assistant code { background: #303030; border-radius: 4px; padding: 1px 4px; font: 13px/1.5 Consolas, monospace; }
 .nc-assistant pre { padding: 12px; border-radius: 8px; background: #202020; overflow: auto; }
 .nc-assistant pre code { padding: 0; background: transparent; }
-.nc-assistant a { color: #64a9ee; text-underline-offset: 2px; }
+.nc-assistant a { color: #689cec; text-underline-offset: 2px; }
+.nc-chat[data-page-drop] .nc-composer { border-color: #568ee2; box-shadow: 0 0 0 2px #3568ac40; }
 .nc-table { overflow-x: auto; }
 .nc-table table { border-collapse: collapse; font-size: inherit; }
 .nc-table :is(th, td) { border: 1px solid #404040; padding: 5px 8px; min-width: 70px; }
@@ -291,6 +292,8 @@
   line-height: 21px;
 }
 .nc-activity > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nc-elapsed { flex: none; margin-left: auto; padding-left: 6px; color: #918f8b; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nc-message-tools .nc-elapsed { margin-left: 4px; align-self: center; }
 .nc-activity::before, .nc-stopped::before {
   content: '';
   flex: none;

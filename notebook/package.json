@@ -1,5 +1,5 @@
 {
-  "name":"meowtion-desktop","version":"1.0.0","private":true,"type":"module",
+  "name":"meowtion-desktop","version":"1.0.2","private":true,"type":"module",
   "license":"PolyForm-Noncommercial-1.0.0","author":"weex (https://github.com/weeeeeex)",
   "packageManager":"pnpm@10.33.0",
   "scripts":{"build":"vite build","check":"tsc --noEmit"},

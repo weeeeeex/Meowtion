@@ -8,6 +8,7 @@ import type { Workspace } from './types'
 import { mentionView, pageFolder, renderMentions } from './Mentions'
 import { PageGlyph } from './PageGlyph'
 import { useCaretMotion } from './caretMotion'
+import { attachPagesEvent, pageReferenceMime, referenceTransfer } from './pageReferences'
 import './Composer.css'
 
 type View = ReturnType<typeof mentionView>
@@ -219,15 +220,69 @@ export default function Composer({ w, input, submit }: Props) {
 
   function paste(e: React.ClipboardEvent<HTMLTextAreaElement>) {
     const source = e.clipboardData.getData(mentionClipboard).replace(/\r\n?/g, '\n')
-    if (!source) return
     // Only retain metadata for matching titles from the current notebook.
     const pasted = mentionView(source, w.pages)
-    if (!pasted.refs.length || pasted.refs.some(ref => !ref.page) ||
-        pasted.text !== e.clipboardData.getData('text/plain').replace(/\r\n?/g, '\n')) return
+    const canonical = source && pasted.refs.length && pasted.refs.every(ref => ref.page) &&
+      pasted.text === e.clipboardData.getData('text/plain').replace(/\r\n?/g, '\n')
+      ? source : referenceTransfer(e.clipboardData, w.pages, w.current?.file)
+    if (!canonical) return
     const { from, to } = sourceRange(view, selection(e.currentTarget))
     e.preventDefault()
-    commit(draft.slice(0, from) + source + draft.slice(to), from + source.length, false)
+    commit(draft.slice(0, from) + canonical + draft.slice(to), from + canonical.length, false)
   }
+
+  useLayoutEffect(() => {
+    const el = input.current!
+    const chat = el.closest<HTMLElement>('.nc-chat') ?? el.closest<HTMLElement>('.nc-composer')!
+    const insert = (text: string) => {
+      const range = selection(el)
+      beforeInput.current = null
+      replace(range.start, range.end, text)
+      el.focus({ preventScroll: true })
+    }
+    const attach = (event: Event) => {
+      const files: unknown = (event as CustomEvent).detail
+      if (!w.ai || chat.closest('[inert]') || !Array.isArray(files)) return
+      const known = [...new Set(files)].filter((file): file is string => typeof file === 'string' && w.pages.some(page => page.file === file))
+      if (known.length) insert(known.map(file => `[[${file}]]`).join(' '))
+    }
+    const over = (event: DragEvent) => {
+      if (!event.dataTransfer || chat.closest('[inert]')) return
+      const formats = event.dataTransfer.types
+      if (!formats.some(type => [pageReferenceMime, 'text/uri-list', 'text/html', 'text/plain'].includes(type))) return
+      event.preventDefault()
+      event.dataTransfer.dropEffect = 'copy'
+      chat.dataset.pageDrop = 'true'
+    }
+    const clear = () => delete chat.dataset.pageDrop
+    const leave = (event: DragEvent) => { if (!chat.contains(event.relatedTarget as Node)) clear() }
+    const drop = (event: DragEvent) => {
+      clear()
+      if (!event.dataTransfer) return
+      const text = referenceTransfer(event.dataTransfer, w.pages, w.current?.file)
+      if (!text) {
+        // A URL dropped over the conversation must never navigate the WebView.
+        if (event.target !== el) event.preventDefault()
+        return
+      }
+      event.preventDefault()
+      event.stopPropagation()
+      insert(text)
+    }
+    window.addEventListener(attachPagesEvent, attach)
+    chat.addEventListener('dragover', over)
+    chat.addEventListener('dragleave', leave)
+    chat.addEventListener('drop', drop, true)
+    window.addEventListener('dragend', clear)
+    return () => {
+      window.removeEventListener(attachPagesEvent, attach)
+      chat.removeEventListener('dragover', over)
+      chat.removeEventListener('dragleave', leave)
+      chat.removeEventListener('drop', drop, true)
+      window.removeEventListener('dragend', clear)
+      clear()
+    }
+  }, [input, replace, w.ai, w.pages, w.current?.file])
 
   useLayoutEffect(() => {
     const el = input.current!
@@ -271,7 +326,7 @@ export default function Composer({ w, input, submit }: Props) {
   const hasReference = view.refs.length > 0
   useLayoutEffect(() => {
     const el = input.current!
-    // Only the background is mirrored. The textarea owns every glyph, selection and caret.
+    // The overlay colors references; the textarea owns input, selection and caret.
     const layer = mirror.current
     if (!layer) return
     const sync = () => {

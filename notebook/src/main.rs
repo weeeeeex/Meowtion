@@ -1,6 +1,8 @@
 #![windows_subsystem = "windows"]
 mod acp;
 mod mcp;
+mod engine;
+mod open_target;
 mod providers;
 mod profile;
 mod data_location;
@@ -75,6 +77,7 @@ struct Desktop {
     archive: Mutex<store::imports::Archive>,
     relocating: std::sync::atomic::AtomicBool,
     updates: tokio::sync::Mutex<updates::Updates>,
+    settings_revision: Mutex<u64>,
 }
 
 #[derive(Default)]
@@ -86,13 +89,23 @@ struct Review {
 }
 
 impl Desktop {
+    fn refresh_settings(&self) {
+        use std::hash::{Hash,Hasher};
+        let turn=self.turn.lock().unwrap();
+        if turn.active {return;}
+        let mut hash=std::collections::hash_map::DefaultHasher::new();
+        if let Ok(config)=acp::user_config(){config.to_string().hash(&mut hash);}
+        for name in ["mcp.dpapi","providers.dpapi"] {fs::read(self.runtime.join(name)).ok().hash(&mut hash);}
+        let next=hash.finish();let mut old=self.settings_revision.lock().unwrap();
+        if *old!=next {for slot in &self.agents{slot.lock().unwrap().take();}*old=next;}
+    }
     fn agent(&self, access: Access) -> WorkerHandle {
         self.agents[access as usize]
             .lock()
             .unwrap()
             .get_or_insert_with(|| {
                 acp::spawn_worker(
-                    self.home.join("tools/opencode/opencode.exe"),
+                    engine::path(&self.runtime),
                     self.vault.root.clone(),
                     self.runtime.join("opencode"),
                     Default::default(),
@@ -104,6 +117,8 @@ impl Desktop {
     }
 
     fn ask(&self, args: &Value) -> Result<Value, String> {
+        engine::executable(&self.runtime)?;
+        self.refresh_settings();
         // Settings changes and prompt startup must not replace each other's worker.
         let mut turn_state = self.turn.lock().map_err(|_| "Reopen Meowtion.")?;
         if turn_state.active { return Err("Wait for the current AI reply to finish.".into()); }
@@ -143,6 +158,7 @@ impl Desktop {
             context.push_str("\nRead only: answer in chat. Do not change any files.");
         }
         let worker = self.agent(access);
+        let _changes=self.changes.lock().map_err(|_|"Reopen Meowtion")?;
         let mut review = Review::default();
         if !compact && !read_only && args["review"] == true {
             review.enabled = true;
@@ -218,13 +234,14 @@ impl Desktop {
                 UiEvent::ToolCall {
                     kind,
                     status,
+                    title,
                     path,
                     new_text,
                     ..
                 } => {
                     if status == "completed"
                         && (kind == "edit" || new_text.is_some())
-                        && let Some(path) = path
+                        && let Some(ref path) = path
                     {
                         let absolute = self.vault.root.join(path);
                         if let Ok(rel) = absolute.strip_prefix(&self.vault.root) {
@@ -239,7 +256,7 @@ impl Desktop {
                             }
                         }
                     }
-                    out.push(json!({"type":"ToolCall","data":{"kind":kind,"status":status}}))
+                    out.push(json!({"type":"ToolCall","data":{"kind":kind,"status":status,"title":title,"path":path}}))
                 }
                 _ => out.push(json!(event)),
             }
@@ -364,6 +381,16 @@ async fn download_update(state:tauri::State<'_,Desktop>, progress:tauri::ipc::Ch
 }
 
 #[tauri::command]
+fn open_target(state:tauri::State<'_,Desktop>,target:String,page:Option<String>)->Result<(),String>{
+    if target.get(..7).is_some_and(|s|s.eq_ignore_ascii_case("http://")) || target.get(..8).is_some_and(|s|s.eq_ignore_ascii_case("https://")){return open_target::web(&target)}
+    store::handle(&state.vault,"openAsset",&json!({"file":page.unwrap_or_else(||"pages/Untitled.md".into()),"url":target})).map(|_|())
+}
+#[tauri::command]
+fn request_attention(window:WebviewWindow)->Result<(),String>{
+    if !window.is_focused().unwrap_or(true){window.request_user_attention(Some(tauri::UserAttentionType::Informational)).map_err(|e|e.to_string())?;}Ok(())
+}
+
+#[tauri::command]
 async fn install_update(app:tauri::AppHandle, state:tauri::State<'_,Desktop>) -> Result<(),String> {
     let turn=state.turn.lock().map_err(|_|"Reopen Meowtion")?;
     if turn.active { return Err("Wait for the AI reply to finish before installing.".into()); }
@@ -387,6 +414,23 @@ async fn notebook(
     if state.relocating.load(std::sync::atomic::Ordering::SeqCst) { return Err("Meowtion is restarting to move data".into()); }
     let vault = &state.vault;
     match op.as_str() {
+        "localMcpConfig"=>{
+            let command=state.home.join("meowtion-mcp.exe").to_string_lossy().into_owned();
+            let root=vault.root.to_string_lossy().into_owned();
+            let config=json!({"mcpServers":{"meowtion":{"command":command,"args":["--vault",root]}}});
+            let toml=format!("[mcp_servers.meowtion]\ncommand = {}\nargs = [\"--vault\", {}]\n",json!(command),json!(root));
+            Ok(json!({"json":serde_json::to_string_pretty(&config).map_err(|_|"Cannot format MCP configuration")?,"toml":toml}))
+        }
+        "engineStatus" => Ok(engine::status(&state.runtime)),
+        "installEngine" => engine::install(&state.runtime).await,
+        "removeEngine" => {
+            {
+                let turn=state.turn.lock().map_err(|_|"Reopen Meowtion")?;
+                if turn.active{return Err("Wait for the AI reply to finish before removing the engine.".into())}
+                for slot in &state.agents {slot.lock().unwrap().take();}
+            }
+            engine::remove(&state.runtime).await
+        }
         "checkUpdate" => state.updates.try_lock().map_err(|_|"An update is already in progress.")?.check().await,
         "openReleases" => updates::open_releases().map(|_|Value::Null),
         "dataLocation" => Ok(json!({"root": data_location::display_path(&profile::data_root().unwrap_or_else(|_|state.runtime.parent().unwrap_or(&state.runtime).into())), "result": data_location::result()})),
@@ -495,6 +539,8 @@ async fn notebook(
             Ok(catalog)
         }
         "levels" => {
+            engine::install(&state.runtime).await?;
+            state.refresh_settings();
             let model = args["model"]
                 .as_str()
                 .filter(|id| !id.is_empty())
@@ -509,7 +555,7 @@ async fn notebook(
                 .map_err(|_| "Model preview timed out")?
                 .map_err(|_| "OpenCode model preview disconnected")?
         }
-        "ask" => state.ask(&args),
+        "ask" => {engine::install(&state.runtime).await?;state.ask(&args)},
         "events" => state.events(Access::from_args(&args)),
         "decide" => {
             state
@@ -523,7 +569,13 @@ async fn notebook(
             Ok(Value::Null)
         }
         "review" => {
-            let review = std::mem::take(&mut *state.review.lock().unwrap());
+            let _changes=state.changes.lock().map_err(|_|"Reopen Meowtion")?;
+            let mut review = std::mem::take(&mut *state.review.lock().unwrap());
+            // Tool streams can omit individual file notifications. Compare the
+            // full turn snapshot against disk so every edited page gets a card.
+            if review.enabled {search::visit_pages(vault,|file,raw|{
+                if review.initial.get(&file).map(String::as_str)!=Some(raw){review.edited.insert(file,raw.into());}
+            });}
             let mut changes = Vec::new();
             for (file, after) in review.edited {
                 if !review.manual.contains(&file) {
@@ -665,12 +717,23 @@ fn main() {
         archive: Default::default(),
         relocating: Default::default(),
         updates: Default::default(),
+        settings_revision: Default::default(),
     };
     if startup(store::upgrade_stock_rules(&desktop.vault)).is_none() { return; }
+    // A locked expired item must not prevent opening the notebook. Maintenance
+    // will retry it later and Trash still offers explicit permanent deletion.
+    let _=store::handle(&desktop.vault,"cleanupTrash",&json!({}));
     let result = tauri::Builder::default()
         .manage(desktop)
-        .invoke_handler(tauri::generate_handler![notebook, window_action, set_mica, is_maximized, inspect_export, choose_data_folder, relocate_data, download_update, install_update])
+        .invoke_handler(tauri::generate_handler![notebook, window_action, set_mica, is_maximized, inspect_export, choose_data_folder, relocate_data, download_update, install_update, open_target, request_attention])
         .setup(move |app| {
+            let maintenance=app.handle().clone();
+            tauri::async_runtime::spawn(async move {
+                let mut interval=tokio::time::interval(std::time::Duration::from_secs(3600));interval.tick().await;
+                loop {interval.tick().await;let state=maintenance.state::<Desktop>();
+                    if let Ok(_guard)=state.changes.lock(){let _=store::handle(&state.vault,"cleanupTrash",&json!({}));}
+                }
+            });
             let win = WebviewWindowBuilder::new(app, "main", WebviewUrl::default())
                 .title("Meowtion")
                 .inner_size(1600., 960.)
@@ -702,6 +765,7 @@ fn main() {
             }
             let view = win.clone();
             win.on_window_event(move |event| {
+                if matches!(event,WindowEvent::Focused(true)) {let _=view.request_user_attention(None);}
                 if let WindowEvent::ScaleFactorChanged { scale_factor, .. } = event {
                     tray::refresh(view.app_handle(), *scale_factor);
                 }

@@ -12,6 +12,13 @@
   overscroll-behavior: contain;
   scroll-padding-block: 32px 100px;
 }
+.editor-page-drag {
+  position: fixed; inset: 0 auto auto 0; z-index: 10000; max-width: 280px;
+  padding: 7px 11px; border: 1px solid #4b4b4b; border-radius: 7px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  pointer-events: none; user-select: none; background: #282828; color: #e9e8e5;
+  box-shadow: 0 4px 14px #0005; font: 13px/20px var(--notebook-font);
+}
 .editor-scroll::-webkit-scrollbar, .editor-source textarea::-webkit-scrollbar { width: 15px; }
 .editor-scroll::-webkit-scrollbar-thumb, .editor-source textarea::-webkit-scrollbar-thumb {
   background: #474747;
@@ -267,7 +274,7 @@ span.nb-page-glyph {
   text-underline-offset: 3px;
   font-weight: 500;
 }
-.editor-page .bn-inline-content a[href^=http] { color: #579fe7; text-decoration-color: #356290; font-weight: 400; }
+.editor-page .bn-inline-content a[href^=http] { color: #689cec; text-decoration-color: #3f6097; font-weight: 400; }
 .editor-page .bn-inline-content a:hover { background: #ffffff0d; text-decoration-color: currentColor; }
 .editor-page .bn-inline-content :not(pre) > code, .editor-page p.bn-inline-content > code {
   font: 0.9em/1.4 Consolas, monospace;

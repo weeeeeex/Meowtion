@@ -30,3 +30,8 @@ MCP uses the existing chat access level: **Read only** blocks calls; **Ask first
 The separate bundled OpenCode engine is required for AI use; the desktop executable and connection checker can run without it. MCP definitions are passed using native V2 `mcp.servers` configuration with `disabled` switches. OpenCode owns actual tool execution through the existing ACP permission flow. The settings checker speaks legacy MCP initialization over stdio or Streamable HTTP (JSON and SSE response bodies), with protocol revisions through 2025-11-25.
 
 References: [OpenCode MCP](https://opencode.ai/docs/mcp-servers), [permissions](https://opencode.ai/docs/permissions), and [ACP](https://opencode.ai/docs/cli/acp/). Engine/provider interoperability must be checked against the exact bundled engine before publishing.
+
+
+## Use Meowtion from other clients
+
+The standalone server is documented in [MEOWTION-MCP.md](MEOWTION-MCP.md). Settings → MCP generates JSON and Codex configurations for the selected notebook. It runs without the desktop app or AI engine.

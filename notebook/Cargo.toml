@@ -1,11 +1,15 @@
 [package]
 name = "meowtion-desktop"
-version = "1.0.0"
+version = "1.0.2"
 edition = "2024"
 license = "PolyForm-Noncommercial-1.0.0"
 authors = ["weex <https://github.com/weeeeeex>"]
 description = "A local Markdown notebook with optional AI assistance"
 default-run = "meowtion-desktop"
+
+[[bin]]
+name = "meowtion-mcp"
+path = "src/mcp_main.rs"
 
 [[bin]]
 name = "meowtion-setup"

@@ -31,3 +31,6 @@ Normal launches do not enable remote debugging or ACP wire logs. The explicitly 
 ## Publication safety
 
 Use `scripts/package.ps1` rather than copying an installed folder. Do not publish `%LOCALAPPDATA%\Meowtion`, working vaults, test profiles, `.env` files, logs, `providers.dpapi`, `mcp.dpapi`, engine databases, signing keys or tokens. `.gitignore` is a safeguard, not proof that a folder contains no private information. Review and scan every release artifact.
+
+
+AI engine downloads are optional and come from a pinned OpenCode GitHub release, verified by SHA-256 before installation. The engine is kept in the Meowtion data folder between application updates and can be removed in Settings → AI. Built-in web search and fetching do not require MCP: search queries are sent to the engine search service and requested page URLs to their hosts. Notes are not automatically uploaded by the search feature.

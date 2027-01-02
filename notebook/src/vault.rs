@@ -831,7 +831,7 @@ fn copy_tree(src: &Path, dest: &Path) -> io::Result<()> {
     Ok(())
 }
 
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct TrashEntry {
     /// Opaque key for restore_trash/purge_trash; display title instead.
     pub id: String,
@@ -991,6 +991,30 @@ impl Vault {
         };
         item.cleanup();
         Ok(rel_path(&self.root, &restored))
+    }
+
+    /// Remove recognized trash records once their 30-day retention has expired.
+    pub fn purge_expired_trash(&self, now: SystemTime) -> Result<usize,String> {
+        let cutoff=epoch_ms(now).saturating_sub(30*24*60*60*1000);
+        let mut count=0;
+        for item in self.trash_list() {
+            let Ok(entry)=self.trash_item(&item.id)else{continue};
+            if entry.wrapper.is_none(){
+                // Legacy bare files kept the page's old modification time,
+                // which is not a deletion date. Start retention when migrated.
+                let wrapper=self.trash_dir(true)?.join(format!("nf-{}.trash",unique_id()));
+                if fs::create_dir(&wrapper).is_err(){continue;}
+                let record=TrashRecord{original_file:entry.record.original_file.clone(),deleted_at_ms:epoch_ms(now)};
+                let metadata=wrapper.join("record.json");
+                let result=serde_json::to_vec(&record).map_err(|e|e.to_string()).and_then(|bytes|write_new(&metadata,&bytes).map_err(|e|e.to_string())).and_then(|_|fs::rename(&entry.payload,wrapper.join(if folder_page_dir(&record.original_file).is_some(){"tree"}else{"page.md"})).map_err(|e|e.to_string()));
+                if result.is_err(){let _=fs::remove_file(metadata);let _=fs::remove_dir(wrapper);}
+                continue;
+            }
+            if item.deleted_at_ms>0 && item.deleted_at_ms<=cutoff {
+                if self.purge_trash(&item.id).is_ok(){count+=1;}
+            }
+        }
+        Ok(count)
     }
 
     /// Permanent. Call only after confirming the specific item with the user.
@@ -1297,6 +1321,38 @@ mod ext_tests {
 
     fn page(v: &Vault, id: &str, body: &str) {
         v.write_page(id, body, None).unwrap();
+    }
+
+    #[test]
+    fn trash_retention_uses_deletion_time_and_preserves_legacy_for_a_full_period(){
+        let tmp=Temp::new();let v=&tmp.0;
+        page(v,"pages/Old.md","old");v.trash_page("pages/Old.md").unwrap();
+        let deleted=v.trash_list()[0].deleted_at_ms;
+        let retention=30*24*60*60*1000;
+        assert_eq!(v.purge_expired_trash(UNIX_EPOCH+std::time::Duration::from_millis(deleted+retention-1)).unwrap(),0);
+        assert_eq!(v.trash_list().len(),1);
+        assert_eq!(v.purge_expired_trash(UNIX_EPOCH+std::time::Duration::from_millis(deleted+retention)).unwrap(),1);
+        let trash=v.trash_dir(true).unwrap();fs::write(trash.join("Legacy.md"),"keep").unwrap();fs::write(trash.join("unrelated.txt"),"keep").unwrap();
+        let future=UNIX_EPOCH+std::time::Duration::from_millis(deleted+retention*4);
+        assert_eq!(v.purge_expired_trash(future).unwrap(),0);
+        assert_eq!(v.trash_list().len(),1);
+        assert_eq!(v.trash_list()[0].deleted_at_ms,epoch_ms(future));
+        assert!(trash.join("unrelated.txt").is_file());
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn locked_expired_trash_does_not_block_other_cleanup(){
+        use std::os::windows::fs::OpenOptionsExt;
+        let tmp=Temp::new();let v=&tmp.0;
+        for title in ["Locked","Free"]{let file=format!("pages/{title}.md");page(v,&file,"text");v.trash_page(&file).unwrap();}
+        let rows=v.trash_list();let locked=rows.iter().find(|r|r.title=="Locked").unwrap();
+        let payload=v.trash_item(&locked.id).unwrap().payload;
+        let guard=fs::OpenOptions::new().read(true).share_mode(1).open(payload).unwrap();
+        let after=rows.iter().map(|r|r.deleted_at_ms).max().unwrap()+31*24*60*60*1000;
+        assert_eq!(v.purge_expired_trash(UNIX_EPOCH+std::time::Duration::from_millis(after)).unwrap(),1);
+        assert_eq!(v.trash_list().len(),1);drop(guard);
+        assert_eq!(v.purge_expired_trash(UNIX_EPOCH+std::time::Duration::from_millis(after)).unwrap(),1);
     }
 
     #[test]

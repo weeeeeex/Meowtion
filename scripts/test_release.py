@@ -39,6 +39,8 @@ class ReleaseTests(unittest.TestCase):
         self.uninstaller = self.root / 'meowtion-uninstall.exe'
         self.engine.write_bytes(b'Generic engine fixture\0' * 1000)
         self.app.write_bytes(b'Generic application fixture')
+        self.mcp = self.root / 'meowtion-mcp.exe'
+        self.mcp.write_bytes(b'Generic MCP fixture')
         self.uninstaller.write_bytes(b'Generic uninstaller fixture')
         self.digest = hashlib.sha256(self.engine.read_bytes()).hexdigest()
         self.output = self.root / 'stage'
@@ -56,14 +58,14 @@ class ReleaseTests(unittest.TestCase):
             content = (self.output / item['path']).read_bytes()
             self.assertEqual(item['bytes'], len(content))
             self.assertEqual(item['sha256'], hashlib.sha256(content).hexdigest())
-        self.assertEqual((self.output / 'tools/opencode/opencode.exe').read_bytes(), self.engine.read_bytes())
+        self.assertFalse((self.output / 'tools').exists())
+        self.assertEqual((self.output / 'meowtion-mcp.exe').read_bytes(), self.mcp.read_bytes())
 
-    def test_wrong_engine_digest_refuses_before_creating_output(self):
-        for digest in ['bad', '0' * 64]:
-            with self.assertRaisesRegex(ValueError, 'approved SHA-256'):
-                package.package(self.engine, digest, self.app, self.output, make_zip=False,
-                                uninstaller=self.uninstaller)
-            self.assertFalse(self.output.exists())
+    def test_engine_is_never_required_or_bundled(self):
+        self.engine.unlink()
+        self.make_package()
+        self.assertFalse((self.output / 'tools').exists())
+        self.assertIn('meowtion-mcp.exe', builder.validate(self.output))
 
     def test_existing_stage_or_archive_is_never_overwritten(self):
         for path in [self.output, Path(str(self.output) + '.zip')]:
@@ -119,7 +121,7 @@ class ReleaseTests(unittest.TestCase):
         self.make_package()
         with patch.object(Path, 'read_bytes', side_effect=AssertionError('Whole-file digest allocation')):
             files = builder.validate(self.output)
-        self.assertIn('tools/opencode/opencode.exe', files)
+        self.assertIn('meowtion-mcp.exe', files)
         data = json.loads(files['FILES.json'].read_text('utf8'))
         data[0]['path'] = '../outside.txt'
         files['FILES.json'].write_text(json.dumps(data),encoding='utf8')

@@ -1,6 +1,6 @@
 param(
-  [Parameter(Mandatory=$true)][string]$Engine,
-  [Parameter(Mandatory=$true)][ValidatePattern('^[a-fA-F0-9]{64}$')][string]$EngineSha256,
+  [string]$Engine,
+  [string]$EngineSha256,
   [string]$Executable,
   [string]$Uninstaller,
   [string]$Setup,
@@ -20,15 +20,15 @@ if (-not (Get-Command python.exe -ErrorAction SilentlyContinue)) { throw 'Python
 if (-not (Test-Path -LiteralPath $Setup -PathType Leaf)) { throw 'Build meowtion-setup.exe first.' }
 if ((Test-Path -LiteralPath $installer) -or (Test-Path -LiteralPath "$Output.zip")) { throw 'Choose a new release folder.' }
 if (Test-Path -LiteralPath $Output) { throw 'Output must not already exist. Choose a new empty destination.' }
-if ((Get-FileHash -LiteralPath $Engine -Algorithm SHA256).Hash -ne $EngineSha256) { throw 'AI engine hash does not match the value you approved.' }
+
 if (-not (Test-Path -LiteralPath $Executable -PathType Leaf)) { throw 'Build Meowtion first.' }
 if (-not (Test-Path -LiteralPath $Uninstaller -PathType Leaf)) { throw 'Build the native uninstaller first.' }
 # Explicit package inputs only: never enumerate an installed app or user profile.
 New-Item -ItemType Directory -Path $Output | Out-Null
-New-Item -ItemType Directory -Path (Join-Path $Output 'tools/opencode'),(Join-Path $Output 'docs') | Out-Null
+New-Item -ItemType Directory -Path (Join-Path $Output 'docs') | Out-Null
 Copy-Item -LiteralPath $Executable -Destination (Join-Path $Output 'Meowtion.exe')
 Copy-Item -LiteralPath $Uninstaller -Destination (Join-Path $Output 'Uninstall Meowtion.exe')
-Copy-Item -LiteralPath $Engine -Destination (Join-Path $Output 'tools/opencode/opencode.exe')
+Copy-Item -LiteralPath (Join-Path (Split-Path -Parent $Executable) 'meowtion-mcp.exe') -Destination (Join-Path $Output 'meowtion-mcp.exe')
 foreach ($name in @('LICENSE','NOTICE','README.md','PRIVACY.md','THIRD-PARTY-NOTICES.md')) {
   Copy-Item -LiteralPath (Join-Path $root $name) -Destination $Output
 }
@@ -36,6 +36,7 @@ Copy-Item -LiteralPath (Join-Path $root 'licenses') -Destination $Output -Recurs
 Copy-Item -LiteralPath (Join-Path $root 'docs/provider-setup.json') -Destination (Join-Path $Output 'docs/provider-setup.json')
 Copy-Item -LiteralPath (Join-Path $root 'docs/mcp-setup.json') -Destination (Join-Path $Output 'docs/mcp-setup.json')
 Copy-Item -LiteralPath (Join-Path $root 'docs/MCP.md') -Destination (Join-Path $Output 'docs/MCP.md')
+Copy-Item -LiteralPath (Join-Path $root 'docs/MEOWTION-MCP.md') -Destination (Join-Path $Output 'docs/MEOWTION-MCP.md')
 Copy-Item -LiteralPath (Join-Path $root 'docs/UNINSTALL.md') -Destination (Join-Path $Output 'docs/UNINSTALL.md')
 Copy-Item -LiteralPath (Join-Path $root 'docs/release-validation.md') -Destination (Join-Path $Output 'docs/release-validation.md')
 $manifest = Get-ChildItem -LiteralPath $Output -Recurse -File | Sort-Object FullName | ForEach-Object {

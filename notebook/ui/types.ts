@@ -30,7 +30,7 @@ export type Chat = {
   updated: number
   draft: string
 }
-export type Msg = { role: "user" | "assistant"; text: string; error?: string; activity?: string; stopped?: boolean; compact?: boolean; changes?: Change[] }
+export type Msg = { role: "user" | "assistant"; text: string; error?: string; activity?: string; startedAt?:number; elapsedMs?:number; stopped?: boolean; compact?: boolean; changes?: Change[] }
 export type Hit = { file: string; title: string; icon: string | null; snippet: string }
 export type ArchivedPage = { page: Page; path: string; descendants: Page[] }
 export type Workspace = {

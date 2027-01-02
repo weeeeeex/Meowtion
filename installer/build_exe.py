@@ -46,9 +46,9 @@ def validate(stage):
     if 'FILES.json' not in files:
         raise ValueError('Missing manifest')
     manifest = json.loads(files['FILES.json'].read_text('utf-8-sig'))
-    expected = {'FILES.json', 'Meowtion.exe', 'Uninstall Meowtion.exe', 'tools/opencode/opencode.exe',
+    expected = {'FILES.json', 'Meowtion.exe', 'Uninstall Meowtion.exe', 'meowtion-mcp.exe',
                 'LICENSE', 'NOTICE', 'THIRD-PARTY-NOTICES.md', 'README.md', 'PRIVACY.md'}
-    expected.update('docs/'+f for f in ['provider-setup.json','mcp-setup.json','MCP.md','UNINSTALL.md','release-validation.md'])
+    expected.update('docs/'+f for f in ['provider-setup.json','mcp-setup.json','MCP.md', 'MEOWTION-MCP.md','UNINSTALL.md','release-validation.md'])
     expected.update(p.relative_to(ROOT).as_posix() for p in (ROOT/'licenses').rglob('*') if p.is_file())
     if files.keys() - expected:
         raise ValueError('Unmanifested file in staging folder')

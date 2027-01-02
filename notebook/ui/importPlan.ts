@@ -6,7 +6,7 @@ import { rpc } from './bridge'
 import { relativePageHref } from './editorMarkdown'
 import { bookmark, csv, grid, htmlBody, label, parseExport, safeUrl } from './importText'
 
-type Entry = {path:string; text?:string; index:number; size:number; crc:number; batch:number}
+type Entry = {path:string; text?:string; index:number; size:number; crc:number; batch:number;sourceArchive?:boolean}
 type Output = {path:string; text:string} | {path:string; index:number}
 type Item = {
   id:string; title:string; md?:Entry; html?:Entry; data?:Entry; icon?:string; children:Item[];
@@ -90,7 +90,7 @@ async function entries(files:File[],session:string,signal:AbortSignal) {
       const bytes=new Uint8Array(await file.arrayBuffer())
       signal.throwIfAborted()
       const list=await invoke<Entry[]>('inspect_export',bytes,{headers:{'x-import-id':session}})
-      for(const f of list) all.push({...f,batch})
+      for(const f of list) all.push({...f,batch,...(f.sourceArchive?{path:`__source__/${batch}/${file.name}`}:{})})
     } else {
       loose+=file.size
       if(loose>32*1024*1024 || !/\.(md|html?|csv|url)$/i.test(file.name)) throw Error('Choose a Notion ZIP or up to 32 MB of Markdown, HTML, CSV or URL files.')
@@ -256,6 +256,7 @@ export async function planImport(files:File[],session:string,signal:AbortSignal)
   // HTML provides sidebar order and icons when both Notion formats are present.
   const order=(f:Entry)=>/\.html?$/i.test(f.path)?0:ext(f.path)==='csv'?2:1
   for(const f of all.toSorted((a,b)=>order(a)-order(b))) {
+    if(f.sourceArchive){asset(f);continue}
     const id=f.path.match(notion)?.[1].toLowerCase() ?? ''
     const type=ext(f.path), data=type==='csv'
     if(!id && f.batch>=0 && notionBatches.has(f.batch)) {
@@ -355,9 +356,16 @@ export async function planImport(files:File[],session:string,signal:AbortSignal)
       const header=p.md.text?.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1]
       p.icon=leadingEmoji(header?.match(/^(?:icon|emoji):[ \t]*["']?([^\r\n]+)/m)?.[1])
     }
-    if(!p.icon && (p.id || f.batch>=0))plan.suggestions.set(p.output,suggestIcon(p))
     const linked=new Set<Item>()
     let body=f===p.data ? grid(csv(f.text!)) : f.text!
+    if(p.id && p.md){
+      // Markdown exports can carry the original icon as a standalone first
+      // paragraph immediately below the title, rather than YAML metadata.
+      const marker=body.match(/^(# [^\r\n]+\r?\n)(\s*\r?\n)([^\r\n]+)(?:\r?\n|$)/)
+      const line=marker?.[3].trim(), emoji=leadingEmoji(line)
+      if(marker && line && emoji===line){p.icon??=emoji;body=marker[1]+'\n'+body.slice(marker[0].length).replace(/^\s*\n/,'')}
+    }
+    if(!p.icon && (p.id || f.batch>=0))plan.suggestions.set(p.output,suggestIcon(p))
     if(p.id && p.md)body=body.replace(/^<aside>\r?\n([\s\S]*?)^<\/aside>\r?$/gm,(_,inner:string)=>inner.trim().replace(/^/gm,'> '))
     const referenced=new Set<string>()
     const translate=(entry:Entry)=>(url:string,image:boolean)=>{
@@ -396,7 +404,8 @@ export async function planImport(files:File[],session:string,signal:AbortSignal)
     const metadata=[p.id && `notion_id: ${p.id}`,`notion_position: ${p.position}`,p.icon && `icon: ${p.icon}`].filter(Boolean).join('\n')
     plan.files.push({path:p.output,text:`---\n${metadata}\n---\n${text}`})
   }
-  plan.files.push({path:index,text:`# ${label(name)}\n\n${roots.map(p=>'- '+link(index,p)).join('\n')}\n`})
+  const originals=all.filter(f=>f.sourceArchive).map(f=>{const path=assets.get(key(f));return path?`- [${label(basename(f.path))}](${local(index,path)})`:''}).filter(Boolean)
+  plan.files.push({path:index,text:`# ${label(name)}\n\n${roots.map(p=>'- '+link(index,p)).join('\n')}\n${originals.length?'\n## Original exports\n\n'+originals.join('\n')+'\n':''}`})
   plan.roots=roots.map(({title,icon,output})=>({title,icon,output}));plan.count=pages.length
   return plan
 }

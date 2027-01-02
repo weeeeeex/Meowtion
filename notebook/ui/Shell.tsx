@@ -286,13 +286,14 @@ function Splitter({ side, size, min, max, resize }: {
     }} />
 }
 
-function useLayout(w: Workspace) {
+export function useLayout(w: Workspace) {
   const [width, setWidth] = useState(window.innerWidth)
   const [sidebar, setSidebar] = usePaneWidth('sidebarWidth')
   const [chat, setChat] = usePaneWidth('chatWidth')
-  const floatingSide = width < 920
-  const floatingChat = width < 730
-  const previous = useRef({ floatingSide: false, floatingChat: false, file: w.current?.file })
+  const floatingSide = width < 800
+  const floatingChat = width < 620
+  const autoHidden = useRef({ side: false, chat: false })
+  const previous = useRef({ floatingSide: false, floatingChat: false, sidebar: w.sidebar, ai: w.ai, file: w.current?.file })
   useEffect(() => {
     const resize = () => setWidth(window.innerWidth)
     window.addEventListener('resize', resize)
@@ -300,20 +301,36 @@ function useLayout(w: Workspace) {
   }, [])
   useLayoutEffect(() => {
     const prev = previous.current
-    previous.current = { floatingSide, floatingChat, file: w.current?.file }
-    if (floatingSide && w.sidebar && (!prev.floatingSide || prev.file !== w.current?.file)) w.toggleSidebar()
-    if (floatingChat && w.ai && !w.fullChat && !prev.floatingChat) w.toggleAI()
+    previous.current = { floatingSide, floatingChat, sidebar: w.sidebar, ai: w.ai, file: w.current?.file }
+    // Reopening a hidden panel is an explicit user choice. A later manual
+    // close must not be undone when the window grows again.
+    if (w.sidebar && !prev.sidebar) autoHidden.current.side = false
+    if (w.ai && !prev.ai) autoHidden.current.chat = false
+    if (floatingSide && w.sidebar && (!prev.floatingSide || prev.file !== w.current?.file)) {
+      autoHidden.current.side = true
+      w.toggleSidebar()
+    } else if (!floatingSide && autoHidden.current.side) {
+      autoHidden.current.side = false
+      if (!w.sidebar) w.toggleSidebar()
+    }
+    if (floatingChat && w.ai && !w.fullChat && !prev.floatingChat) {
+      autoHidden.current.chat = true
+      w.toggleAI()
+    } else if (!floatingChat && autoHidden.current.chat) {
+      autoHidden.current.chat = false
+      if (!w.ai) w.toggleAI()
+    }
   }, [floatingSide, floatingChat, w.sidebar, w.ai, w.fullChat, w.current?.file, w.toggleSidebar, w.toggleAI])
 
   // Size each panel with and without its neighbour. Interpolating these bounds
   // keeps an already-open panel from jumping when the other one needs room.
-  const available = width - 380
-  const maxSide = Math.min(520, available - (w.ai ? 320 : 0))
+  const available = width - 260
+  const maxSide = Math.max(212, Math.min(520, available - (w.ai ? 320 : 0)))
   const sideAlone = floatingSide ? Math.min(sidebar ?? 277, width - 44) : clamp(sidebar ?? 277, 212, 520)
   const sidePaired = floatingSide ? sideAlone : Math.min(sideAlone, available - 320)
   const sideWidth = w.ai ? sidePaired : sideAlone
   const workspaceWidth = width - (w.sidebar && !floatingSide ? sideWidth : 0)
-  const maxChat = Math.min(820, workspaceWidth - 380)
+  const maxChat = Math.max(320, Math.min(820, workspaceWidth - 260))
   const defaultChat = Math.round(461 * Math.min(1, width / 1350))
   const chatAlone = floatingChat ? Math.min(chat ?? 461, width) : clamp(chat ?? defaultChat, 320, Math.min(820, available))
   const chatPaired = floatingSide ? chatAlone : Math.min(chatAlone, available - sidePaired)

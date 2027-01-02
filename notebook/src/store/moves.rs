@@ -149,6 +149,7 @@ impl Batch {
 impl MoveHistory {
     pub fn perform(&mut self, vault: &Vault, args: &Value, undo: bool) -> Result<Value, String> {
         let _guard = STORE.lock().map_err(|_| "Store lock failed")?;
+        let _process=cross_lock(vault)?;
         check(&vault.root, true)?;
         if undo {
             let Some(batch) = self.0.last() else {

@@ -84,22 +84,13 @@ jobs:
         run: python -B -m unittest discover -s scripts -p test_release.py -v
       - name: Test and compile the Windows application, Setup and uninstaller
         run: ./scripts/build.ps1
-      - name: Verify the upstream Windows engine and assemble Setup
+      - name: Assemble the lightweight installer (AI engine downloads on demand)
         run: |
           $ErrorActionPreference = 'Stop'
-          $archive = Join-Path $env:RUNNER_TEMP 'engine.zip'
-          $folder = Join-Path $env:RUNNER_TEMP 'engine'
-          Invoke-WebRequest 'https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-windows-x64.zip' -OutFile $archive -MaximumRetryCount 2
-          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne 'f0714eb89b2dc8390b75f1a739f7ac6bd1a873b046db6673672dd9d8d939f1c2') { throw 'Unexpected OpenCode v2.6.7 archive' }
-          Expand-Archive -LiteralPath $archive -DestinationPath $folder
-          $engines = @(Get-ChildItem -Path $folder -Filter opencode.exe -File -Recurse)
-          if ($engines.Count -ne 1) { throw 'Expected one engine executable' }
-          $engine = $engines[0].FullName
-          $sha = (Get-FileHash $engine -Algorithm SHA256).Hash
           $stage = 'artifacts/stage'
           $bin = 'notebook/target/release'
           $exe = "artifacts/Meowtion-$env:VERSION-x64.exe"
-          python -B scripts/package.py --engine $engine --engine-sha256 $sha --executable "$bin/meowtion-desktop.exe" --uninstaller "$bin/meowtion-uninstall.exe" --output $stage --no-zip
+          python -B scripts/package.py --executable "$bin/meowtion-desktop.exe" --uninstaller "$bin/meowtion-uninstall.exe" --output $stage --no-zip
           if ($LASTEXITCODE) { throw 'Staging failed' }
           python -B installer/build_exe.py --setup "$bin/meowtion-setup.exe" --stage $stage --output $exe --report "artifacts/installer-check.json"
           if ($LASTEXITCODE) { throw 'Installer verification failed' }

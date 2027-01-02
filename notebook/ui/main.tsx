@@ -48,6 +48,7 @@ function Modal() {
     create: dialog.kind === "create" && dialog.file ? "New subpage" : "New page",
     rename: "Rename page",
     trash: "Move to Trash?",
+    purge: "Permanently delete?",
     conflict: "Changes could not be saved",
   }[dialog.kind]
   return (
@@ -68,6 +69,7 @@ function Modal() {
         <strong>{heading}</strong>
         {dialog.kind === "bin" ? (
           <>
+            <p>Pages in Trash are permanently deleted after 30 days.</p>
             {!dialog.items.length && <p>Trash is empty.</p>}
             {dialog.items.map((item) => (
               <div key={item.id} title={item.original_file}>
@@ -75,6 +77,7 @@ function Modal() {
                 <button type="button" onClick={() => notebook.confirm(item.id)}>
                   Restore
                 </button>
+                <button type="button" className="nf-danger" onClick={()=>notebook.purgeTrash(item)}>Permanently Delete</button>
               </div>
             ))}
             <footer>
@@ -103,7 +106,7 @@ function Modal() {
           </>
         ) : (
           <>
-            {dialog.kind === "trash" ? (
+            {dialog.kind==='purge' ? <p>“{dialog.title}” and its subpages will be permanently deleted. This cannot be undone.</p> : dialog.kind === "trash" ? (
               <p>“{dialog.title}” and its subpages can be restored from Trash.</p>
             ) : (
               <input
@@ -120,8 +123,8 @@ function Modal() {
               <button type="button" onClick={notebook.dismiss}>
                 Cancel
               </button>
-              <button className={dialog.kind === "trash" ? "nf-danger" : "nf-primary"} type="submit">
-                {dialog.kind === "trash" ? "Move to Trash" : dialog.kind === "rename" ? "Rename" : "Create"}
+              <button className={dialog.kind === "trash" || dialog.kind==='purge' ? "nf-danger" : "nf-primary"} type="submit">
+                {dialog.kind==='purge' ? 'Permanently Delete' : dialog.kind === "trash" ? "Move to Trash" : dialog.kind === "rename" ? "Rename" : "Create"}
               </button>
             </footer>
           </>

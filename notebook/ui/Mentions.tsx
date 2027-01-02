@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { Page, Workspace } from './types'
+import { writePageReferences } from './pageReferences'
 
 export function pageFolder(page: Pick<Page, 'file' | 'title'>) {
   const folders = page.file.split('/').slice(1, -1)
@@ -52,6 +53,7 @@ export function MentionText({ text, w }: { text: string; w: Workspace }) {
       else w.follow(href) // Historical references can resolve through a move redirect.
     }
     return <a key={ref.start} className="ncc-mention" href={href} title={`${pageFolder(ref)} / ${ref.title}`}
+      draggable={!!ref.page} onDragStart={e => { if (ref.page) { writePageReferences(e.dataTransfer, [ref.page]); e.dataTransfer.effectAllowed = 'copyLink' } }}
       onClick={open} onAuxClick={e => { if (e.button === 1) open(e) }}>{ref.title}</a>
   })
 }

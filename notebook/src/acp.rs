@@ -747,7 +747,7 @@ async fn connect(
 fn runtime_config(opencode_home: &Path, access: Access) -> Result<Value, String> {
     // Import explicit app provider/MCP definitions only. Never link this writable
     // runtime profile to another application's global configuration.
-    let mut config = json!({"permission":{"*":"deny","read":"allow","edit":"allow","glob":"allow","grep":"allow","list":"allow","skill":"allow","external_directory":"deny","bash":"deny"}});
+    let mut config = json!({"permission":{"*":"deny","read":"allow","edit":"allow","glob":"allow","grep":"allow","list":"allow","skill":"allow","websearch":"allow","webfetch":"allow","external_directory":"deny","bash":"deny"}});
     config["permission"]["edit"] = access.edits();
     let mut source =
         crate::providers::merged(opencode_home.parent().ok_or("Missing runtime")?, true)?;
@@ -869,6 +869,7 @@ async fn connect_config(
         .env_remove("OPENCODE_CONFIG_DIR")
         .env("OPENCODE_CONFIG_CONTENT", config.to_string())
         .env("OPENCODE_DISABLE_AUTOUPDATE", "1")
+        .env("OPENCODE_ENABLE_EXA", "1")
         .env("OPENCODE_DISABLE_MODELS_FETCH", "1")
         .env("OPENCODE_DISABLE_FREE_MODELS", "1")
         .env("OPENCODE_CONFIG_PROJECT_DISABLE", "1")

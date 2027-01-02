@@ -138,6 +138,7 @@ fn plan(bytes: &[u8]) -> Result<Plan> {
                 "Meowtion.exe"
                     | "Uninstall Meowtion.exe"
                     | "tools/opencode/opencode.exe"
+                    | "meowtion-mcp.exe"
                     | "LICENSE"
                     | "NOTICE"
                     | "README.md"
@@ -164,7 +165,6 @@ fn plan(bytes: &[u8]) -> Result<Plan> {
         || [
             "meowtion.exe",
             "uninstall meowtion.exe",
-            "tools/opencode/opencode.exe",
             "license",
         ]
         .iter()

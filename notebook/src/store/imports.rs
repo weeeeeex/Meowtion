@@ -119,11 +119,18 @@ impl Archive {
             self.blobs.push(bytes);
             result.push(item);
         }
+        // Keep a single original archive attachment on the generated import
+        // index. It must never be appended to every imported subpage.
+        self.total+=data.len();
+        if self.total>384*MB {return Err("Import archives and extracted files exceed 384 MB.".into());}
+        result.push(json!({"path":format!("__source__/export-{}.zip",self.blobs.len()),"sourceArchive":true,"index":self.blobs.len(),"size":data.len(),"crc":0}));
+        self.blobs.push(data.to_vec());
         Ok(Value::Array(result))
     }
 
     pub fn commit(&mut self, vault: &Vault, args: &Value) -> Result<Value, String> {
         let _lock = STORE.lock().map_err(|_| "Store lock failed")?;
+        let _process=cross_lock(vault)?;
         let name = arg(args, "name")?;
         let session = arg(args, "session")?;
         let files = args["files"].as_array().ok_or("No pages selected.")?;

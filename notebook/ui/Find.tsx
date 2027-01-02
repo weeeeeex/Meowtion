@@ -264,6 +264,7 @@ export default function Find({ w }: { w: Workspace }) {
   const [target, setTarget] = useState<Target | null>(null)
   const [query, setQuery] = useState('')
   const field = useRef<HTMLInputElement>(null)
+  const lastPane = useRef<'page' | 'chat'>('page')
   const { bar, copy, count, step } = useMatches(target, query)
 
   function close() {
@@ -290,15 +291,16 @@ export default function Find({ w }: { w: Workspace }) {
         !origin.matches('.editor-title, .editor-source textarea, .nc-composer textarea'))) return
     const page = document.querySelector<HTMLElement>('.shell-main')!
     const conversation = document.querySelector<HTMLElement>('.shell-chat')!
-    const chat = w.ai && (w.fullChat || !w.doc || page.inert || conversation.contains(origin) ||
-      (origin === document.body && conversation.contains(window.getSelection()?.focusNode ?? null)))
+    const chat = w.ai && (w.fullChat || page.inert || lastPane.current === 'chat')
     const pane = chat ? conversation : page
     if (pane.closest('[inert]') || (!chat && !w.doc)) return
     event.stopPropagation()
     const selection = selectedText(pane)
     const seed = selection?.text && selection.text.length <= limit && !/[\r\n]/.test(selection.text) ? selection : undefined
     if (seed) setQuery(seed.text)
-    setTarget({ pane, chat, origin, restore: rememberSelection(), revision: chat ? w.chat.id : w.editorKey, seed })
+    const ownsFocus = !!origin && pane.contains(origin)
+    setTarget({ pane, chat, origin: ownsFocus ? origin : null, restore: ownsFocus ? rememberSelection() : undefined,
+      revision: chat ? w.chat.id : w.editorKey, seed })
   })
 
   const escape = useEffectEvent((event: KeyboardEvent) => {
@@ -309,9 +311,17 @@ export default function Find({ w }: { w: Workspace }) {
   })
 
   useEffect(() => {
+    const pointer = (event: PointerEvent) => {
+      if (!(event.target instanceof Element) || event.target.closest(`.nf-find, ${dialogs}, ${popups}`)) return
+      // Clicking the page gutter does not necessarily blur a textarea in
+      // WebView2, so DOM focus alone cannot identify the user's active pane.
+      lastPane.current = event.target.closest('.shell-chat:not([inert])') ? 'chat' : 'page'
+    }
+    document.addEventListener('pointerdown', pointer, true)
     window.addEventListener('keydown', open, true)
     document.addEventListener('keydown', escape)
     return () => {
+      document.removeEventListener('pointerdown', pointer, true)
       window.removeEventListener('keydown', open, true)
       document.removeEventListener('keydown', escape)
     }

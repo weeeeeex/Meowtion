@@ -11,6 +11,7 @@ import { PageGlyph } from './PageGlyph'
 import { WorkspaceIcon } from './PageIcon'
 import {persist,readSetting} from './bridge'
 import type { Page, Workspace } from './types'
+import { attachPages } from './pageReferences'
 import './Sidebar.css'
 
 type Menu = {
@@ -179,7 +180,10 @@ function usePageDrag(enabled: boolean, move: (files: string[], parent: string | 
       node.children.forEach(blockTree)
     }
     function hit() {
-      const hit = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-nb-drop],[data-nb-archive]')
+      const element = document.elementFromPoint(x, y)
+      const chat = element?.closest<HTMLElement>('.nc-chat')
+      if (chat && !chat.closest('[inert]')) return 'chat'
+      const hit = element?.closest<HTMLElement>('[data-nb-drop],[data-nb-archive]')
       if(hit?.hasAttribute('data-nb-archive'))return 'archive'
       const id = hit?.dataset.nbDrop
       return id !== undefined && !blocked.has(id) ? id : undefined
@@ -190,6 +194,7 @@ function usePageDrag(enabled: boolean, move: (files: string[], parent: string | 
         target = next
         setDrag({ page, files, nested, target })
       }
+      document.querySelector<HTMLElement>('.nc-chat')?.toggleAttribute('data-page-drop', next === 'chat')
       if (preview.current) preview.current.style.transform = `translate(${x + 12}px, ${y + 10}px)`
       const { left, right, top, bottom } = scroller.getBoundingClientRect()
       if (x < left || x > right || y < top || y > bottom) return
@@ -209,6 +214,7 @@ function usePageDrag(enabled: boolean, move: (files: string[], parent: string | 
       cancelAnimationFrame(frame)
       if (source.hasPointerCapture(pointerId)) source.releasePointerCapture(pointerId)
       if (active) setDrag(undefined)
+      document.querySelector<HTMLElement>('.nc-chat')?.removeAttribute('data-page-drop')
     }
     cancel.current = stop
     window.addEventListener('pointermove', event => {
@@ -231,7 +237,8 @@ function usePageDrag(enabled: boolean, move: (files: string[], parent: string | 
       y = event.clientY
       const destination = active ? hit() : undefined
       stop()
-      if (destination !== undefined) move([...files], destination || null)
+      if (destination === 'chat') attachPages([...files])
+      else if (destination !== undefined) move([...files], destination || null)
     }, options)
     window.addEventListener('keydown', event => {
       if (event.key === 'Escape') { event.preventDefault(); skipClick.current = true; stop() }

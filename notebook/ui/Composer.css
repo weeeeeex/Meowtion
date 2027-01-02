@@ -29,6 +29,7 @@
 }
 .ncc-mirror {
   position: absolute;
+  z-index: 1;
   inset: 0 auto auto 0;
   padding: 0 4px;
   overflow: hidden;
@@ -39,21 +40,22 @@
   pointer-events: none;
 }
 .ncc-mirror span, .ncc-mention {
-  background: rgb(117 185 232 / 18%);
-  box-shadow: 0 0 0 1px rgb(117 185 232 / 10%);
+  background: rgb(65 113 194 / 24%);
+  box-shadow: 0 0 0 1px rgb(77 128 212 / 16%);
   border-radius: 4px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
+.ncc-mirror span { color: #73a4f0; -webkit-text-fill-color: #73a4f0; text-decoration: underline #5a86c5; text-underline-offset: 3px; }
 .nc-chat .ncc-mention {
-  color: inherit;
+  color: #73a4f0;
   padding-inline: 2px;
   font-weight: 500;
-  text-decoration: underline rgb(167 208 242 / 55%);
+  text-decoration: underline rgb(115 164 240 / 60%);
   text-underline-offset: 3px;
 }
 .nc-chat a.ncc-mention:hover, .nc-chat a.ncc-mention:focus-visible {
-  background: rgb(117 185 232 / 28%);
+  background: rgb(65 113 194 / 34%);
   text-decoration-color: currentColor;
 }
 

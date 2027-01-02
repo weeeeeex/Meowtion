@@ -4,6 +4,8 @@ import {
 } from '@phosphor-icons/react'
 import type { SettingsCategory, Workspace } from './types'
 import Providers from './Providers'
+import EngineSettings from './EngineSettings'
+import LocalMcpSettings from './LocalMcpSettings'
 import ImportPages from './ImportPages'
 import McpSettings from './McpSettings'
 import DataSettings from './DataSettings'
@@ -167,6 +169,7 @@ export default function Settings({ w, close, initialCategory = 'Appearance' }: {
             </section>
           </>}
           {category === 'AI' && <>
+            <EngineSettings w={w}/>
             <Providers w={w} />
             <section>
               <button type="button" className="nf-settings-row" onClick={() => { close(); w.personalize() }}>
@@ -187,7 +190,7 @@ export default function Settings({ w, close, initialCategory = 'Appearance' }: {
               {w.settings.showChanges && setting('compareVersions', 'Compare versions side by side', 'Turn off to see additions and deletions together.')}
             </section>
           </>}
-          {category === 'MCP' && <McpSettings w={w} />}
+          {category === 'MCP' && <><LocalMcpSettings/><McpSettings w={w} /></>}
           {category === 'Import' && <ImportPages w={w} close={close} />}
           {category === 'Shortcuts' && <Shortcuts mentions={w.settings.mentions} />}
           {category === 'Storage' && <DataSettings w={w} />}

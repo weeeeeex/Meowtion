@@ -16,7 +16,7 @@ try {
   if ($LASTEXITCODE) { throw 'TypeScript checks failed.' }
   & pnpm.cmd run build
   if ($LASTEXITCODE) { throw 'Frontend build failed.' }
-  & node.exe --test qa/thinkingAgent.mjs qa/notebookRegression.mjs qa/pageIcons.mjs
+  & node.exe --test qa/thinkingAgent.mjs qa/notebookRegression.mjs qa/pageIcons.mjs qa/importReleaseFixes.mjs
   if ($LASTEXITCODE) { throw 'Notebook or chat tests failed.' }
   $originalFlags = $env:RUSTFLAGS
   $cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { Join-Path $env:USERPROFILE '.cargo' }

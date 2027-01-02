@@ -14,7 +14,7 @@ const manual={levels:[['low','Low'],['medium','Middle'],['high','High'],['xhigh'
 
 function fixture(controls,initial={}){
   const storage={history:[{id:7,title:'Test',renamed:true,messages:[],draft:'draft',model:'fixture/first',updated:1}],access:'read',...initial}
-  const asks=[],notices=[]
+  const asks=[],notices=[],decisions=[]
    const state={controls,error:null,events:null,levelRequests:0}
   const bridge={
     readSetting:(key,fallback)=>plain(storage[key]??fallback),
@@ -26,7 +26,8 @@ function fixture(controls,initial={}){
         return plain(state.controls)
       }
       if(op==='ask'){asks.push(args);return 1}
-       if(op==='events')return state.events ?? [{type:'TurnDone',data:{chat_id:7,session_id:'',error:state.error,stop_reason:state.error?null:'end_turn'}}]
+      if(op==='decide'){decisions.push(args);return}
+       if(op==='events')return typeof state.events==='function'?state.events(args):state.events ?? [{type:'TurnDone',data:{chat_id:7,session_id:'',error:state.error,stop_reason:state.error?null:'end_turn'}}]
       throw Error(`Unexpected IPC: ${op}`)
     },
   }
@@ -34,10 +35,11 @@ function fixture(controls,initial={}){
   vm.runInNewContext(compiled,{exports:module.exports,module,require:name=>{
     if(name==='./bridge')return bridge
     if(name==='./Mentions')return {plainMentions:text=>text}
+    if(name==='@tauri-apps/api/core')return {invoke:async()=>{}}
     throw Error(`Unexpected import: ${name}`)
   },setTimeout:()=>1,clearTimeout:()=>{},window:{setTimeout:()=>1}}, {filename:'agent.ts'})
   const make=()=>new module.exports.Agent(()=>{},()=>{},text=>notices.push(text),()=>[])
-  return {agent:make(),make,state,storage,asks,notices}
+  return {agent:make(),make,state,storage,asks,notices,decisions}
 }
 
 test('a newer draft survives delayed model discovery',async()=>{
@@ -174,4 +176,30 @@ test('unsupported manual value stays an error without an automatic default retry
   assert.equal(f.asks.length,1)
   assert.equal(f.asks[0].effort,'max')
   assert.match(f.agent.current.messages.at(-1).error,/unsupported effort max/)
+})
+
+test('model, thinking and access changes during a reply affect the next request while approvals use the active access',async()=>{
+  const f=fixture(manual)
+  await f.agent.loadLevels()
+  f.agent.setLevel('high')
+  let release,entered
+  const waiting=new Promise(resolve=>{release=resolve})
+  const collecting=new Promise(resolve=>{entered=resolve})
+  f.state.events=args=>{assert.equal(args.access,'read');entered();return waiting}
+  const running=f.agent.send('active turn',undefined,false)
+  await collecting
+  f.agent.setAccess('allow')
+  f.agent.setLevel('max')
+  f.agent.setModel('fixture/second')
+  assert.equal(f.agent.current.model,'fixture/second')
+  assert.equal(f.asks[0].model,'fixture/first')
+  assert.equal(f.asks[0].effort,'high')
+  assert.equal(f.asks[0].access,'read')
+  f.agent.permissions.push({request:4,title:'Fixture tool'})
+  await f.agent.decide(true)
+  assert.equal(f.decisions[0].access,'read')
+  release([{type:'TurnDone',data:{chat_id:7,session_id:'',stop_reason:'end_turn'}}])
+  await running
+  assert.equal(f.agent.access,'allow')
+  assert.ok(f.agent.current.messages.at(-1).elapsedMs>=0)
 })
